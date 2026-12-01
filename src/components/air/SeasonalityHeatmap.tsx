@@ -77,6 +77,27 @@ export function SeasonalityHeatmap({
 
   return (
     <div className="space-y-4">
+      <details className="rounded-xl border border-slate-400 p-3 text-sm">
+        <summary className="cursor-pointer font-semibold">Consultar sazonalidade em tabela</summary>
+        <p className="mt-2">{selectedPollutant} · {selectedYear} · {selectedRegime} (24h). Ausência de dados não indica ausência de poluição.</p>
+        <div className="max-w-full overflow-x-auto">
+          <table className="w-full text-left">
+            <caption className="text-left">Estação, mês, cobertura e dias de atenção</caption>
+            <thead><tr><th scope="col">Estação</th><th scope="col">Mês</th><th scope="col">Cobertura</th><th scope="col">Dias de atenção</th></tr></thead>
+            <tbody>{STATIONS.filter(station => selectedStation === "all" || station.id === selectedStation).flatMap(station =>
+              MONTHS.map(month => {
+                const cell = getCellData(station.id, month.id);
+                return <tr key={station.id + month.id}>
+                  <th scope="row">{station.shortName}</th><td>{month.name}</td>
+                  <td>{cell ? `${cell.coverage_percent.toLocaleString("pt-BR")}%` : "Sem dados"}</td>
+                  <td>{!cell ? "Sem dados" : cell.coverage_percent < 30 ? "Cobertura insuficiente" :
+                    (selectedRegime === "OMS" ? cell.who_exceedance_days : cell.conama_exceedance_days)}</td>
+                </tr>;
+              })
+            )}</tbody>
+          </table>
+        </div>
+      </details>
       <div className="flex flex-wrap gap-2">
         <span className="inline-flex items-center rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-[10px] font-black uppercase tracking-[0.16em] text-slate-700">
           ciclo {releaseMetadata.cycleVersion}

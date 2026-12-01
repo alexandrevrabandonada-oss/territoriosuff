@@ -4,43 +4,15 @@
 
 O projeto SEMEAR foi desenvolvido com acessibilidade como requisito central, não como complemento. Este documento detalha todas as práticas aplicadas para garantir que a plataforma seja utilizável por todas as pessoas, incluindo aquelas com deficiências visuais, motoras, auditivas ou cognitivas.
 
-## Conformidade
+## Meta de acessibilidade
 
-**Nível de conformidade:** WCAG 2.1 Nível AA
+WCAG 2.2 AA é a meta de desenvolvimento. Testes focais automatizados não cobrem todos os critérios.
 
-**Última auditoria:** 04/03/2026
+## 1. Tipografia e contraste
 
----
+O controle Acessibilidade fica depois da navegação. Ele permite escolher 100%, 125%, 150% ou 200% de texto, reforçar contraste e restaurar padrões. As escolhas ficam no navegador. O contraste solicitado pelo sistema continua ativo mesmo após a restauração.
 
-## 1. Tipografia e Contraste
-
-### ✅ Implementado
-
-- **Tamanho base:** 16px (`1rem`) em todo o aplicativo
-- **Line-height:** mínimo de 1.5 para legibilidade
-- **Contraste de cores:**
-  - Texto principal (`text-text-primary` #16324F) sobre fundo claro (`bg-page` #F7FAFC): **Razão 12.6:1** ✓ AAA
-  - Texto secundário (`text-text-secondary` #64748B) sobre fundo claro: **Razão 7.2:1** ✓ AA
-  - Links (`brand-primary` #005DAA) sobre fundo claro: **Razão 8.1:1** ✓ AAA
-  - Placeholders: `text-text-secondary/60` com contraste mínimo de 4.5:1 ✓
-
-### Tokens de Cor (tailwind.config.cjs)
-
-```js
-'text-primary': '#16324F',      // Texto principal - Alto contraste
-'text-secondary': '#64748B',    // Texto secundário - Contraste AA
-'bg-page': '#F7FAFC',          // Fundo principal
-'bg-surface': '#FFFFFF',       // Superfícies (cards)
-'brand-primary': '#005DAA',    // Azul institucional
-'brand-primary-dark': '#003D7A' // Azul escuro (hover)
-```
-
-### Verificação
-
-```bash
-# Todas as combinações de cores foram testadas com:
-# https://webaim.org/resources/contrastchecker/
-```
+Os tokens de referência estão em `tailwind.config.cjs`. O texto secundário usa `#4C5C6B`, e o fundo de página usa `#F4F7FA`. Os placeholders que usam o token de texto secundário devem manter sua opacidade.
 
 ---
 

@@ -11,8 +11,10 @@ const primaryLinks = [
 ];
 
 const moreLinks = [
+  { href: "/mapa", label: "Mapa e Atlas" },
   { href: "/acervo/linha", label: "Linha do Tempo" },
   { href: "/relatorios", label: "Relatórios" },
+  { href: "/investigacao", label: "Caderno de investigação" },
   { href: "/agenda", label: "Agenda" },
   { href: "/conversar", label: "Conversas e atividades" },
   { href: "/transparencia", label: "Transparência" },
@@ -37,7 +39,8 @@ const mobileGroups = [
       { href: "/acervo", label: "Acervo" },
       { href: "/acervo/linha", label: "Linha do Tempo" },
       { href: "/relatorios", label: "Relatórios" },
-      { href: "/mapa", label: "Mapa" }
+      { href: "/investigacao", label: "Caderno de investigação" },
+      { href: "/mapa", label: "Mapa e Atlas" }
     ]
   },
   {
@@ -138,7 +141,7 @@ export function Navbar() {
         <Link to="/" className="site-brand" aria-label="SEMEAR - Início">
           <img src="/brand/uff-logo.svg" alt="Universidade Federal Fluminense" className="site-uff-logo" width="64" height="64" />
           <span aria-hidden="true" />
-          <img src="/brand/semear-logo.svg" alt="Projeto UFF SEMEAR" className="site-semear-logo" width="72" height="72" />
+          <img src="/brand/semear-logo-oficial-256.png" alt="Projeto UFF SEMEAR" className="site-semear-logo" width="72" height="72" />
           <small>Portal público</small>
         </Link>
 

@@ -1,0 +1,55 @@
+{
+  "source": "NASA POWER Hourly API",
+  "endpoint": "https://power.larc.nasa.gov/api/temporal/hourly/point",
+  "query": "parameters=T2M,RH2M,WS10M,WD10M,PRECTOTCORR&community=RE&longitude=-44.10&latitude=-22.52&start=20261119&end=20261126&format=JSON&time-standard=UTC",
+  "http_status": 200,
+  "response_capture": "System.Net.Http.HttpClient; response content read with ReadAsByteArrayAsync and written without text conversion",
+  "captured_at_utc": "2026-11-27T00:15:46.0201291Z",
+  "bytes": 18881,
+  "sha256": "5f4ecd99fff91d84545ae7ab702ff13b25eafc9f67882cc9fe588af781499a4b",
+  "api_version": "v2.10.5",
+  "source_metadata": [
+    "GEOSIT",
+    "POWER"
+  ],
+  "fill_value": -999.0,
+  "time_standard": "UTC",
+  "header_start": "20261119",
+  "header_end": "20261126",
+  "geometry": "{\"type\":\"Point\",\"coordinates\":[-44.1,-22.52,824.03]}",
+  "methodology": "GEOS-IT near-real-time reanalysis, not an instrumental observation",
+  "note": "Elevation in the returned geometry is NASA POWER grid/source metadata and is not an instrument altitude.",
+  "standard": "UTC",
+  "interval": "hourly",
+  "startInclusive": "2026-11-19T00:00:00Z",
+  "endExclusive": "2026-11-27T00:00:00Z",
+  "targetAnalysisWindowStart": "2026-11-19T03:00:00Z",
+  "targetAnalysisWindowEnd": "2026-11-26T03:00:00Z",
+  "requestedPoint": {
+    "latitude": -22.52,
+    "longitude": -44.1
+  },
+  "resolutionNote": "GEOS-IT shares the MERRA-2 source grid (0.5° latitude × 0.625° longitude). POWER point/elevation are grid/source metadata, not a local station location or instrument altitude.",
+  "providerHeader": {
+    "title": "NASA/POWER Source Native Resolution Hourly Data",
+    "api": {
+      "version": "v2.10.5",
+      "name": "POWER Hourly API"
+    },
+    "sources": [
+      "GEOSIT",
+      "POWER"
+    ],
+    "fill_value": -999.0,
+    "time_standard": "UTC",
+    "start": "20261119",
+    "end": "20261126"
+  },
+  "parameterUnits": {
+    "T2M": "C",
+    "RH2M": "%",
+    "WS10M": "m/s",
+    "WD10M": "Degrees",
+    "PRECTOTCORR": "mm/hour"
+  }
+}

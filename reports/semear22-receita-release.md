@@ -1,0 +1,10 @@
+# SEMEAR 2.2 — Receita de release
+
+O deployment Cloudflare Pages de referência é `c9a40305-b07c-4cf1-a997-e7f4ebe39361`. O candidato congelado `official-candidate-semear22-homecache-12e7e49` tem 239 arquivos e 32.856.741 bytes.
+
+1. Prepare uma cópia limpa de `c3cb74d080716635e826033ec21590cbe803189f`. Reaplique os quatro arquivos do overlay, verificando cada caminho, tamanho e SHA-256 contra `source.overlay.files` no manifesto de `official-candidate-semear22-c3cb74d`. O hash do inventário do overlay é `6d2564e9607ebf8025bec63204a79cd06a49c156ca86f7bb99300773fa295c42`.
+2. Use as dependências do lockfile e a configuração pública aprovada. Preserve a saída pós-prerender como entrada do guard. Monte os arquivos Pages em staging, incluindo o Worker, seu módulo relativo, as regras de roteamento e os cabeçalhos. Em relação ao primeiro candidato congelado 2.2, a publicação alterou apenas `index.html` e `sw.js`. Preserve a Home pós-prerender e revise as entradas de precache de `/` e `index.html` juntas.
+3. Execute `node scripts/semear-release-guard.cjs <staging> <dist-pos-prerender> <candidato-original>` e `node scripts/sprint76-manifest.cjs <staging> <candidato-original> <prefixo-de-saida>`. Os scripts de validação estão no commit `12e7e49c4bcaba3c9dd4d9cf92a43676c45e82e9`. Para reproduzir a versão publicada, compare com o SHA-256 `b6841896668538e98643bf946d9cea83501d60a87c01dd5b993913b2a9dc616f` da lista e `f1f3de79f8e627ae4473e4d9e34532a2221e3213236f870b8d9c5a946ff71408` do manifesto JSON.
+4. Com autorização específica, use o Direct Upload do Wrangler 4.161.0 com o bundler padrão no projeto `semearsf-resgate-20261112`, branch `main`. O bundler incorpora o módulo importado por `_worker.js`. Registre separadamente o inventário local e o recibo da compilação. O SHA-256 do bundle Worker histórico não consta do recibo. O manifesto atesta os bytes de entrada.
+
+O manifesto original documenta o overlay, mas os hashes por si só não recuperam seus bytes. Conserve as cópias verificadas dos quatro arquivos junto com o candidato e os manifestos.

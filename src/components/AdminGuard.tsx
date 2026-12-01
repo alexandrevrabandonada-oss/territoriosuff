@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Navigate, useLocation } from "react-router-dom";
 
 import { isAdmin } from "../lib/supabase/auth";
+import { getSupabaseClientOrNull } from "../lib/supabase/runtime";
 
 interface AdminGuardProps {
   children: React.ReactNode;
@@ -39,8 +40,25 @@ export function AdminGuard({ children }: AdminGuardProps) {
 
     checkAccess();
 
+    let unsubscribe: (() => void) | null = null;
+    getSupabaseClientOrNull()
+      .then((supabase) => {
+        if (!active || !supabase) return;
+        const { data } = supabase.auth.onAuthStateChange((event) => {
+          if (!active) return;
+          if (event === "SIGNED_OUT") {
+            setAuthorized(false);
+          } else if (event === "SIGNED_IN" || event === "TOKEN_REFRESHED") {
+            checkAccess();
+          }
+        });
+        unsubscribe = () => data.subscription.unsubscribe();
+      })
+      .catch(() => {});
+
     return () => {
       active = false;
+      if (unsubscribe) unsubscribe();
     };
   }, [location.pathname]);
 

@@ -1,0 +1,57 @@
+{
+  "schema": "semear.cemaden-public-rain-snapshot.v1",
+  "source": {
+    "endpoint": "https://resources.cemaden.gov.br/dados/311_24.json",
+    "retrieved_at_utc": "2026-11-26T23:45:40.1648109Z",
+    "updated_at_utc": "2026-11-26 23:44:41 UTC",
+    "raw_file": "cemaden-311-24-raw.jsonp",
+    "raw_sha256": "9e4c04b9a9285772e9f4aa880bd19f381277db3a2dcf040c624afc0ca72b231c",
+    "raw_bytes": 2239553,
+    "measurement": "accumulated rainfall shown by the CEMADEN public map",
+    "measurement_window_hours": 24,
+    "unit": "mm",
+    "time_basis": "UTC as given by the source update timestamp",
+    "station_altitude": "Not supplied in this feed.",
+    "interpretation": "Current map snapshot only; not a historical 19–25 November time series.",
+    "station_status_interpretation": "Numeric status is preserved as delivered and is not mapped to an operational meaning here.",
+    "missing_value_interpretation": "null remains unavailable in the source response and is not converted to zero."
+  },
+  "stations": [
+    {
+      "acumulado": 50.4,
+      "cidade": "VOLTA REDONDA",
+      "codestacao": "330630501A",
+      "codibge": 3306305,
+      "idestacao": 7629,
+      "idmunicipio": 3285,
+      "idrede": 11,
+      "idtipoestacao": 1,
+      "latitude": -22.5017,
+      "longitude": -44.1159,
+      "nomeestacao": "Retiro",
+      "nomerede": "Centro Nacional de Monitoramento e Alertas de Desastres Naturais",
+      "sigla": "CEMADEN",
+      "status": 0,
+      "tipoestacao": "Pluviométrica",
+      "uf": "RJ"
+    },
+    {
+      "acumulado": null,
+      "cidade": "VOLTA REDONDA",
+      "codestacao": "330630502A",
+      "codibge": 3306305,
+      "idestacao": 7630,
+      "idmunicipio": 3285,
+      "idrede": 11,
+      "idtipoestacao": 1,
+      "latitude": -22.4639,
+      "longitude": -44.0942,
+      "nomeestacao": "Santa Cruz",
+      "nomerede": "Centro Nacional de Monitoramento e Alertas de Desastres Naturais",
+      "sigla": "CEMADEN",
+      "status": 0,
+      "tipoestacao": "Pluviométrica",
+      "uf": "RJ"
+    }
+  ]
+}

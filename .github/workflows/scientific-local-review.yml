@@ -1,0 +1,15 @@
+name: Revisão científica local-first (manual)
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Testar contratos sem credenciais
+        run: node --test tests/scientific-pipeline.test.mjs tests/scientific-events.test.mjs tests/scientific-evidence-review.test.mjs tests/csp-report-only.test.mjs tests/scientific-revisions.test.mjs tests/scientific-public-snapshot.test.mjs tests/csp-html-guard.test.mjs

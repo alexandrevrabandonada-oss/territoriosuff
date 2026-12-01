@@ -8,6 +8,7 @@ import { StaticRouter } from "react-router";
 
 import App from "../src/App";
 import { getStaticMetadataFileName } from "../src/content/siteMetadata";
+import { synchronizePrerenderedHtmlPrecache } from "./prerender-precache";
 
 const ROUTES = ["/", "/dados", "/relatorios", "/transparencia", "/mapa"] as const;
 const RENDER_TIMEOUT_MS = 30_000;
@@ -62,12 +63,12 @@ function renderRoute(pathname: string): Promise<string> {
   });
 }
 
-function injectMarkup(documentHtml: string, markup: string) {
+function injectMarkup(documentHtml: string, markup: string, route: typeof ROUTES[number]) {
   const rootPattern = /<div id="root"><\/div>/;
   if (!rootPattern.test(documentHtml)) {
     throw new Error("Unable to find the empty #root element in built HTML.");
   }
-  return documentHtml.replace(rootPattern, `<div id="root" data-prerendered="true">${markup}</div>`);
+  return documentHtml.replace(rootPattern, `<div id="root" data-prerendered="true" data-prerendered-path="${route}">${markup}</div>`);
 }
 
 async function optimizeCriticalCss(documentHtml: string, distDir: string) {
@@ -87,9 +88,7 @@ async function optimizeCriticalCss(documentHtml: string, distDir: string) {
     .replace(
       /<link\b[^>]*rel="stylesheet"[^>]*href="(\/assets\/[^"]+\.css)"[^>]*>/,
       (_link, href: string) => `<style data-prerender-critical="true">${criticalStyle}</style><link crossorigin data-deferred-stylesheet="true" data-href="${href}">`
-    )
-    .replace(/\s*<link rel="modulepreload"[^>]*>\s*/g, "\n")
-    .replace(/<script>\(\(\)=>\{const routes=[\s\S]*?<\/script>\s*/, "");
+    );
 }
 
 async function main() {
@@ -102,7 +101,7 @@ async function main() {
       : path.join(seoDir, `${getStaticMetadataFileName(route)}.html`);
     const sourceHtml = await fs.readFile(sourcePath, "utf8");
     const markup = await renderRoute(route);
-    const prerenderedHtml = await optimizeCriticalCss(injectMarkup(sourceHtml, markup), distDir);
+    const prerenderedHtml = await optimizeCriticalCss(injectMarkup(sourceHtml, markup, route), distDir);
 
     await fs.writeFile(sourcePath, prerenderedHtml, "utf8");
 
@@ -113,7 +112,9 @@ async function main() {
     }
   }
 
+  const precacheRevisions = await synchronizePrerenderedHtmlPrecache(distDir, ROUTES);
   console.log(`Prerendered ${ROUTES.length} performance-critical routes with hydratable HTML.`);
+  console.log(`Synchronized ${precacheRevisions.length} Workbox HTML precache revisions to final prerendered bytes.`);
 }
 
 await main();

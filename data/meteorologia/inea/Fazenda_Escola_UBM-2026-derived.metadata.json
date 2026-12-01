@@ -1,0 +1,70 @@
+{
+  "source": "INEA public hydrometeorological telemetry workbook",
+  "source_url": "https://drive.google.com/drive/folders/1jOfCAhb8llozzsAOE-KW9NJYC_ivcgNx?usp=share_link",
+  "source_file": "Fazenda_Escola_UBM.original.xlsx",
+  "source_sha256": "78fe0bcfcce852061f526dd96189f830e973c59b2334d4afdbccf5e26943694c",
+  "source_bytes": 28055622,
+  "local_file_created_at_utc": "2026-11-26T23:47:26.100Z",
+  "local_file_timestamp_note": "Filesystem creation time of the preserved downloaded copy; not a publisher-provided source timestamp.",
+  "inventory_file": "InventarioINEA2026.original.xlsx",
+  "inventory_sha256": "11fd513ad4d477380f87047a0f895ba3f1621ad9b9568232e82d47f0ed9df3e8",
+  "inventory_active_sheet": "INVENTÁRIO",
+  "inventory_inactive_sheet": "Inventário_Desativadas",
+  "inventory_direct_volta_redonda_rows": 0,
+  "station": {
+    "name": "Fazenda Escola UBM",
+    "municipality": "Barra Mansa",
+    "rainfall_station_code_ana": "2244167",
+    "level_station_code_ana": "58288000",
+    "latitude": "-22.597683",
+    "longitude": "-44.169707000000002",
+    "altitude_raw": "Não Possui",
+    "altitude_m": null,
+    "river": "Rio Barra Mansa",
+    "basin": "Bacia do curso Medio Superior do Paraiba do Sul",
+    "inventory_source_row": 35
+  },
+  "source_sheet": "2026",
+  "source_header": {
+    "rainfall_correction_column_d_mm_raw": "Correção chuva (mm)",
+    "rainfall_comment_raw": "Comentários Chuva",
+    "level_column_c_m_raw": "Nivel (m)",
+    "level_origin_raw": "Origem Nível",
+    "level_correction_column_e_m_raw": "Correção Nível (m)",
+    "level_comment_raw": "Comentários Nivel",
+    "rainfall_column_b_mm_raw": "Chuva (mm)",
+    "level_classification_raw": "Classificação de dados de nível",
+    "rainfall_origin_raw": "Origem Chuva",
+    "rainfall_classification_raw": "Classificação de dados de chuva"
+  },
+  "source_time_basis": "Column header says GMT; timestamps are retained as UTC labels without local-time conversion.",
+  "expected_interval_seconds": 900,
+  "rows": 18406,
+  "first_timestamp_utc": "2026-01-01T00:00:00.000Z",
+  "last_timestamp_utc": "2026-07-11T17:15:00.000Z",
+  "interval_counts_seconds": {
+    "900": 18405
+  },
+  "rainfall_classification_counts": {
+    "Bruto": 18404,
+    "Invalidado": 1,
+    "Ausente": 1
+  },
+  "level_classification_counts": {
+    "Bruto": 13431,
+    "Suspeito": 3571,
+    "Ajustado": 1403,
+    "Ausente": 1
+  },
+  "rainfall_empty_values": 1,
+  "rainfall_zero_values": 17144,
+  "target_aurassure_window_utc": "[2026-11-19T03:00:00Z, 2026-11-26T03:00:00Z)",
+  "target_window_records": 0,
+  "target_window_status": "No source rows: this source ends before the target window; not interpreted as zero rainfall.",
+  "derived_file": "Fazenda_Escola_UBM-2026-derived.ndjson",
+  "derived_sha256": "c5c1017f32bb93996d33057be994ff9c768edc1d7e3dd15678b360d61d8d6983",
+  "derived_bytes": 8098218,
+  "created_at_utc": "2026-11-27T00:09:04.110Z",
+  "interpretation_limit": "Fazenda Escola UBM is in Barra Mansa, not Volta Redonda. The series is a nearby hydrological record, not a local station substitute or evidence about air pollution.",
+  "quality_limit": "Source classifications and corrections are preserved verbatim. Bruto, Ajustado, Suspeito and Invalidado are not collapsed into one validity judgment."
+}

@@ -1,0 +1,1969 @@
+{
+  "schemaVersion": 1,
+  "municipality": {
+    "name": "Volta Redonda",
+    "uf": "RJ",
+    "ibgeCode7": "3306305",
+    "ibgeCode6": "330630"
+  },
+  "extractedAt": "2026-12-01T19:51:33.463Z",
+  "source": {
+    "name": "Ministério da Saúde — API Dados Abertos CNES",
+    "endpoint": "https://apidadosabertos.saude.gov.br/cnes/estabelecimentos?codigo_municipio=330630",
+    "pagesFetched": 62,
+    "pageHashes": [
+      {
+        "offset": 0,
+        "count": 20,
+        "sha256": "01c46d61971a194fef307e9a710a7f344cc8ab4c63fc275e14a42c7873f273fa",
+        "bytes": 32871
+      },
+      {
+        "offset": 20,
+        "count": 20,
+        "sha256": "47e13932508fc88fa948d5381c1d0f131b1354dc42b45aa5e63536b089fce7b2",
+        "bytes": 32810
+      },
+      {
+        "offset": 40,
+        "count": 20,
+        "sha256": "0639f683d24ee4192049f2f83ebd8d09c2e74f3dbb5b3a90b6d87741eedadd92",
+        "bytes": 32768
+      },
+      {
+        "offset": 60,
+        "count": 20,
+        "sha256": "45dad0750dd24f166798b129fcbbac6d083725379d4fef2280e1be3065915469",
+        "bytes": 32768
+      },
+      {
+        "offset": 80,
+        "count": 20,
+        "sha256": "e1865b5ea5fd7d536bafc316a0c3dce4956652abb27a0ea2218819d83d5b8180",
+        "bytes": 32480
+      },
+      {
+        "offset": 100,
+        "count": 20,
+        "sha256": "37c1143d3cfe307a6518505dc5c60335fcd83b6968cd9f5012d5a9b4862f938c",
+        "bytes": 32553
+      },
+      {
+        "offset": 120,
+        "count": 20,
+        "sha256": "f6778751a2b270da662237f4166845459f4f558eb09b7700ca95f7ca3fba2d27",
+        "bytes": 32463
+      },
+      {
+        "offset": 140,
+        "count": 20,
+        "sha256": "bf56034ab7f410317c8cb085ace800480fa98fb8f011ad9c2747548115ac80e9",
+        "bytes": 32717
+      },
+      {
+        "offset": 160,
+        "count": 20,
+        "sha256": "8c154107085ad06b09ed3a8ce7d8b6f5aff70db09a0a5ad0df6c9d70d8199d0e",
+        "bytes": 32618
+      },
+      {
+        "offset": 180,
+        "count": 20,
+        "sha256": "1eed4927fb449f4ec12efec079e7d7c1d2000514bf8ee9eb2c66a56e7193f4f5",
+        "bytes": 32367
+      },
+      {
+        "offset": 200,
+        "count": 20,
+        "sha256": "09936b95b94c9ca3488a212b3edde6f68f2b987dce8b0f068f9f7bd841645a2f",
+        "bytes": 32642
+      },
+      {
+        "offset": 220,
+        "count": 20,
+        "sha256": "d786f7ba508dd1813e9691fc98c521999ee0fa57f04bbce51c211b85bc0a7b69",
+        "bytes": 32992
+      },
+      {
+        "offset": 240,
+        "count": 20,
+        "sha256": "d48142260500054f89696e470d8ac324e27c1c0d741b6a1d498b380410e18f7d",
+        "bytes": 32820
+      },
+      {
+        "offset": 260,
+        "count": 20,
+        "sha256": "e9f90a2e287481e9bb07731056cc2ebf8c8f3ced82d1eb0b896c03202bcea838",
+        "bytes": 32584
+      },
+      {
+        "offset": 280,
+        "count": 20,
+        "sha256": "23d05784a98248e60ee2f5bdfa162d2436c425314a1f846e00ff3f5178a8cb7a",
+        "bytes": 32221
+      },
+      {
+        "offset": 300,
+        "count": 20,
+        "sha256": "c97c521f30b2f69c3f75ac313ab59d24b00f87a3ca96fb0ae61ed36ce0b5d2cf",
+        "bytes": 32655
+      },
+      {
+        "offset": 320,
+        "count": 20,
+        "sha256": "4d23b835049d15c8c8f47cd2f0e366321d4eca4c8bb54c67b514a58b21dd131a",
+        "bytes": 32500
+      },
+      {
+        "offset": 340,
+        "count": 20,
+        "sha256": "08b37439e025a2db04307a3d736ec759a472e2ff555f78598195d51b1d2130c9",
+        "bytes": 32660
+      },
+      {
+        "offset": 360,
+        "count": 20,
+        "sha256": "9823613e80f312c043bfe694e3580b3dcfab56fad79ce926d9350244bb3278f9",
+        "bytes": 32503
+      },
+      {
+        "offset": 380,
+        "count": 20,
+        "sha256": "fa8d88bc5b5194d888f274d170ff7f72a34d63f605235a704a50647b437b99d0",
+        "bytes": 32070
+      },
+      {
+        "offset": 400,
+        "count": 20,
+        "sha256": "ee2f59dd5fc22e3df113da22fbad5fb7d6a65ac24c8b8964ad96d2b984fb5b05",
+        "bytes": 32260
+      },
+      {
+        "offset": 420,
+        "count": 20,
+        "sha256": "bac88e1781a22e311309b0331df436847348bac98d8df4c51f572cce62b962c8",
+        "bytes": 31827
+      },
+      {
+        "offset": 440,
+        "count": 20,
+        "sha256": "640f764a3466bb3f12dce7abe0aec7f07d67c5e859315adb750cf5e1b4c8dcdd",
+        "bytes": 31844
+      },
+      {
+        "offset": 460,
+        "count": 20,
+        "sha256": "b3277764f058e43d950d48fd6dd1d1f0d90975f9074345901463766a0612e7c1",
+        "bytes": 31589
+      },
+      {
+        "offset": 480,
+        "count": 20,
+        "sha256": "80da333692066c73fbbd0c271dea5a208f1b1aa00d244cd2b32d4a72855cc7a9",
+        "bytes": 32214
+      },
+      {
+        "offset": 500,
+        "count": 20,
+        "sha256": "e9e31f0799042a4f4d5149a36ce456a58d90e0c456cddc69291b89d0a2f58df9",
+        "bytes": 32704
+      },
+      {
+        "offset": 520,
+        "count": 20,
+        "sha256": "01f42f118a35df9328baebb2159d0eed5bf04d8f72a27dc34f761026dd112ec2",
+        "bytes": 32873
+      },
+      {
+        "offset": 540,
+        "count": 20,
+        "sha256": "3c5537a6c3ae739166e5c753f43baf20232072c65d8706313e37e9896a46fb06",
+        "bytes": 32951
+      },
+      {
+        "offset": 560,
+        "count": 20,
+        "sha256": "af4247dfeb88ad38cb4e71d015d93d4ca0697e365b34d832aaf9219c93da9bf8",
+        "bytes": 32607
+      },
+      {
+        "offset": 580,
+        "count": 20,
+        "sha256": "c85df17b95e899a63c0a919659af71891856320466f4d64a7faff18d1961df89",
+        "bytes": 33006
+      },
+      {
+        "offset": 600,
+        "count": 20,
+        "sha256": "6f7abc754a4e027cd42d3d070d67880901b38ce8661ab58ea9245e0f4884586f",
+        "bytes": 32968
+      },
+      {
+        "offset": 620,
+        "count": 20,
+        "sha256": "487c4c2914d47570f4c113bd29ab95624fee3320bc5bb4ba1593284eb2a2bcdf",
+        "bytes": 32595
+      },
+      {
+        "offset": 640,
+        "count": 20,
+        "sha256": "ffa5fdd0a2b9aea62526fcd609805f2345e181c8d0879b9b39c54532d0c13e75",
+        "bytes": 32209
+      },
+      {
+        "offset": 660,
+        "count": 20,
+        "sha256": "fb30fa45b39705bf49b201677f5ded7b11a167536d33c9b6bda1283dcc1044a3",
+        "bytes": 32104
+      },
+      {
+        "offset": 680,
+        "count": 20,
+        "sha256": "a97cb081694acd7a118447b468856b2a4abb92747eabb31220913328a9e3ad26",
+        "bytes": 31804
+      },
+      {
+        "offset": 700,
+        "count": 20,
+        "sha256": "46dfc333cfacf957645af40146f6237c8761ce70c0cad5d3bac843c13307c7eb",
+        "bytes": 32475
+      },
+      {
+        "offset": 720,
+        "count": 20,
+        "sha256": "5b1a294f2a0df4e6e942763f48e48b59d391de54c8a8fd6503acdd7aadecca45",
+        "bytes": 32451
+      },
+      {
+        "offset": 740,
+        "count": 20,
+        "sha256": "19cc66dde291ee31c417d9e211fcf97f02e4cc0bb3c8a21aa83f1ea0f1d32277",
+        "bytes": 32164
+      },
+      {
+        "offset": 760,
+        "count": 20,
+        "sha256": "8c160d983f5aeeb1ae7361cfc4e8fbd784e4f3a69b03dd96bd3e19efc30478ed",
+        "bytes": 32370
+      },
+      {
+        "offset": 780,
+        "count": 20,
+        "sha256": "a8cef1a6f47b3d62026a7581053129251a9ad1839fdabfa9fd5e637b18d518a1",
+        "bytes": 32116
+      },
+      {
+        "offset": 800,
+        "count": 20,
+        "sha256": "2b67de3e9303bb36e0a41167da8453f7651e533d9a88457ddfc0fde2033ee201",
+        "bytes": 32381
+      },
+      {
+        "offset": 820,
+        "count": 20,
+        "sha256": "463ab04c3b3dff281a61540f44bf79c7e56df7d72ce5be1d78b5ebba69bba542",
+        "bytes": 31779
+      },
+      {
+        "offset": 840,
+        "count": 20,
+        "sha256": "2a50cdd715afce70bd643880e7af8bd7fbba6d4493ce8a88a851169092940c3d",
+        "bytes": 32104
+      },
+      {
+        "offset": 860,
+        "count": 20,
+        "sha256": "56dc5a8e9c2455302e278d4352a2a0519be9388c55d8e1b2179ee94216e43c4b",
+        "bytes": 32629
+      },
+      {
+        "offset": 880,
+        "count": 20,
+        "sha256": "9806b25c7a1ff853ca53dd60ca8ad7da96c411b7bb5752f553041b6e323ddb3d",
+        "bytes": 32587
+      },
+      {
+        "offset": 900,
+        "count": 20,
+        "sha256": "2a33c2f9f06f6d3d44e522c35f45423dcd8caed89148b28afb02aaefef9c3b58",
+        "bytes": 32349
+      },
+      {
+        "offset": 920,
+        "count": 20,
+        "sha256": "e2a6bda9fdbe2b68cf0bb77dc489b9f753f4916e20ad975390a68eaf5114d498",
+        "bytes": 32616
+      },
+      {
+        "offset": 940,
+        "count": 20,
+        "sha256": "f115fe94a38be6de8404a061c6545ba778994693010fd3e4f023b64e238f3f2c",
+        "bytes": 32612
+      },
+      {
+        "offset": 960,
+        "count": 20,
+        "sha256": "c64de829447ab85ea6821f3e45eeecd2e61edb7f693a2e76224439d9d0ad81f5",
+        "bytes": 32291
+      },
+      {
+        "offset": 980,
+        "count": 20,
+        "sha256": "d9f330b070232fd4794aebd843db3ad74760fe8c83d44ca93cb33be30dc4c06f",
+        "bytes": 32376
+      },
+      {
+        "offset": 1000,
+        "count": 20,
+        "sha256": "ae6945e8295fa72fcb4e73152b545912e60677795cd84e946c7ead058149369b",
+        "bytes": 32168
+      },
+      {
+        "offset": 1020,
+        "count": 20,
+        "sha256": "ac913b7c25c5361c1c9e9a172bb3196022a55286a42f4015855222ddbd7a924c",
+        "bytes": 32393
+      },
+      {
+        "offset": 1040,
+        "count": 20,
+        "sha256": "fd41d74601b2627bb21ab2f06c26f0a8e49e1290faac6931d7292b4638ea7054",
+        "bytes": 32657
+      },
+      {
+        "offset": 1060,
+        "count": 20,
+        "sha256": "261edb925c82d866bdeb66d2d14d3dc237a5ef001069cf6f31db2ea334bd619a",
+        "bytes": 32414
+      },
+      {
+        "offset": 1080,
+        "count": 20,
+        "sha256": "d1ac76dfc223f0ecc14930b4d1b74ec7c3bbae2057ad204faa889681bd803d36",
+        "bytes": 32131
+      },
+      {
+        "offset": 1100,
+        "count": 20,
+        "sha256": "e53525e33d205a5add6b34edd493ca9cc157f9a04e7f5a2f3d951bb37eca2656",
+        "bytes": 32735
+      },
+      {
+        "offset": 1120,
+        "count": 20,
+        "sha256": "0bcf8530e2ea6f806796bfec6cad756cf63b12c36cb8c6939cbc2f5ca4e2efcf",
+        "bytes": 32484
+      },
+      {
+        "offset": 1140,
+        "count": 20,
+        "sha256": "1b058e468f1514e29736d6dcc5460f463a9cf67292118cb80be2c9de1f0eb015",
+        "bytes": 32382
+      },
+      {
+        "offset": 1160,
+        "count": 20,
+        "sha256": "4fee24f9d0da74d8097542447d57fe4c8d08e87725192448d0f64fce4ac7c459",
+        "bytes": 32432
+      },
+      {
+        "offset": 1180,
+        "count": 20,
+        "sha256": "03208dfefc7942804f8d326e0832d6b67b013d1549b9d832d89fe9ac4f587147",
+        "bytes": 32499
+      },
+      {
+        "offset": 1200,
+        "count": 20,
+        "sha256": "3189b3c6a26b0abf0042884b890e9deb85d49a3ede49e66e53bc1ac529735220",
+        "bytes": 32618
+      },
+      {
+        "offset": 1220,
+        "count": 7,
+        "sha256": "14bbb2cacf564f66f4ba34d73b5bd7861e4e2f457328f58c285047becde82cd2",
+        "bytes": 11422
+      }
+    ]
+  },
+  "limitations": [
+    "O CNES registra estabelecimentos cadastrados (públicos e privados); a presença física de unidade não equivale a capacidade de leitos ocupados ou acesso efetivo.",
+    "Nomes de bairros no CNES seguem digitação administrativa do cadastro e podem divergir da malha oficial de 58 bairros do Censo IBGE 2022.",
+    "Coordenadas geográficas são opcionais no CNES e podem estar ausentes ou aproximadas em parte dos cadastros."
+  ],
+  "summary": {
+    "totalFacilities": 1227,
+    "susOrPublicEstimated": 158,
+    "ubsOrPostoCount": 52,
+    "hospitalCount": 19,
+    "upaOrProntoSocorroCount": 3,
+    "georeferencedCount": 1193
+  },
+  "byType": [
+    {
+      "code": 22,
+      "label": "Consultório Isolado",
+      "total": 814,
+      "susOrPublic": 2
+    },
+    {
+      "code": 4,
+      "label": "Policlínica",
+      "total": 124,
+      "susOrPublic": 23
+    },
+    {
+      "code": 39,
+      "label": "Unidade de Apoio Diagnose e Terapia (SADT)",
+      "total": 74,
+      "susOrPublic": 21
+    },
+    {
+      "code": 43,
+      "label": "Farmácia",
+      "total": 56,
+      "susOrPublic": 2
+    },
+    {
+      "code": 2,
+      "label": "Centro de Saúde / Unidade Básica (UBS/UBSF)",
+      "total": 52,
+      "susOrPublic": 52
+    },
+    {
+      "code": 36,
+      "label": "Clínica / Centro de Especialidade",
+      "total": 43,
+      "susOrPublic": 19
+    },
+    {
+      "code": 5,
+      "label": "Hospital Geral",
+      "total": 16,
+      "susOrPublic": 15
+    },
+    {
+      "code": 77,
+      "label": "Outro tipo CNES (77)",
+      "total": 7,
+      "susOrPublic": 0
+    },
+    {
+      "code": 42,
+      "label": "Unidade Móvel de Nível Pré-Hospitalar (SAMU)",
+      "total": 6,
+      "susOrPublic": 0
+    },
+    {
+      "code": 70,
+      "label": "Centro de Atenção Psicossocial (CAPS)",
+      "total": 5,
+      "susOrPublic": 5
+    },
+    {
+      "code": 40,
+      "label": "Unidade Móvel Terrestre",
+      "total": 3,
+      "susOrPublic": 1
+    },
+    {
+      "code": 7,
+      "label": "Hospital Especializado",
+      "total": 3,
+      "susOrPublic": 3
+    },
+    {
+      "code": 85,
+      "label": "Outro tipo CNES (85)",
+      "total": 2,
+      "susOrPublic": 1
+    },
+    {
+      "code": 50,
+      "label": "Unidade de Vigilância em Saúde",
+      "total": 2,
+      "susOrPublic": 2
+    },
+    {
+      "code": 68,
+      "label": "Secretaria de Saúde",
+      "total": 2,
+      "susOrPublic": 1
+    },
+    {
+      "code": 69,
+      "label": "Outro tipo CNES (69)",
+      "total": 2,
+      "susOrPublic": 0
+    },
+    {
+      "code": 75,
+      "label": "Outro tipo CNES (75)",
+      "total": 2,
+      "susOrPublic": 1
+    },
+    {
+      "code": 73,
+      "label": "Pronto Atendimento (UPA)",
+      "total": 2,
+      "susOrPublic": 1
+    },
+    {
+      "code": 60,
+      "label": "Outro tipo CNES (60)",
+      "total": 2,
+      "susOrPublic": 0
+    },
+    {
+      "code": 81,
+      "label": "Outro tipo CNES (81)",
+      "total": 2,
+      "susOrPublic": 2
+    },
+    {
+      "code": 74,
+      "label": "Outro tipo CNES (74)",
+      "total": 2,
+      "susOrPublic": 2
+    },
+    {
+      "code": 20,
+      "label": "Pronto Socorro Geral",
+      "total": 1,
+      "susOrPublic": 1
+    },
+    {
+      "code": 84,
+      "label": "Outro tipo CNES (84)",
+      "total": 1,
+      "susOrPublic": 1
+    },
+    {
+      "code": 79,
+      "label": "Outro tipo CNES (79)",
+      "total": 1,
+      "susOrPublic": 1
+    },
+    {
+      "code": 71,
+      "label": "Outro tipo CNES (71)",
+      "total": 1,
+      "susOrPublic": 1
+    },
+    {
+      "code": 76,
+      "label": "Outro tipo CNES (76)",
+      "total": 1,
+      "susOrPublic": 1
+    },
+    {
+      "code": 62,
+      "label": "Outro tipo CNES (62)",
+      "total": 1,
+      "susOrPublic": 0
+    }
+  ],
+  "byNeighborhood": [
+    {
+      "neighborhood": "VILA SANTA CECILIA",
+      "totalFacilities": 606,
+      "susOrPublic": 20,
+      "ubsOrPosto": 0,
+      "hospitalOrUrgency": 6
+    },
+    {
+      "neighborhood": "ATERRADO",
+      "totalFacilities": 84,
+      "susOrPublic": 15,
+      "ubsOrPosto": 1,
+      "hospitalOrUrgency": 1
+    },
+    {
+      "neighborhood": "RETIRO",
+      "totalFacilities": 52,
+      "susOrPublic": 9,
+      "ubsOrPosto": 3,
+      "hospitalOrUrgency": 2
+    },
+    {
+      "neighborhood": "VILA STA CECILIA",
+      "totalFacilities": 98,
+      "susOrPublic": 7,
+      "ubsOrPosto": 0,
+      "hospitalOrUrgency": 0
+    },
+    {
+      "neighborhood": "CONFORTO",
+      "totalFacilities": 24,
+      "susOrPublic": 7,
+      "ubsOrPosto": 1,
+      "hospitalOrUrgency": 1
+    },
+    {
+      "neighborhood": "VILA MURY",
+      "totalFacilities": 21,
+      "susOrPublic": 7,
+      "ubsOrPosto": 2,
+      "hospitalOrUrgency": 0
+    },
+    {
+      "neighborhood": "NOSSA SENHORA DAS GR",
+      "totalFacilities": 12,
+      "susOrPublic": 6,
+      "ubsOrPosto": 0,
+      "hospitalOrUrgency": 0
+    },
+    {
+      "neighborhood": "SAO GERALDO",
+      "totalFacilities": 11,
+      "susOrPublic": 5,
+      "ubsOrPosto": 2,
+      "hospitalOrUrgency": 2
+    },
+    {
+      "neighborhood": "JARDIM AMALIA",
+      "totalFacilities": 38,
+      "susOrPublic": 4,
+      "ubsOrPosto": 0,
+      "hospitalOrUrgency": 3
+    },
+    {
+      "neighborhood": "NITEROI",
+      "totalFacilities": 19,
+      "susOrPublic": 4,
+      "ubsOrPosto": 1,
+      "hospitalOrUrgency": 1
+    },
+    {
+      "neighborhood": "VOLDAC",
+      "totalFacilities": 7,
+      "susOrPublic": 4,
+      "ubsOrPosto": 0,
+      "hospitalOrUrgency": 0
+    },
+    {
+      "neighborhood": "VILA BRASILIA",
+      "totalFacilities": 5,
+      "susOrPublic": 4,
+      "ubsOrPosto": 1,
+      "hospitalOrUrgency": 0
+    },
+    {
+      "neighborhood": "SANTO AGOSTINHO",
+      "totalFacilities": 11,
+      "susOrPublic": 3,
+      "ubsOrPosto": 1,
+      "hospitalOrUrgency": 0
+    },
+    {
+      "neighborhood": "SIDERLANDIA",
+      "totalFacilities": 5,
+      "susOrPublic": 3,
+      "ubsOrPosto": 2,
+      "hospitalOrUrgency": 0
+    },
+    {
+      "neighborhood": "JARDIM PARAIBA",
+      "totalFacilities": 5,
+      "susOrPublic": 3,
+      "ubsOrPosto": 1,
+      "hospitalOrUrgency": 1
+    },
+    {
+      "neighborhood": "VOLTA GRANDE",
+      "totalFacilities": 4,
+      "susOrPublic": 3,
+      "ubsOrPosto": 1,
+      "hospitalOrUrgency": 0
+    },
+    {
+      "neighborhood": "LARANJAL",
+      "totalFacilities": 21,
+      "susOrPublic": 2,
+      "ubsOrPosto": 0,
+      "hospitalOrUrgency": 2
+    },
+    {
+      "neighborhood": "JARDIM BELVEDERE",
+      "totalFacilities": 14,
+      "susOrPublic": 2,
+      "ubsOrPosto": 1,
+      "hospitalOrUrgency": 0
+    },
+    {
+      "neighborhood": "SESSENTA",
+      "totalFacilities": 9,
+      "susOrPublic": 2,
+      "ubsOrPosto": 1,
+      "hospitalOrUrgency": 0
+    },
+    {
+      "neighborhood": "AGUA LIMPA",
+      "totalFacilities": 5,
+      "susOrPublic": 2,
+      "ubsOrPosto": 2,
+      "hospitalOrUrgency": 0
+    },
+    {
+      "neighborhood": "VILA RICA",
+      "totalFacilities": 3,
+      "susOrPublic": 2,
+      "ubsOrPosto": 1,
+      "hospitalOrUrgency": 0
+    },
+    {
+      "neighborhood": "ACUDE I",
+      "totalFacilities": 3,
+      "susOrPublic": 2,
+      "ubsOrPosto": 1,
+      "hospitalOrUrgency": 0
+    },
+    {
+      "neighborhood": "ROMA",
+      "totalFacilities": 3,
+      "susOrPublic": 2,
+      "ubsOrPosto": 1,
+      "hospitalOrUrgency": 0
+    },
+    {
+      "neighborhood": "TRES POCOS",
+      "totalFacilities": 2,
+      "susOrPublic": 2,
+      "ubsOrPosto": 1,
+      "hospitalOrUrgency": 0
+    },
+    {
+      "neighborhood": "SANTA CRUZ",
+      "totalFacilities": 2,
+      "susOrPublic": 2,
+      "ubsOrPosto": 1,
+      "hospitalOrUrgency": 0
+    },
+    {
+      "neighborhood": "SAO JOAO",
+      "totalFacilities": 22,
+      "susOrPublic": 1,
+      "ubsOrPosto": 1,
+      "hospitalOrUrgency": 0
+    },
+    {
+      "neighborhood": "CENTRO",
+      "totalFacilities": 16,
+      "susOrPublic": 1,
+      "ubsOrPosto": 0,
+      "hospitalOrUrgency": 0
+    },
+    {
+      "neighborhood": "SANTA CECILIA",
+      "totalFacilities": 8,
+      "susOrPublic": 1,
+      "ubsOrPosto": 0,
+      "hospitalOrUrgency": 0
+    },
+    {
+      "neighborhood": "SAO LUCAS",
+      "totalFacilities": 7,
+      "susOrPublic": 1,
+      "ubsOrPosto": 1,
+      "hospitalOrUrgency": 0
+    },
+    {
+      "neighborhood": "CASA DE PEDRA",
+      "totalFacilities": 7,
+      "susOrPublic": 1,
+      "ubsOrPosto": 0,
+      "hospitalOrUrgency": 1
+    },
+    {
+      "neighborhood": "PONTE ALTA",
+      "totalFacilities": 4,
+      "susOrPublic": 1,
+      "ubsOrPosto": 1,
+      "hospitalOrUrgency": 0
+    },
+    {
+      "neighborhood": "EUCALIPTAL",
+      "totalFacilities": 4,
+      "susOrPublic": 1,
+      "ubsOrPosto": 1,
+      "hospitalOrUrgency": 0
+    },
+    {
+      "neighborhood": "SAO LUIZ",
+      "totalFacilities": 3,
+      "susOrPublic": 1,
+      "ubsOrPosto": 1,
+      "hospitalOrUrgency": 0
+    },
+    {
+      "neighborhood": "ACUDE II",
+      "totalFacilities": 2,
+      "susOrPublic": 1,
+      "ubsOrPosto": 1,
+      "hospitalOrUrgency": 0
+    },
+    {
+      "neighborhood": "BELO HORIZONTE",
+      "totalFacilities": 2,
+      "susOrPublic": 1,
+      "ubsOrPosto": 1,
+      "hospitalOrUrgency": 0
+    },
+    {
+      "neighborhood": "MARIANA TORRES",
+      "totalFacilities": 2,
+      "susOrPublic": 1,
+      "ubsOrPosto": 1,
+      "hospitalOrUrgency": 0
+    },
+    {
+      "neighborhood": "ROMA I",
+      "totalFacilities": 2,
+      "susOrPublic": 1,
+      "ubsOrPosto": 1,
+      "hospitalOrUrgency": 0
+    },
+    {
+      "neighborhood": "SIDEROPOLIS",
+      "totalFacilities": 2,
+      "susOrPublic": 1,
+      "ubsOrPosto": 1,
+      "hospitalOrUrgency": 0
+    },
+    {
+      "neighborhood": "VILA AMERICANA",
+      "totalFacilities": 2,
+      "susOrPublic": 1,
+      "ubsOrPosto": 1,
+      "hospitalOrUrgency": 0
+    },
+    {
+      "neighborhood": "PADRE JOSIMO",
+      "totalFacilities": 2,
+      "susOrPublic": 1,
+      "ubsOrPosto": 1,
+      "hospitalOrUrgency": 0
+    },
+    {
+      "neighborhood": "COQUEIROS",
+      "totalFacilities": 1,
+      "susOrPublic": 1,
+      "ubsOrPosto": 1,
+      "hospitalOrUrgency": 0
+    },
+    {
+      "neighborhood": "BELMONTE",
+      "totalFacilities": 1,
+      "susOrPublic": 1,
+      "ubsOrPosto": 1,
+      "hospitalOrUrgency": 0
+    },
+    {
+      "neighborhood": "RUSTICO",
+      "totalFacilities": 1,
+      "susOrPublic": 1,
+      "ubsOrPosto": 1,
+      "hospitalOrUrgency": 0
+    },
+    {
+      "neighborhood": "SANTA RITA ZARUR",
+      "totalFacilities": 1,
+      "susOrPublic": 1,
+      "ubsOrPosto": 1,
+      "hospitalOrUrgency": 0
+    },
+    {
+      "neighborhood": "ROMA II",
+      "totalFacilities": 1,
+      "susOrPublic": 1,
+      "ubsOrPosto": 1,
+      "hospitalOrUrgency": 0
+    },
+    {
+      "neighborhood": "JARDIM TIRADENTES",
+      "totalFacilities": 1,
+      "susOrPublic": 1,
+      "ubsOrPosto": 0,
+      "hospitalOrUrgency": 0
+    },
+    {
+      "neighborhood": "249",
+      "totalFacilities": 1,
+      "susOrPublic": 1,
+      "ubsOrPosto": 1,
+      "hospitalOrUrgency": 0
+    },
+    {
+      "neighborhood": "CAIEIRAS",
+      "totalFacilities": 1,
+      "susOrPublic": 1,
+      "ubsOrPosto": 1,
+      "hospitalOrUrgency": 0
+    },
+    {
+      "neighborhood": "DOM BOSCO",
+      "totalFacilities": 1,
+      "susOrPublic": 1,
+      "ubsOrPosto": 1,
+      "hospitalOrUrgency": 0
+    },
+    {
+      "neighborhood": "VOLTA GRANDE 3",
+      "totalFacilities": 1,
+      "susOrPublic": 1,
+      "ubsOrPosto": 1,
+      "hospitalOrUrgency": 0
+    },
+    {
+      "neighborhood": "CANDELARIA",
+      "totalFacilities": 1,
+      "susOrPublic": 1,
+      "ubsOrPosto": 1,
+      "hospitalOrUrgency": 0
+    },
+    {
+      "neighborhood": "SAO CARLOS",
+      "totalFacilities": 1,
+      "susOrPublic": 1,
+      "ubsOrPosto": 1,
+      "hospitalOrUrgency": 0
+    },
+    {
+      "neighborhood": "CONJ HAB VILA RICA",
+      "totalFacilities": 1,
+      "susOrPublic": 1,
+      "ubsOrPosto": 1,
+      "hospitalOrUrgency": 0
+    },
+    {
+      "neighborhood": "VERDE VALE",
+      "totalFacilities": 1,
+      "susOrPublic": 1,
+      "ubsOrPosto": 1,
+      "hospitalOrUrgency": 0
+    },
+    {
+      "neighborhood": "NOVA PRIMAVERA",
+      "totalFacilities": 1,
+      "susOrPublic": 1,
+      "ubsOrPosto": 1,
+      "hospitalOrUrgency": 0
+    },
+    {
+      "neighborhood": "STO AGOSTINHO",
+      "totalFacilities": 1,
+      "susOrPublic": 1,
+      "ubsOrPosto": 0,
+      "hospitalOrUrgency": 1
+    },
+    {
+      "neighborhood": "PARQUE DAS ILHAS",
+      "totalFacilities": 1,
+      "susOrPublic": 1,
+      "ubsOrPosto": 0,
+      "hospitalOrUrgency": 0
+    },
+    {
+      "neighborhood": "VILA RICA TRES POC",
+      "totalFacilities": 1,
+      "susOrPublic": 1,
+      "ubsOrPosto": 0,
+      "hospitalOrUrgency": 0
+    },
+    {
+      "neighborhood": "RIO DAS FLORES",
+      "totalFacilities": 1,
+      "susOrPublic": 1,
+      "ubsOrPosto": 0,
+      "hospitalOrUrgency": 1
+    },
+    {
+      "neighborhood": "N S DAS GRACAS",
+      "totalFacilities": 1,
+      "susOrPublic": 1,
+      "ubsOrPosto": 0,
+      "hospitalOrUrgency": 0
+    },
+    {
+      "neighborhood": "SAO SEBATIAO",
+      "totalFacilities": 1,
+      "susOrPublic": 1,
+      "ubsOrPosto": 1,
+      "hospitalOrUrgency": 0
+    },
+    {
+      "neighborhood": "MONTE CASTELO",
+      "totalFacilities": 6,
+      "susOrPublic": 0,
+      "ubsOrPosto": 0,
+      "hospitalOrUrgency": 0
+    },
+    {
+      "neighborhood": "BELA VISTA",
+      "totalFacilities": 5,
+      "susOrPublic": 0,
+      "ubsOrPosto": 0,
+      "hospitalOrUrgency": 0
+    },
+    {
+      "neighborhood": "AERO CLUBE",
+      "totalFacilities": 4,
+      "susOrPublic": 0,
+      "ubsOrPosto": 0,
+      "hospitalOrUrgency": 0
+    },
+    {
+      "neighborhood": "JARDIM NORMANDIA",
+      "totalFacilities": 3,
+      "susOrPublic": 0,
+      "ubsOrPosto": 0,
+      "hospitalOrUrgency": 0
+    },
+    {
+      "neighborhood": "JARDIM VILA RICA T",
+      "totalFacilities": 2,
+      "susOrPublic": 0,
+      "ubsOrPosto": 0,
+      "hospitalOrUrgency": 0
+    },
+    {
+      "neighborhood": "BARREIRA CRAVO",
+      "totalFacilities": 2,
+      "susOrPublic": 0,
+      "ubsOrPosto": 0,
+      "hospitalOrUrgency": 0
+    },
+    {
+      "neighborhood": "JARDIM EUROPA",
+      "totalFacilities": 2,
+      "susOrPublic": 0,
+      "ubsOrPosto": 0,
+      "hospitalOrUrgency": 0
+    },
+    {
+      "neighborhood": "VILA STA CECILA",
+      "totalFacilities": 2,
+      "susOrPublic": 0,
+      "ubsOrPosto": 0,
+      "hospitalOrUrgency": 0
+    },
+    {
+      "neighborhood": "VILA SANTACECILIA",
+      "totalFacilities": 2,
+      "susOrPublic": 0,
+      "ubsOrPosto": 0,
+      "hospitalOrUrgency": 0
+    },
+    {
+      "neighborhood": "VILA SANTA CECILA",
+      "totalFacilities": 2,
+      "susOrPublic": 0,
+      "ubsOrPosto": 0,
+      "hospitalOrUrgency": 0
+    },
+    {
+      "neighborhood": "SAO LUIS",
+      "totalFacilities": 2,
+      "susOrPublic": 0,
+      "ubsOrPosto": 0,
+      "hospitalOrUrgency": 0
+    },
+    {
+      "neighborhood": "VILA SANTRA CECILIA",
+      "totalFacilities": 1,
+      "susOrPublic": 0,
+      "ubsOrPosto": 0,
+      "hospitalOrUrgency": 0
+    },
+    {
+      "neighborhood": "VILA SANTA CECICILIA",
+      "totalFacilities": 1,
+      "susOrPublic": 0,
+      "ubsOrPosto": 0,
+      "hospitalOrUrgency": 0
+    },
+    {
+      "neighborhood": "VILA RICA JD TIRA",
+      "totalFacilities": 1,
+      "susOrPublic": 0,
+      "ubsOrPosto": 0,
+      "hospitalOrUrgency": 0
+    },
+    {
+      "neighborhood": "AMARAL PEIXOTO",
+      "totalFacilities": 1,
+      "susOrPublic": 0,
+      "ubsOrPosto": 0,
+      "hospitalOrUrgency": 0
+    },
+    {
+      "neighborhood": "LIMOEIRO",
+      "totalFacilities": 1,
+      "susOrPublic": 0,
+      "ubsOrPosto": 0,
+      "hospitalOrUrgency": 0
+    },
+    {
+      "neighborhood": "JARDIM ESPERANCA",
+      "totalFacilities": 1,
+      "susOrPublic": 0,
+      "ubsOrPosto": 0,
+      "hospitalOrUrgency": 0
+    },
+    {
+      "neighborhood": "SANTA ROSA",
+      "totalFacilities": 1,
+      "susOrPublic": 0,
+      "ubsOrPosto": 0,
+      "hospitalOrUrgency": 0
+    },
+    {
+      "neighborhood": "JARDIM VENEZA",
+      "totalFacilities": 1,
+      "susOrPublic": 0,
+      "ubsOrPosto": 0,
+      "hospitalOrUrgency": 0
+    },
+    {
+      "neighborhood": "VOLTA REDONDA",
+      "totalFacilities": 1,
+      "susOrPublic": 0,
+      "ubsOrPosto": 0,
+      "hospitalOrUrgency": 0
+    },
+    {
+      "neighborhood": "VILA SANTA CECLIA",
+      "totalFacilities": 1,
+      "susOrPublic": 0,
+      "ubsOrPosto": 0,
+      "hospitalOrUrgency": 0
+    },
+    {
+      "neighborhood": "VILASANTA CECILIA",
+      "totalFacilities": 1,
+      "susOrPublic": 0,
+      "ubsOrPosto": 0,
+      "hospitalOrUrgency": 0
+    },
+    {
+      "neighborhood": "JARDIM PRIMAVERA",
+      "totalFacilities": 1,
+      "susOrPublic": 0,
+      "ubsOrPosto": 0,
+      "hospitalOrUrgency": 0
+    },
+    {
+      "neighborhood": "JARDIM AMALIA I",
+      "totalFacilities": 1,
+      "susOrPublic": 0,
+      "ubsOrPosto": 0,
+      "hospitalOrUrgency": 0
+    },
+    {
+      "neighborhood": "JD AMALIA",
+      "totalFacilities": 1,
+      "susOrPublic": 0,
+      "ubsOrPosto": 0,
+      "hospitalOrUrgency": 0
+    },
+    {
+      "neighborhood": "COLINA",
+      "totalFacilities": 1,
+      "susOrPublic": 0,
+      "ubsOrPosto": 0,
+      "hospitalOrUrgency": 0
+    },
+    {
+      "neighborhood": "BEIRA RIO RETIRO",
+      "totalFacilities": 1,
+      "susOrPublic": 0,
+      "ubsOrPosto": 0,
+      "hospitalOrUrgency": 0
+    },
+    {
+      "neighborhood": "J AMALIA",
+      "totalFacilities": 1,
+      "susOrPublic": 0,
+      "ubsOrPosto": 0,
+      "hospitalOrUrgency": 0
+    },
+    {
+      "neighborhood": "JARDIM PONTE ALTA",
+      "totalFacilities": 1,
+      "susOrPublic": 0,
+      "ubsOrPosto": 0,
+      "hospitalOrUrgency": 0
+    },
+    {
+      "neighborhood": "322",
+      "totalFacilities": 1,
+      "susOrPublic": 0,
+      "ubsOrPosto": 0,
+      "hospitalOrUrgency": 0
+    },
+    {
+      "neighborhood": "JARDIM BELVEDERE CID",
+      "totalFacilities": 1,
+      "susOrPublic": 0,
+      "ubsOrPosto": 0,
+      "hospitalOrUrgency": 0
+    },
+    {
+      "neighborhood": "VLA STA CECILIA",
+      "totalFacilities": 1,
+      "susOrPublic": 0,
+      "ubsOrPosto": 0,
+      "hospitalOrUrgency": 0
+    },
+    {
+      "neighborhood": "VILA S CECILIA",
+      "totalFacilities": 1,
+      "susOrPublic": 0,
+      "ubsOrPosto": 0,
+      "hospitalOrUrgency": 0
+    },
+    {
+      "neighborhood": "VILA SANTA CECILIA I",
+      "totalFacilities": 1,
+      "susOrPublic": 0,
+      "ubsOrPosto": 0,
+      "hospitalOrUrgency": 0
+    },
+    {
+      "neighborhood": "VILA STA CE CECILIA",
+      "totalFacilities": 1,
+      "susOrPublic": 0,
+      "ubsOrPosto": 0,
+      "hospitalOrUrgency": 0
+    },
+    {
+      "neighborhood": "STACECILIA",
+      "totalFacilities": 1,
+      "susOrPublic": 0,
+      "ubsOrPosto": 0,
+      "hospitalOrUrgency": 0
+    }
+  ],
+  "keyPublicFacilities": [
+    {
+      "cnes": "3252930",
+      "name": "CADEIA PUBLICA FRANZ DE CASTRO HOLZWARTH",
+      "typeCode": 2,
+      "typeLabel": "Centro de Saúde / Unidade Básica (UBS/UBSF)",
+      "neighborhood": "ROMA",
+      "management": "M",
+      "latitude": -22.48788,
+      "longitude": -44.024916
+    },
+    {
+      "cnes": "4540700",
+      "name": "POLO DE ATENDIMENTO E HIDRATACAO ATERRADO",
+      "typeCode": 2,
+      "typeLabel": "Centro de Saúde / Unidade Básica (UBS/UBSF)",
+      "neighborhood": "ATERRADO",
+      "management": "M",
+      "latitude": -22.506028,
+      "longitude": -44.088769
+    },
+    {
+      "cnes": "4505913",
+      "name": "POLO DE ATENDIMENTO E HIDRATACAO SAO GERALDO",
+      "typeCode": 2,
+      "typeLabel": "Centro de Saúde / Unidade Básica (UBS/UBSF)",
+      "neighborhood": "SAO GERALDO",
+      "management": "M",
+      "latitude": -22.523,
+      "longitude": -44.104
+    },
+    {
+      "cnes": "4505735",
+      "name": "POLO DE ATENDIMENTO E HIDRATACAO VILA MURY",
+      "typeCode": 2,
+      "typeLabel": "Centro de Saúde / Unidade Básica (UBS/UBSF)",
+      "neighborhood": "VILA MURY",
+      "management": "M",
+      "latitude": -22.499881,
+      "longitude": -44.104196
+    },
+    {
+      "cnes": "4505689",
+      "name": "POLO DE ATENDIMENTO E HIDRATACAO VOLTA GRANDE",
+      "typeCode": 2,
+      "typeLabel": "Centro de Saúde / Unidade Básica (UBS/UBSF)",
+      "neighborhood": "VOLTA GRANDE",
+      "management": "M",
+      "latitude": -22.483282,
+      "longitude": -44.08033
+    },
+    {
+      "cnes": "4083431",
+      "name": "SERVICO DE ATENDIMENTO DOMICILIAR",
+      "typeCode": 2,
+      "typeLabel": "Centro de Saúde / Unidade Básica (UBS/UBSF)",
+      "neighborhood": "NITEROI",
+      "management": "M",
+      "latitude": -22.500167,
+      "longitude": -44.087727
+    },
+    {
+      "cnes": "2797119",
+      "name": "UBS CAIEIRAS WILSON LEMOS COELHO",
+      "typeCode": 2,
+      "typeLabel": "Centro de Saúde / Unidade Básica (UBS/UBSF)",
+      "neighborhood": "CAIEIRAS",
+      "management": "M",
+      "latitude": -22.480006,
+      "longitude": -44.055643
+    },
+    {
+      "cnes": "2797151",
+      "name": "UBS CANDELARIA ZARIFO FERNANDES COELHO",
+      "typeCode": 2,
+      "typeLabel": "Centro de Saúde / Unidade Básica (UBS/UBSF)",
+      "neighborhood": "CANDELARIA",
+      "management": "M",
+      "latitude": -22.472596,
+      "longitude": -44.075112
+    },
+    {
+      "cnes": "2797127",
+      "name": "UBS DOM BOSCO JOSE HENRIQUE SOBRINHO",
+      "typeCode": 2,
+      "typeLabel": "Centro de Saúde / Unidade Básica (UBS/UBSF)",
+      "neighborhood": "DOM BOSCO",
+      "management": "M",
+      "latitude": -22.475389,
+      "longitude": -44.056902
+    },
+    {
+      "cnes": "3008258",
+      "name": "UBS JARDIM PARAIBA SEBASTIAO DA SILVEIRA GUIMARAES",
+      "typeCode": 2,
+      "typeLabel": "Centro de Saúde / Unidade Básica (UBS/UBSF)",
+      "neighborhood": "JARDIM PARAIBA",
+      "management": "M",
+      "latitude": -22.510414,
+      "longitude": -44.095747
+    },
+    {
+      "cnes": "24821",
+      "name": "UBS MONTE CASTELO MARIA DO CARMO OLIVEIRA RIOS TIA CARMEM",
+      "typeCode": 2,
+      "typeLabel": "Centro de Saúde / Unidade Básica (UBS/UBSF)",
+      "neighborhood": "SESSENTA",
+      "management": "M",
+      "latitude": -22.523848,
+      "longitude": -44.092564
+    },
+    {
+      "cnes": "24791",
+      "name": "UBS RUSTICO JOSE GASPAR ABREU GUIMARAES",
+      "typeCode": 2,
+      "typeLabel": "Centro de Saúde / Unidade Básica (UBS/UBSF)",
+      "neighborhood": "RUSTICO",
+      "management": "M",
+      "latitude": -22.520842,
+      "longitude": -44.112408
+    },
+    {
+      "cnes": "2797143",
+      "name": "UBS SAO LUIZ FRANCISCO DE ASSIS MACIEL DA SILVEIRA",
+      "typeCode": 2,
+      "typeLabel": "Centro de Saúde / Unidade Básica (UBS/UBSF)",
+      "neighborhood": "SAO LUIZ",
+      "management": "M",
+      "latitude": -22.475325,
+      "longitude": -44.065948
+    },
+    {
+      "cnes": "9719717",
+      "name": "UBS SAO SEBASTIAO LLEONIDIA MAIA DE ABREU CORDEIRO",
+      "typeCode": 2,
+      "typeLabel": "Centro de Saúde / Unidade Básica (UBS/UBSF)",
+      "neighborhood": "SAO SEBATIAO",
+      "management": "M",
+      "latitude": -22.494796,
+      "longitude": -44.086733
+    },
+    {
+      "cnes": "2797100",
+      "name": "UBSF 249 MERCES MARIA PORTELA",
+      "typeCode": 2,
+      "typeLabel": "Centro de Saúde / Unidade Básica (UBS/UBSF)",
+      "neighborhood": "249",
+      "management": "M",
+      "latitude": -22.528141,
+      "longitude": -44.127189
+    },
+    {
+      "cnes": "24635",
+      "name": "UBSF ACUDE I CELIA MOREN NETTO",
+      "typeCode": 2,
+      "typeLabel": "Centro de Saúde / Unidade Básica (UBS/UBSF)",
+      "neighborhood": "ACUDE I",
+      "management": "M",
+      "latitude": -22.497262,
+      "longitude": -44.142053
+    },
+    {
+      "cnes": "24627",
+      "name": "UBSF ACUDE II GEORGE FURTADO VIEIRA PANDEIRINHO",
+      "typeCode": 2,
+      "typeLabel": "Centro de Saúde / Unidade Básica (UBS/UBSF)",
+      "neighborhood": "ACUDE II",
+      "management": "M",
+      "latitude": -22.498516,
+      "longitude": -44.040399
+    },
+    {
+      "cnes": "9555447",
+      "name": "UBSF AGUA LIMPA II CARLOS GOMES DE FREITAS",
+      "typeCode": 2,
+      "typeLabel": "Centro de Saúde / Unidade Básica (UBS/UBSF)",
+      "neighborhood": "AGUA LIMPA",
+      "management": "M",
+      "latitude": -22.506106,
+      "longitude": -44.072278
+    },
+    {
+      "cnes": "24589",
+      "name": "UBSF AGUA LIMPA JOSE RIBEIRO DE SOUZA JUNIOR",
+      "typeCode": 2,
+      "typeLabel": "Centro de Saúde / Unidade Básica (UBS/UBSF)",
+      "neighborhood": "AGUA LIMPA",
+      "management": "M",
+      "latitude": -22.469149,
+      "longitude": -44.461678
+    },
+    {
+      "cnes": "24724",
+      "name": "UBSF BELMONTE VEREADOR ADAO PEDRO ALVES",
+      "typeCode": 2,
+      "typeLabel": "Centro de Saúde / Unidade Básica (UBS/UBSF)",
+      "neighborhood": "BELMONTE",
+      "management": "M",
+      "latitude": -22.511117,
+      "longitude": -44.135914
+    },
+    {
+      "cnes": "24678",
+      "name": "UBSF BELO HORIZONTE EDITH RODRIGUES DE SOUZA",
+      "typeCode": 2,
+      "typeLabel": "Centro de Saúde / Unidade Básica (UBS/UBSF)",
+      "neighborhood": "BELO HORIZONTE",
+      "management": "M",
+      "latitude": -22.510158,
+      "longitude": -44.093521
+    },
+    {
+      "cnes": "2797291",
+      "name": "UBSF CONFORTO SEBASTIAO RODRIGUES FERREIRA",
+      "typeCode": 2,
+      "typeLabel": "Centro de Saúde / Unidade Básica (UBS/UBSF)",
+      "neighborhood": "CONFORTO",
+      "management": "M",
+      "latitude": -22.523543,
+      "longitude": -44.122922
+    },
+    {
+      "cnes": "24686",
+      "name": "UBSF COQUEIROS FRANCISCO DE NOVAES",
+      "typeCode": 2,
+      "typeLabel": "Centro de Saúde / Unidade Básica (UBS/UBSF)",
+      "neighborhood": "COQUEIROS",
+      "management": "M",
+      "latitude": -22.491239,
+      "longitude": -44.085018
+    },
+    {
+      "cnes": "5446376",
+      "name": "UBSF EUCALIPTAL ADALZIRA TERTULIANO",
+      "typeCode": 2,
+      "typeLabel": "Centro de Saúde / Unidade Básica (UBS/UBSF)",
+      "neighborhood": "EUCALIPTAL",
+      "management": "M",
+      "latitude": -22.488674,
+      "longitude": -44.081932
+    },
+    {
+      "cnes": "3553299",
+      "name": "UBSF JARDIM BELMONTE JULIO BERTHOLDO FILHO",
+      "typeCode": 2,
+      "typeLabel": "Centro de Saúde / Unidade Básica (UBS/UBSF)",
+      "neighborhood": "SIDERLANDIA",
+      "management": "M",
+      "latitude": -22.512557,
+      "longitude": -44.104614
+    },
+    {
+      "cnes": "9093451",
+      "name": "UBSF JARDIM BELVEDERE VEREADOR ONICIO ZAMBOTI",
+      "typeCode": 2,
+      "typeLabel": "Centro de Saúde / Unidade Básica (UBS/UBSF)",
+      "neighborhood": "JARDIM BELVEDERE",
+      "management": "M",
+      "latitude": -22.529738,
+      "longitude": -44.068779
+    },
+    {
+      "cnes": "24732",
+      "name": "UBSF JARDIM CIDADE DO ACO ELIAS ALVES DE OLIVEIRA",
+      "typeCode": 2,
+      "typeLabel": "Centro de Saúde / Unidade Básica (UBS/UBSF)",
+      "neighborhood": "RETIRO",
+      "management": "M",
+      "latitude": -22.501242,
+      "longitude": -44.120263
+    },
+    {
+      "cnes": "24694",
+      "name": "UBSF MARIANA TORRES DURSESO JOSE RIBEIRO",
+      "typeCode": 2,
+      "typeLabel": "Centro de Saúde / Unidade Básica (UBS/UBSF)",
+      "neighborhood": "MARIANA TORRES",
+      "management": "M",
+      "latitude": -22.510079,
+      "longitude": -44.093585
+    },
+    {
+      "cnes": "5519616",
+      "name": "UBSF NOVA PRIMAVERA IRMA TEREZINHA DE CASTRO",
+      "typeCode": 2,
+      "typeLabel": "Centro de Saúde / Unidade Básica (UBS/UBSF)",
+      "neighborhood": "NOVA PRIMAVERA",
+      "management": "M",
+      "latitude": -22.510039,
+      "longitude": -44.093564
+    },
+    {
+      "cnes": "4046692",
+      "name": "UBSF PADRE JOSIMO ANTONIO CARLOS FERRARO ARAUJO",
+      "typeCode": 2,
+      "typeLabel": "Centro de Saúde / Unidade Básica (UBS/UBSF)",
+      "neighborhood": "PADRE JOSIMO",
+      "management": "M",
+      "latitude": -22.512993,
+      "longitude": -44.145727
+    },
+    {
+      "cnes": "6469418",
+      "name": "UBSF PONTE ALTA VICTOR JOSE ROSTIROLLA CESAR",
+      "typeCode": 2,
+      "typeLabel": "Centro de Saúde / Unidade Básica (UBS/UBSF)",
+      "neighborhood": "PONTE ALTA",
+      "management": "M",
+      "latitude": -22.52853,
+      "longitude": -44.132712
+    },
+    {
+      "cnes": "6125107",
+      "name": "UBSF RETIRO FABRICIO COSTA CURY",
+      "typeCode": 2,
+      "typeLabel": "Centro de Saúde / Unidade Básica (UBS/UBSF)",
+      "neighborhood": "RETIRO",
+      "management": "M",
+      "latitude": -22.500643,
+      "longitude": -44.123046
+    },
+    {
+      "cnes": "24651",
+      "name": "UBSF RETIRO II DR JADER BOECHAT",
+      "typeCode": 2,
+      "typeLabel": "Centro de Saúde / Unidade Básica (UBS/UBSF)",
+      "neighborhood": "RETIRO",
+      "management": "M",
+      "latitude": -22.510119,
+      "longitude": -44.093499
+    },
+    {
+      "cnes": "29149",
+      "name": "UBSF ROMA I SEBASTIAO ALBANO DA SILVA",
+      "typeCode": 2,
+      "typeLabel": "Centro de Saúde / Unidade Básica (UBS/UBSF)",
+      "neighborhood": "ROMA I",
+      "management": "M",
+      "latitude": -22.595882,
+      "longitude": -44.078064
+    },
+    {
+      "cnes": "29157",
+      "name": "UBSF ROMA II ELZA FELIX DE OLIVEIRA",
+      "typeCode": 2,
+      "typeLabel": "Centro de Saúde / Unidade Básica (UBS/UBSF)",
+      "neighborhood": "ROMA II",
+      "management": "M",
+      "latitude": -22.49587,
+      "longitude": -44.083425
+    },
+    {
+      "cnes": "2797178",
+      "name": "UBSF SANTA CRUZ GUANAHYRO FERREIRA NETTO",
+      "typeCode": 2,
+      "typeLabel": "Centro de Saúde / Unidade Básica (UBS/UBSF)",
+      "neighborhood": "SANTA CRUZ",
+      "management": "M",
+      "latitude": -22.510178,
+      "longitude": -44.093585
+    },
+    {
+      "cnes": "24953",
+      "name": "UBSF SANTA RITA DO ZARUR MARCILIA CANDIDA DE OLIVEIRA",
+      "typeCode": 2,
+      "typeLabel": "Centro de Saúde / Unidade Básica (UBS/UBSF)",
+      "neighborhood": "SANTA RITA ZARUR",
+      "management": "M",
+      "latitude": -22.466375,
+      "longitude": -44.105813
+    },
+    {
+      "cnes": "5987938",
+      "name": "UBSF SANTO AGOSTINHO DRA PAULA HERICA ROCHA DE AZEVEDO",
+      "typeCode": 2,
+      "typeLabel": "Centro de Saúde / Unidade Básica (UBS/UBSF)",
+      "neighborhood": "SANTO AGOSTINHO",
+      "management": "M",
+      "latitude": -22.489561,
+      "longitude": -44.074917
+    },
+    {
+      "cnes": "2797216",
+      "name": "UBSF SAO CARLOS SATIRO VICENTE PEREIRA",
+      "typeCode": 2,
+      "typeLabel": "Centro de Saúde / Unidade Básica (UBS/UBSF)",
+      "neighborhood": "SAO CARLOS",
+      "management": "M",
+      "latitude": -22.52826,
+      "longitude": -44.126697
+    },
+    {
+      "cnes": "24848",
+      "name": "UBSF SAO GERALDO MARIA NILCE FAGUNDES COSTA",
+      "typeCode": 2,
+      "typeLabel": "Centro de Saúde / Unidade Básica (UBS/UBSF)",
+      "neighborhood": "SAO GERALDO",
+      "management": "M",
+      "latitude": -22.515939,
+      "longitude": -44.084757
+    },
+    {
+      "cnes": "7693524",
+      "name": "UBSF SAO JOAO EBER GOMES",
+      "typeCode": 2,
+      "typeLabel": "Centro de Saúde / Unidade Básica (UBS/UBSF)",
+      "neighborhood": "SAO JOAO",
+      "management": "M",
+      "latitude": -22.518013,
+      "longitude": -44.092543
+    },
+    {
+      "cnes": "2797208",
+      "name": "UBSF SAO LUCAS JOAO LOUREIRO",
+      "typeCode": 2,
+      "typeLabel": "Centro de Saúde / Unidade Básica (UBS/UBSF)",
+      "neighborhood": "SAO LUCAS",
+      "management": "M",
+      "latitude": -22.532081,
+      "longitude": -44.116885
+    },
+    {
+      "cnes": "24716",
+      "name": "UBSF SIDERLANDIA JOSE DOMINGOS MACEDO",
+      "typeCode": 2,
+      "typeLabel": "Centro de Saúde / Unidade Básica (UBS/UBSF)",
+      "neighborhood": "SIDERLANDIA",
+      "management": "M",
+      "latitude": -22.54145,
+      "longitude": -44.065995
+    },
+    {
+      "cnes": "2797097",
+      "name": "UBSF SIDEROPOLIS CARLOS ALBERTO LUCAS",
+      "typeCode": 2,
+      "typeLabel": "Centro de Saúde / Unidade Básica (UBS/UBSF)",
+      "neighborhood": "SIDEROPOLIS",
+      "management": "M",
+      "latitude": -22.525536,
+      "longitude": -44.104989
+    },
+    {
+      "cnes": "24597",
+      "name": "UBSF TRES POCOS FOA PROF AMERICA ALVARENGA BRAVO",
+      "typeCode": 2,
+      "typeLabel": "Centro de Saúde / Unidade Básica (UBS/UBSF)",
+      "neighborhood": "TRES POCOS",
+      "management": "M",
+      "latitude": -22.496266,
+      "longitude": -44.046247
+    },
+    {
+      "cnes": "5015847",
+      "name": "UBSF VERDE VALE LOURIVAL FERREIRA PEIXOTO",
+      "typeCode": 2,
+      "typeLabel": "Centro de Saúde / Unidade Básica (UBS/UBSF)",
+      "neighborhood": "VERDE VALE",
+      "management": "M",
+      "latitude": -22.486684,
+      "longitude": -44.117197
+    },
+    {
+      "cnes": "2797186",
+      "name": "UBSF VILA AMERICANA ROGERIO LEOPOLDO TOLEDO",
+      "typeCode": 2,
+      "typeLabel": "Centro de Saúde / Unidade Básica (UBS/UBSF)",
+      "neighborhood": "VILA AMERICANA",
+      "management": "M",
+      "latitude": -22.496297,
+      "longitude": -44.074806
+    },
+    {
+      "cnes": "2797089",
+      "name": "UBSF VILA BRASILIA MARIA DIAS DE ASSIS",
+      "typeCode": 2,
+      "typeLabel": "Centro de Saúde / Unidade Básica (UBS/UBSF)",
+      "neighborhood": "VILA BRASILIA",
+      "management": "M",
+      "latitude": -22.51,
+      "longitude": -44.093263
+    },
+    {
+      "cnes": "24554",
+      "name": "UBSF VILA MURY FERNANDO MARIO NETTO",
+      "typeCode": 2,
+      "typeLabel": "Centro de Saúde / Unidade Básica (UBS/UBSF)",
+      "neighborhood": "VILA MURY",
+      "management": "M",
+      "latitude": -22.499949,
+      "longitude": -44.104142
+    },
+    {
+      "cnes": "3269892",
+      "name": "UBSF VILA RICA JARDIM TIRADENTES DR OSWALDO RICHIERI",
+      "typeCode": 2,
+      "typeLabel": "Centro de Saúde / Unidade Básica (UBS/UBSF)",
+      "neighborhood": "CONJ HAB VILA RICA",
+      "management": "M",
+      "latitude": -22.495563,
+      "longitude": -44.081699
+    },
+    {
+      "cnes": "24562",
+      "name": "UBSF VILA RICA TRES POCOS VINICIUS BOBINS S SILVA",
+      "typeCode": 2,
+      "typeLabel": "Centro de Saúde / Unidade Básica (UBS/UBSF)",
+      "neighborhood": "VILA RICA",
+      "management": "M",
+      "latitude": -22.483468,
+      "longitude": -44.126053
+    },
+    {
+      "cnes": "2797135",
+      "name": "UBSF VOLTA GRANDE GOTARDO FIRMINO NETTO",
+      "typeCode": 2,
+      "typeLabel": "Centro de Saúde / Unidade Básica (UBS/UBSF)",
+      "neighborhood": "VOLTA GRANDE 3",
+      "management": "M",
+      "latitude": -22.484892,
+      "longitude": -44.080541
+    },
+    {
+      "cnes": "3356027",
+      "name": "CASA DE SAUDE SAO JOSE",
+      "typeCode": 5,
+      "typeLabel": "Hospital Geral",
+      "neighborhood": "RETIRO",
+      "management": "M",
+      "latitude": null,
+      "longitude": null
+    },
+    {
+      "cnes": "25186",
+      "name": "H FOA ECOSSISTEMA EM SAUDE E EDUCACAO ESCOLA MEDICA",
+      "typeCode": 5,
+      "typeLabel": "Hospital Geral",
+      "neighborhood": "JARDIM AMALIA",
+      "management": "M",
+      "latitude": -22.510854,
+      "longitude": -44.082193
+    },
+    {
+      "cnes": "7052987",
+      "name": "HINJA",
+      "typeCode": 5,
+      "typeLabel": "Hospital Geral",
+      "neighborhood": "JARDIM AMALIA",
+      "management": "M",
+      "latitude": -22.510847,
+      "longitude": -44.082194
+    },
+    {
+      "cnes": "110809",
+      "name": "HOSPITAL DE CAMPANHA COVID 19SMS VR",
+      "typeCode": 5,
+      "typeLabel": "Hospital Geral",
+      "neighborhood": "JARDIM PARAIBA",
+      "management": "M",
+      "latitude": -22.523,
+      "longitude": -44.104
+    },
+    {
+      "cnes": "2708078",
+      "name": "HOSPITAL DR NELSON DOS SANTOS GONCALVES",
+      "typeCode": 5,
+      "typeLabel": "Hospital Geral",
+      "neighborhood": "ATERRADO",
+      "management": "M",
+      "latitude": -22.507008,
+      "longitude": -44.087817
+    },
+    {
+      "cnes": "25194",
+      "name": "HOSPITAL EVANGELICO REGIONAL LTDA",
+      "typeCode": 5,
+      "typeLabel": "Hospital Geral",
+      "neighborhood": "NITEROI",
+      "management": "M",
+      "latitude": null,
+      "longitude": null
+    },
+    {
+      "cnes": "9698736",
+      "name": "HOSPITAL MUNICIPAL DO IDOSO DE VOLTA REDONDA",
+      "typeCode": 5,
+      "typeLabel": "Hospital Geral",
+      "neighborhood": "VILA SANTA CECILIA",
+      "management": "M",
+      "latitude": -22.523,
+      "longitude": -44.104
+    },
+    {
+      "cnes": "25143",
+      "name": "HOSPITAL MUNICIPAL DR MUNIR RAFFUL",
+      "typeCode": 5,
+      "typeLabel": "Hospital Geral",
+      "neighborhood": "RETIRO",
+      "management": "M",
+      "latitude": -22.499488,
+      "longitude": -44.12284
+    },
+    {
+      "cnes": "25135",
+      "name": "HOSPITAL MUNICIPAL SAO JOAO BATISTA",
+      "typeCode": 5,
+      "typeLabel": "Hospital Geral",
+      "neighborhood": "SAO GERALDO",
+      "management": "M",
+      "latitude": -22.50089,
+      "longitude": -44.05146
+    },
+    {
+      "cnes": "26050",
+      "name": "HOSPITAL SANTA CECILIA",
+      "typeCode": 5,
+      "typeLabel": "Hospital Geral",
+      "neighborhood": "VILA SANTA CECILIA",
+      "management": "M",
+      "latitude": -22.521834,
+      "longitude": -44.110622
+    },
+    {
+      "cnes": "2270927",
+      "name": "HOSPITAL SAO CAMILO",
+      "typeCode": 5,
+      "typeLabel": "Hospital Geral",
+      "neighborhood": "VILA SANTA CECILIA",
+      "management": "M",
+      "latitude": -22.51494,
+      "longitude": -44.101751
+    },
+    {
+      "cnes": "6635148",
+      "name": "HOSPITAL UNIMED",
+      "typeCode": 5,
+      "typeLabel": "Hospital Geral",
+      "neighborhood": "CASA DE PEDRA",
+      "management": "M",
+      "latitude": -22.544254,
+      "longitude": -44.074414
+    },
+    {
+      "cnes": "5739993",
+      "name": "HOSPITAL VITA VOLTA REDONDA",
+      "typeCode": 5,
+      "typeLabel": "Hospital Geral",
+      "neighborhood": "LARANJAL",
+      "management": "M",
+      "latitude": null,
+      "longitude": null
+    },
+    {
+      "cnes": "9761322",
+      "name": "HOSPITAL VIVER MAIS",
+      "typeCode": 5,
+      "typeLabel": "Hospital Geral",
+      "neighborhood": "LARANJAL",
+      "management": "M",
+      "latitude": -22.510072,
+      "longitude": -44.093456
+    },
+    {
+      "cnes": "9074457",
+      "name": "SES RJ HOSP REGIONAL MEDIO PARAIBA DRA ZILDA ARNS NEUMANN",
+      "typeCode": 5,
+      "typeLabel": "Hospital Geral",
+      "neighborhood": "RIO DAS FLORES",
+      "management": "E",
+      "latitude": -22.592102,
+      "longitude": -44.080099
+    },
+    {
+      "cnes": "6356621",
+      "name": "LIFECARE EMPREENDIMENTOS MEDICOS",
+      "typeCode": 7,
+      "typeLabel": "Hospital Especializado",
+      "neighborhood": "JARDIM AMALIA",
+      "management": "M",
+      "latitude": null,
+      "longitude": null
+    },
+    {
+      "cnes": "6255981",
+      "name": "NEOVIDA",
+      "typeCode": 7,
+      "typeLabel": "Hospital Especializado",
+      "neighborhood": "VILA SANTA CECILIA",
+      "management": "M",
+      "latitude": -22.516673,
+      "longitude": -44.101788
+    },
+    {
+      "cnes": "4643488",
+      "name": "PLAZA MEDICAL SERVICOS ESPECIALIZADOS EM SAUDE LTDA",
+      "typeCode": 7,
+      "typeLabel": "Hospital Especializado",
+      "neighborhood": "SAO GERALDO",
+      "management": "M",
+      "latitude": -22.504087,
+      "longitude": -44.094016
+    },
+    {
+      "cnes": "24813",
+      "name": "SPA CONFORTO JORNALISTA DICLER SIMOES SOARES",
+      "typeCode": 20,
+      "typeLabel": "Pronto Socorro Geral",
+      "neighborhood": "CONFORTO",
+      "management": "M",
+      "latitude": -22.521176,
+      "longitude": -44.120085
+    },
+    {
+      "cnes": "6272320",
+      "name": "UPA 24 HS VOLTA REDONDA",
+      "typeCode": 73,
+      "typeLabel": "Pronto Atendimento (UPA)",
+      "neighborhood": "STO AGOSTINHO",
+      "management": "M",
+      "latitude": -22.488274,
+      "longitude": -44.071649
+    }
+  ]
+}

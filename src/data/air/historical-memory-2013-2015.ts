@@ -87,21 +87,4 @@ export const historicalMemoryStationYears: HistoricalMemoryStationYear[] = [
   { station: "Santa Cecilia", year: 2015, pm10: 24.69, pts: 34.63, o3: 36.76 }
 ];
 
-export const historicalMemoryReports = [
-  {
-    label: "Coleta preview 2013-2015",
-    href: "/reports/estado-da-nacao-radar-inea-coleta-preview-2013-2015-comparacao-rbciamb.md"
-  },
-  {
-    label: "Auditoria de metricas",
-    href: "/reports/estado-da-nacao-radar-inea-auditoria-metricas-o3-pm10-pts-2013-2015.md"
-  },
-  {
-    label: "Agregados CSV",
-    href: "/reports/open-data-preview/inea-2013-2015-daily/aggregate-summary.csv"
-  },
-  {
-    label: "Metricas CSV",
-    href: "/reports/open-data-preview/inea-2013-2015-daily/metric-audit.csv"
-  }
-];
+export const historicalMemoryReports: { label: string; href: string }[] = [];
