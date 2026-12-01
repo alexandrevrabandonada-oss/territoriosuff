@@ -6,6 +6,7 @@ import App from "./App";
 import { runDevContrastAudit } from "./lib/contrastAudit";
 import { initObservability } from "./lib/observability";
 import "./index.css";
+import "leaflet/dist/leaflet.css";
 import "./styles/home.css";
 
 const stylesheetActivationEvents = ["keydown", "pointerdown", "touchstart"] as const;
@@ -70,7 +71,9 @@ const application = (
   </React.StrictMode>
 );
 
-if (root.hasChildNodes()) {
+// SPA fallback can serve the Home document for a different URL.
+const normalizePath = (path: string) => path.replace(/\/+$/, "") || "/";
+if (root.dataset.prerenderedPath === normalizePath(window.location.pathname) && root.hasChildNodes()) {
   ReactDOM.hydrateRoot(root, application);
 } else {
   ReactDOM.createRoot(root).render(application);

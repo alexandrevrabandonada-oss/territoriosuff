@@ -1,0 +1,1 @@
+{"enabled":false,"timezone":"UTC","ingestion":{"cadence":"daily","sourceLagDays":3},"revision":{"cadence":"weekly","windowDays":30},"note":"Proposta documental; não cria agendamentos locais ou remotos."}

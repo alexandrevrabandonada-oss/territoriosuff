@@ -1,0 +1,4260 @@
+{
+  "schemaVersion": 1,
+  "municipality": {
+    "name": "Volta Redonda",
+    "uf": "RJ",
+    "ibgeCode7": "3306305",
+    "ibgeCode6": "330630"
+  },
+  "locationBasis": "residence_municipality",
+  "extractedAt": "2026-12-01T19:33:37.801Z",
+  "latestSihProcessMonth": "2026-09",
+  "revisionNote": "Atualizado de 2026-09 (57m) para 2026-09 (81m).",
+  "coverageSummary": {
+    "firstMonth": "2020-01",
+    "lastMonth": "2026-09",
+    "calendarSpanMonths": 81,
+    "reportedMonths": 81,
+    "missingCalendarMonths": [],
+    "provisionalMonthsCount": 21,
+    "byIndicator": {
+      "resp_j00_j99": {
+        "published": 81,
+        "suppressed": 0,
+        "missing": 0,
+        "totalMonths": 81
+      },
+      "pneumonia_j12_j18": {
+        "published": 80,
+        "suppressed": 1,
+        "missing": 0,
+        "totalMonths": 81
+      },
+      "dpoc_j40_j44": {
+        "published": 57,
+        "suppressed": 24,
+        "missing": 0,
+        "totalMonths": 81
+      },
+      "asma_j45_j46": {
+        "published": 57,
+        "suppressed": 23,
+        "missing": 1,
+        "totalMonths": 81
+      },
+      "circ_i00_i99": {
+        "published": 81,
+        "suppressed": 0,
+        "missing": 0,
+        "totalMonths": 81
+      }
+    }
+  },
+  "inclusionCriteria": {
+    "unitOfAnalysis": "AIH aprovadas / internações pagas pelo SUS (SIH-SUS) e Declarações de Óbito (SIM) de residentes em Volta Redonda (330630).",
+    "primaryDiagnosisNote": "Classificação pelo diagnóstico principal (Capítulo CID-10 ou Lista de Tabulação de Morbidade CID-10 do TabNet).",
+    "nonAdditiveWarning": "Pneumonia (J12–J18), Bronquite/Enfisema/DPOC (J40–J44) e Asma (J45–J46) são subconjuntos do Capítulo X (J00–J99); não somar com J00–J99 nem tratar internações como indivíduos únicos.",
+    "dpocGroupingNote": "Na Lista de Morbidade CID-10 agregada do TabNet, DPOC (J44) é publicada em conjunto com bronquite crônica e enfisema (J40–J44).",
+    "provisionalDefinition": "Os 3 meses mais recentes do SIH por data de atendimento e os registros SIM 2025–2026 são marcados como provisórios por defasagem de processamento."
+  },
+  "populationByYear": {
+    "2020": 273988,
+    "2021": 274925,
+    "2022": 261563,
+    "2023": 261563,
+    "2024": 279898,
+    "2025": 279971,
+    "2026": 279971
+  },
+  "provenance": [
+    {
+      "id": "resp_j00_j99",
+      "source": "DATASUS TabNet · SIH/SUS (nrrj.def)",
+      "queryUrl": "https://tabnet.datasus.gov.br/cgi/tabcgi.exe?sih/cnv/nrrj.def",
+      "csvSha256": "bcb0316de29d1513908721773fcd007fab7bae4dec68bb5f4effc1657621d5cb",
+      "csvBytes": 2304,
+      "criteria": {
+        "municipality": "330630 VOLTA REDONDA",
+        "locationBasis": "residence_municipality",
+        "timeBasis": "Ano/mês_atendimento",
+        "increment": "Internações",
+        "filter": [
+          [
+            "SCapítulo_CID-10",
+            "10"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "pneumonia_j12_j18",
+      "source": "DATASUS TabNet · SIH/SUS (nrrj.def)",
+      "queryUrl": "https://tabnet.datasus.gov.br/cgi/tabcgi.exe?sih/cnv/nrrj.def",
+      "csvSha256": "41fa890238f30727a542737df5e80e24370c992f23f4c6c1c304385a6cad44c1",
+      "csvBytes": 2232,
+      "criteria": {
+        "municipality": "330630 VOLTA REDONDA",
+        "locationBasis": "residence_municipality",
+        "timeBasis": "Ano/mês_atendimento",
+        "increment": "Internações",
+        "filter": [
+          [
+            "SLista_Morb__CID-10",
+            "193"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "dpoc_j40_j44",
+      "source": "DATASUS TabNet · SIH/SUS (nrrj.def)",
+      "queryUrl": "https://tabnet.datasus.gov.br/cgi/tabcgi.exe?sih/cnv/nrrj.def",
+      "csvSha256": "209568298219df208d40ba543139e728d4f113e2103482d46829ec890e3e679a",
+      "csvBytes": 2173,
+      "criteria": {
+        "municipality": "330630 VOLTA REDONDA",
+        "locationBasis": "residence_municipality",
+        "timeBasis": "Ano/mês_atendimento",
+        "increment": "Internações",
+        "filter": [
+          [
+            "SLista_Morb__CID-10",
+            "199"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "asma_j45_j46",
+      "source": "DATASUS TabNet · SIH/SUS (nrrj.def)",
+      "queryUrl": "https://tabnet.datasus.gov.br/cgi/tabcgi.exe?sih/cnv/nrrj.def",
+      "csvSha256": "f339167adab490fd53bc30f572e82e8a047d6327ecd7716533fa6df4d27352d4",
+      "csvBytes": 2114,
+      "criteria": {
+        "municipality": "330630 VOLTA REDONDA",
+        "locationBasis": "residence_municipality",
+        "timeBasis": "Ano/mês_atendimento",
+        "increment": "Internações",
+        "filter": [
+          [
+            "SLista_Morb__CID-10",
+            "200"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "circ_i00_i99",
+      "source": "DATASUS TabNet · SIH/SUS (nrrj.def)",
+      "queryUrl": "https://tabnet.datasus.gov.br/cgi/tabcgi.exe?sih/cnv/nrrj.def",
+      "csvSha256": "5853f5f026dce31d411f981e7d66dc4b3b047b85f81db3c66d1a3080a35f1524",
+      "csvBytes": 2346,
+      "criteria": {
+        "municipality": "330630 VOLTA REDONDA",
+        "locationBasis": "residence_municipality",
+        "timeBasis": "Ano/mês_atendimento",
+        "increment": "Internações",
+        "filter": [
+          [
+            "SCapítulo_CID-10",
+            "9"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "sih_resp_by_age",
+      "source": "DATASUS TabNet · SIH/SUS (nrrj.def)",
+      "csvSha256": "0e08259ddc5354644ff7c1e522d16680afe94e33158d6c86328af2775369568f",
+      "csvBytes": 1179
+    },
+    {
+      "id": "sih_circ_by_age",
+      "source": "DATASUS TabNet · SIH/SUS (nrrj.def)",
+      "operationalStatus": "unavailable",
+      "note": "Timeout no TabNet durante extração complementar (189.28.139.31:443); valores mantidos como ausentes."
+    },
+    {
+      "id": "sim_resp_j00_j99",
+      "source": "DATASUS TabNet · SIM (obt10rj.def)",
+      "operationalStatus": "unavailable",
+      "note": "Indisponível temporariamente nesta extração (timeout em 189.28.139.31:443); valores mantidos como ausentes (null)."
+    },
+    {
+      "id": "sim_circ_i00_i99",
+      "source": "DATASUS TabNet · SIM (obt10rj.def)",
+      "operationalStatus": "unavailable",
+      "note": "Indisponível temporariamente nesta extração (timeout em 189.28.139.31:443); valores mantidos como ausentes (null)."
+    },
+    {
+      "id": "ibge_6579_censo2022",
+      "source": "IBGE SIDRA Agregado 6579 + Censo 2022",
+      "sha256": "9b4fa7e9ced66f28c72ba0f4208029e3f4edfae0173f7acfde956cef28779418",
+      "note": "2023 utiliza Censo 2022 (sem estimativa 6579 no ano); 2026 utiliza estimativa 2025 como denominador provisório."
+    }
+  ],
+  "monthlySeries": [
+    {
+      "month": "2020-01",
+      "status": "consolidated",
+      "sihHospitalizations": {
+        "resp_j00_j99": {
+          "value": 91,
+          "suppressed": false,
+          "suppressionReason": "none"
+        },
+        "pneumonia_j12_j18": {
+          "value": 45,
+          "suppressed": false,
+          "suppressionReason": "none"
+        },
+        "dpoc_j40_j44": {
+          "value": null,
+          "suppressed": true,
+          "suppressionReason": "complementary_cell_suppression"
+        },
+        "asma_j45_j46": {
+          "value": null,
+          "suppressed": true,
+          "suppressionReason": "primary_small_cell"
+        },
+        "circ_i00_i99": {
+          "value": 203,
+          "suppressed": false,
+          "suppressionReason": "none"
+        }
+      },
+      "simDeaths": {
+        "resp_j00_j99": {
+          "value": null,
+          "suppressed": false,
+          "suppressionReason": "missing_source"
+        },
+        "circ_i00_i99": {
+          "value": null,
+          "suppressed": false,
+          "suppressionReason": "missing_source"
+        }
+      }
+    },
+    {
+      "month": "2020-02",
+      "status": "consolidated",
+      "sihHospitalizations": {
+        "resp_j00_j99": {
+          "value": 92,
+          "suppressed": false,
+          "suppressionReason": "none"
+        },
+        "pneumonia_j12_j18": {
+          "value": 33,
+          "suppressed": false,
+          "suppressionReason": "none"
+        },
+        "dpoc_j40_j44": {
+          "value": 6,
+          "suppressed": false,
+          "suppressionReason": "none"
+        },
+        "asma_j45_j46": {
+          "value": 13,
+          "suppressed": false,
+          "suppressionReason": "none"
+        },
+        "circ_i00_i99": {
+          "value": 240,
+          "suppressed": false,
+          "suppressionReason": "none"
+        }
+      },
+      "simDeaths": {
+        "resp_j00_j99": {
+          "value": null,
+          "suppressed": false,
+          "suppressionReason": "missing_source"
+        },
+        "circ_i00_i99": {
+          "value": null,
+          "suppressed": false,
+          "suppressionReason": "missing_source"
+        }
+      }
+    },
+    {
+      "month": "2020-03",
+      "status": "consolidated",
+      "sihHospitalizations": {
+        "resp_j00_j99": {
+          "value": 96,
+          "suppressed": false,
+          "suppressionReason": "none"
+        },
+        "pneumonia_j12_j18": {
+          "value": 43,
+          "suppressed": false,
+          "suppressionReason": "none"
+        },
+        "dpoc_j40_j44": {
+          "value": 8,
+          "suppressed": false,
+          "suppressionReason": "none"
+        },
+        "asma_j45_j46": {
+          "value": 8,
+          "suppressed": false,
+          "suppressionReason": "none"
+        },
+        "circ_i00_i99": {
+          "value": 141,
+          "suppressed": false,
+          "suppressionReason": "none"
+        }
+      },
+      "simDeaths": {
+        "resp_j00_j99": {
+          "value": null,
+          "suppressed": false,
+          "suppressionReason": "missing_source"
+        },
+        "circ_i00_i99": {
+          "value": null,
+          "suppressed": false,
+          "suppressionReason": "missing_source"
+        }
+      }
+    },
+    {
+      "month": "2020-04",
+      "status": "consolidated",
+      "sihHospitalizations": {
+        "resp_j00_j99": {
+          "value": 65,
+          "suppressed": false,
+          "suppressionReason": "none"
+        },
+        "pneumonia_j12_j18": {
+          "value": null,
+          "suppressed": true,
+          "suppressionReason": "complementary_cell_suppression"
+        },
+        "dpoc_j40_j44": {
+          "value": null,
+          "suppressed": true,
+          "suppressionReason": "primary_small_cell"
+        },
+        "asma_j45_j46": {
+          "value": null,
+          "suppressed": false,
+          "suppressionReason": "missing_source"
+        },
+        "circ_i00_i99": {
+          "value": 116,
+          "suppressed": false,
+          "suppressionReason": "none"
+        }
+      },
+      "simDeaths": {
+        "resp_j00_j99": {
+          "value": null,
+          "suppressed": false,
+          "suppressionReason": "missing_source"
+        },
+        "circ_i00_i99": {
+          "value": null,
+          "suppressed": false,
+          "suppressionReason": "missing_source"
+        }
+      }
+    },
+    {
+      "month": "2020-05",
+      "status": "consolidated",
+      "sihHospitalizations": {
+        "resp_j00_j99": {
+          "value": 71,
+          "suppressed": false,
+          "suppressionReason": "none"
+        },
+        "pneumonia_j12_j18": {
+          "value": 29,
+          "suppressed": false,
+          "suppressionReason": "none"
+        },
+        "dpoc_j40_j44": {
+          "value": null,
+          "suppressed": true,
+          "suppressionReason": "primary_small_cell"
+        },
+        "asma_j45_j46": {
+          "value": null,
+          "suppressed": true,
+          "suppressionReason": "primary_small_cell"
+        },
+        "circ_i00_i99": {
+          "value": 153,
+          "suppressed": false,
+          "suppressionReason": "none"
+        }
+      },
+      "simDeaths": {
+        "resp_j00_j99": {
+          "value": null,
+          "suppressed": false,
+          "suppressionReason": "missing_source"
+        },
+        "circ_i00_i99": {
+          "value": null,
+          "suppressed": false,
+          "suppressionReason": "missing_source"
+        }
+      }
+    },
+    {
+      "month": "2020-06",
+      "status": "consolidated",
+      "sihHospitalizations": {
+        "resp_j00_j99": {
+          "value": 69,
+          "suppressed": false,
+          "suppressionReason": "none"
+        },
+        "pneumonia_j12_j18": {
+          "value": 33,
+          "suppressed": false,
+          "suppressionReason": "none"
+        },
+        "dpoc_j40_j44": {
+          "value": null,
+          "suppressed": true,
+          "suppressionReason": "complementary_cell_suppression"
+        },
+        "asma_j45_j46": {
+          "value": null,
+          "suppressed": true,
+          "suppressionReason": "primary_small_cell"
+        },
+        "circ_i00_i99": {
+          "value": 154,
+          "suppressed": false,
+          "suppressionReason": "none"
+        }
+      },
+      "simDeaths": {
+        "resp_j00_j99": {
+          "value": null,
+          "suppressed": false,
+          "suppressionReason": "missing_source"
+        },
+        "circ_i00_i99": {
+          "value": null,
+          "suppressed": false,
+          "suppressionReason": "missing_source"
+        }
+      }
+    },
+    {
+      "month": "2020-07",
+      "status": "consolidated",
+      "sihHospitalizations": {
+        "resp_j00_j99": {
+          "value": 107,
+          "suppressed": false,
+          "suppressionReason": "none"
+        },
+        "pneumonia_j12_j18": {
+          "value": 61,
+          "suppressed": false,
+          "suppressionReason": "none"
+        },
+        "dpoc_j40_j44": {
+          "value": null,
+          "suppressed": true,
+          "suppressionReason": "primary_small_cell"
+        },
+        "asma_j45_j46": {
+          "value": null,
+          "suppressed": true,
+          "suppressionReason": "complementary_cell_suppression"
+        },
+        "circ_i00_i99": {
+          "value": 145,
+          "suppressed": false,
+          "suppressionReason": "none"
+        }
+      },
+      "simDeaths": {
+        "resp_j00_j99": {
+          "value": null,
+          "suppressed": false,
+          "suppressionReason": "missing_source"
+        },
+        "circ_i00_i99": {
+          "value": null,
+          "suppressed": false,
+          "suppressionReason": "missing_source"
+        }
+      }
+    },
+    {
+      "month": "2020-08",
+      "status": "consolidated",
+      "sihHospitalizations": {
+        "resp_j00_j99": {
+          "value": 94,
+          "suppressed": false,
+          "suppressionReason": "none"
+        },
+        "pneumonia_j12_j18": {
+          "value": 48,
+          "suppressed": false,
+          "suppressionReason": "none"
+        },
+        "dpoc_j40_j44": {
+          "value": null,
+          "suppressed": true,
+          "suppressionReason": "primary_small_cell"
+        },
+        "asma_j45_j46": {
+          "value": null,
+          "suppressed": true,
+          "suppressionReason": "complementary_cell_suppression"
+        },
+        "circ_i00_i99": {
+          "value": 169,
+          "suppressed": false,
+          "suppressionReason": "none"
+        }
+      },
+      "simDeaths": {
+        "resp_j00_j99": {
+          "value": null,
+          "suppressed": false,
+          "suppressionReason": "missing_source"
+        },
+        "circ_i00_i99": {
+          "value": null,
+          "suppressed": false,
+          "suppressionReason": "missing_source"
+        }
+      }
+    },
+    {
+      "month": "2020-09",
+      "status": "consolidated",
+      "sihHospitalizations": {
+        "resp_j00_j99": {
+          "value": 77,
+          "suppressed": false,
+          "suppressionReason": "none"
+        },
+        "pneumonia_j12_j18": {
+          "value": 41,
+          "suppressed": false,
+          "suppressionReason": "none"
+        },
+        "dpoc_j40_j44": {
+          "value": 6,
+          "suppressed": false,
+          "suppressionReason": "none"
+        },
+        "asma_j45_j46": {
+          "value": 7,
+          "suppressed": false,
+          "suppressionReason": "none"
+        },
+        "circ_i00_i99": {
+          "value": 137,
+          "suppressed": false,
+          "suppressionReason": "none"
+        }
+      },
+      "simDeaths": {
+        "resp_j00_j99": {
+          "value": null,
+          "suppressed": false,
+          "suppressionReason": "missing_source"
+        },
+        "circ_i00_i99": {
+          "value": null,
+          "suppressed": false,
+          "suppressionReason": "missing_source"
+        }
+      }
+    },
+    {
+      "month": "2020-10",
+      "status": "consolidated",
+      "sihHospitalizations": {
+        "resp_j00_j99": {
+          "value": 74,
+          "suppressed": false,
+          "suppressionReason": "none"
+        },
+        "pneumonia_j12_j18": {
+          "value": 36,
+          "suppressed": false,
+          "suppressionReason": "none"
+        },
+        "dpoc_j40_j44": {
+          "value": null,
+          "suppressed": true,
+          "suppressionReason": "primary_small_cell"
+        },
+        "asma_j45_j46": {
+          "value": null,
+          "suppressed": true,
+          "suppressionReason": "primary_small_cell"
+        },
+        "circ_i00_i99": {
+          "value": 132,
+          "suppressed": false,
+          "suppressionReason": "none"
+        }
+      },
+      "simDeaths": {
+        "resp_j00_j99": {
+          "value": null,
+          "suppressed": false,
+          "suppressionReason": "missing_source"
+        },
+        "circ_i00_i99": {
+          "value": null,
+          "suppressed": false,
+          "suppressionReason": "missing_source"
+        }
+      }
+    },
+    {
+      "month": "2020-11",
+      "status": "consolidated",
+      "sihHospitalizations": {
+        "resp_j00_j99": {
+          "value": 67,
+          "suppressed": false,
+          "suppressionReason": "none"
+        },
+        "pneumonia_j12_j18": {
+          "value": 41,
+          "suppressed": false,
+          "suppressionReason": "none"
+        },
+        "dpoc_j40_j44": {
+          "value": null,
+          "suppressed": true,
+          "suppressionReason": "primary_small_cell"
+        },
+        "asma_j45_j46": {
+          "value": null,
+          "suppressed": true,
+          "suppressionReason": "primary_small_cell"
+        },
+        "circ_i00_i99": {
+          "value": 119,
+          "suppressed": false,
+          "suppressionReason": "none"
+        }
+      },
+      "simDeaths": {
+        "resp_j00_j99": {
+          "value": null,
+          "suppressed": false,
+          "suppressionReason": "missing_source"
+        },
+        "circ_i00_i99": {
+          "value": null,
+          "suppressed": false,
+          "suppressionReason": "missing_source"
+        }
+      }
+    },
+    {
+      "month": "2020-12",
+      "status": "consolidated",
+      "sihHospitalizations": {
+        "resp_j00_j99": {
+          "value": 83,
+          "suppressed": false,
+          "suppressionReason": "none"
+        },
+        "pneumonia_j12_j18": {
+          "value": 59,
+          "suppressed": false,
+          "suppressionReason": "none"
+        },
+        "dpoc_j40_j44": {
+          "value": null,
+          "suppressed": true,
+          "suppressionReason": "primary_small_cell"
+        },
+        "asma_j45_j46": {
+          "value": null,
+          "suppressed": true,
+          "suppressionReason": "primary_small_cell"
+        },
+        "circ_i00_i99": {
+          "value": 106,
+          "suppressed": false,
+          "suppressionReason": "none"
+        }
+      },
+      "simDeaths": {
+        "resp_j00_j99": {
+          "value": null,
+          "suppressed": false,
+          "suppressionReason": "missing_source"
+        },
+        "circ_i00_i99": {
+          "value": null,
+          "suppressed": false,
+          "suppressionReason": "missing_source"
+        }
+      }
+    },
+    {
+      "month": "2021-01",
+      "status": "consolidated",
+      "sihHospitalizations": {
+        "resp_j00_j99": {
+          "value": 100,
+          "suppressed": false,
+          "suppressionReason": "none"
+        },
+        "pneumonia_j12_j18": {
+          "value": 64,
+          "suppressed": false,
+          "suppressionReason": "none"
+        },
+        "dpoc_j40_j44": {
+          "value": 8,
+          "suppressed": false,
+          "suppressionReason": "none"
+        },
+        "asma_j45_j46": {
+          "value": 7,
+          "suppressed": false,
+          "suppressionReason": "none"
+        },
+        "circ_i00_i99": {
+          "value": 112,
+          "suppressed": false,
+          "suppressionReason": "none"
+        }
+      },
+      "simDeaths": {
+        "resp_j00_j99": {
+          "value": null,
+          "suppressed": false,
+          "suppressionReason": "missing_source"
+        },
+        "circ_i00_i99": {
+          "value": null,
+          "suppressed": false,
+          "suppressionReason": "missing_source"
+        }
+      }
+    },
+    {
+      "month": "2021-02",
+      "status": "consolidated",
+      "sihHospitalizations": {
+        "resp_j00_j99": {
+          "value": 97,
+          "suppressed": false,
+          "suppressionReason": "none"
+        },
+        "pneumonia_j12_j18": {
+          "value": 53,
+          "suppressed": false,
+          "suppressionReason": "none"
+        },
+        "dpoc_j40_j44": {
+          "value": null,
+          "suppressed": true,
+          "suppressionReason": "primary_small_cell"
+        },
+        "asma_j45_j46": {
+          "value": null,
+          "suppressed": true,
+          "suppressionReason": "complementary_cell_suppression"
+        },
+        "circ_i00_i99": {
+          "value": 123,
+          "suppressed": false,
+          "suppressionReason": "none"
+        }
+      },
+      "simDeaths": {
+        "resp_j00_j99": {
+          "value": null,
+          "suppressed": false,
+          "suppressionReason": "missing_source"
+        },
+        "circ_i00_i99": {
+          "value": null,
+          "suppressed": false,
+          "suppressionReason": "missing_source"
+        }
+      }
+    },
+    {
+      "month": "2021-03",
+      "status": "consolidated",
+      "sihHospitalizations": {
+        "resp_j00_j99": {
+          "value": 127,
+          "suppressed": false,
+          "suppressionReason": "none"
+        },
+        "pneumonia_j12_j18": {
+          "value": 86,
+          "suppressed": false,
+          "suppressionReason": "none"
+        },
+        "dpoc_j40_j44": {
+          "value": null,
+          "suppressed": true,
+          "suppressionReason": "primary_small_cell"
+        },
+        "asma_j45_j46": {
+          "value": null,
+          "suppressed": true,
+          "suppressionReason": "complementary_cell_suppression"
+        },
+        "circ_i00_i99": {
+          "value": 142,
+          "suppressed": false,
+          "suppressionReason": "none"
+        }
+      },
+      "simDeaths": {
+        "resp_j00_j99": {
+          "value": null,
+          "suppressed": false,
+          "suppressionReason": "missing_source"
+        },
+        "circ_i00_i99": {
+          "value": null,
+          "suppressed": false,
+          "suppressionReason": "missing_source"
+        }
+      }
+    },
+    {
+      "month": "2021-04",
+      "status": "consolidated",
+      "sihHospitalizations": {
+        "resp_j00_j99": {
+          "value": 112,
+          "suppressed": false,
+          "suppressionReason": "none"
+        },
+        "pneumonia_j12_j18": {
+          "value": 64,
+          "suppressed": false,
+          "suppressionReason": "none"
+        },
+        "dpoc_j40_j44": {
+          "value": null,
+          "suppressed": true,
+          "suppressionReason": "primary_small_cell"
+        },
+        "asma_j45_j46": {
+          "value": null,
+          "suppressed": true,
+          "suppressionReason": "complementary_cell_suppression"
+        },
+        "circ_i00_i99": {
+          "value": 103,
+          "suppressed": false,
+          "suppressionReason": "none"
+        }
+      },
+      "simDeaths": {
+        "resp_j00_j99": {
+          "value": null,
+          "suppressed": false,
+          "suppressionReason": "missing_source"
+        },
+        "circ_i00_i99": {
+          "value": null,
+          "suppressed": false,
+          "suppressionReason": "missing_source"
+        }
+      }
+    },
+    {
+      "month": "2021-05",
+      "status": "consolidated",
+      "sihHospitalizations": {
+        "resp_j00_j99": {
+          "value": 86,
+          "suppressed": false,
+          "suppressionReason": "none"
+        },
+        "pneumonia_j12_j18": {
+          "value": 43,
+          "suppressed": false,
+          "suppressionReason": "none"
+        },
+        "dpoc_j40_j44": {
+          "value": 6,
+          "suppressed": false,
+          "suppressionReason": "none"
+        },
+        "asma_j45_j46": {
+          "value": 16,
+          "suppressed": false,
+          "suppressionReason": "none"
+        },
+        "circ_i00_i99": {
+          "value": 148,
+          "suppressed": false,
+          "suppressionReason": "none"
+        }
+      },
+      "simDeaths": {
+        "resp_j00_j99": {
+          "value": null,
+          "suppressed": false,
+          "suppressionReason": "missing_source"
+        },
+        "circ_i00_i99": {
+          "value": null,
+          "suppressed": false,
+          "suppressionReason": "missing_source"
+        }
+      }
+    },
+    {
+      "month": "2021-06",
+      "status": "consolidated",
+      "sihHospitalizations": {
+        "resp_j00_j99": {
+          "value": 70,
+          "suppressed": false,
+          "suppressionReason": "none"
+        },
+        "pneumonia_j12_j18": {
+          "value": 36,
+          "suppressed": false,
+          "suppressionReason": "none"
+        },
+        "dpoc_j40_j44": {
+          "value": 5,
+          "suppressed": false,
+          "suppressionReason": "none"
+        },
+        "asma_j45_j46": {
+          "value": 7,
+          "suppressed": false,
+          "suppressionReason": "none"
+        },
+        "circ_i00_i99": {
+          "value": 163,
+          "suppressed": false,
+          "suppressionReason": "none"
+        }
+      },
+      "simDeaths": {
+        "resp_j00_j99": {
+          "value": null,
+          "suppressed": false,
+          "suppressionReason": "missing_source"
+        },
+        "circ_i00_i99": {
+          "value": null,
+          "suppressed": false,
+          "suppressionReason": "missing_source"
+        }
+      }
+    },
+    {
+      "month": "2021-07",
+      "status": "consolidated",
+      "sihHospitalizations": {
+        "resp_j00_j99": {
+          "value": 102,
+          "suppressed": false,
+          "suppressionReason": "none"
+        },
+        "pneumonia_j12_j18": {
+          "value": 43,
+          "suppressed": false,
+          "suppressionReason": "none"
+        },
+        "dpoc_j40_j44": {
+          "value": 9,
+          "suppressed": false,
+          "suppressionReason": "none"
+        },
+        "asma_j45_j46": {
+          "value": 23,
+          "suppressed": false,
+          "suppressionReason": "none"
+        },
+        "circ_i00_i99": {
+          "value": 204,
+          "suppressed": false,
+          "suppressionReason": "none"
+        }
+      },
+      "simDeaths": {
+        "resp_j00_j99": {
+          "value": null,
+          "suppressed": false,
+          "suppressionReason": "missing_source"
+        },
+        "circ_i00_i99": {
+          "value": null,
+          "suppressed": false,
+          "suppressionReason": "missing_source"
+        }
+      }
+    },
+    {
+      "month": "2021-08",
+      "status": "consolidated",
+      "sihHospitalizations": {
+        "resp_j00_j99": {
+          "value": 99,
+          "suppressed": false,
+          "suppressionReason": "none"
+        },
+        "pneumonia_j12_j18": {
+          "value": 58,
+          "suppressed": false,
+          "suppressionReason": "none"
+        },
+        "dpoc_j40_j44": {
+          "value": 7,
+          "suppressed": false,
+          "suppressionReason": "none"
+        },
+        "asma_j45_j46": {
+          "value": 14,
+          "suppressed": false,
+          "suppressionReason": "none"
+        },
+        "circ_i00_i99": {
+          "value": 187,
+          "suppressed": false,
+          "suppressionReason": "none"
+        }
+      },
+      "simDeaths": {
+        "resp_j00_j99": {
+          "value": null,
+          "suppressed": false,
+          "suppressionReason": "missing_source"
+        },
+        "circ_i00_i99": {
+          "value": null,
+          "suppressed": false,
+          "suppressionReason": "missing_source"
+        }
+      }
+    },
+    {
+      "month": "2021-09",
+      "status": "consolidated",
+      "sihHospitalizations": {
+        "resp_j00_j99": {
+          "value": 75,
+          "suppressed": false,
+          "suppressionReason": "none"
+        },
+        "pneumonia_j12_j18": {
+          "value": 34,
+          "suppressed": false,
+          "suppressionReason": "none"
+        },
+        "dpoc_j40_j44": {
+          "value": null,
+          "suppressed": true,
+          "suppressionReason": "complementary_cell_suppression"
+        },
+        "asma_j45_j46": {
+          "value": null,
+          "suppressed": true,
+          "suppressionReason": "primary_small_cell"
+        },
+        "circ_i00_i99": {
+          "value": 200,
+          "suppressed": false,
+          "suppressionReason": "none"
+        }
+      },
+      "simDeaths": {
+        "resp_j00_j99": {
+          "value": null,
+          "suppressed": false,
+          "suppressionReason": "missing_source"
+        },
+        "circ_i00_i99": {
+          "value": null,
+          "suppressed": false,
+          "suppressionReason": "missing_source"
+        }
+      }
+    },
+    {
+      "month": "2021-10",
+      "status": "consolidated",
+      "sihHospitalizations": {
+        "resp_j00_j99": {
+          "value": 79,
+          "suppressed": false,
+          "suppressionReason": "none"
+        },
+        "pneumonia_j12_j18": {
+          "value": 33,
+          "suppressed": false,
+          "suppressionReason": "none"
+        },
+        "dpoc_j40_j44": {
+          "value": null,
+          "suppressed": true,
+          "suppressionReason": "primary_small_cell"
+        },
+        "asma_j45_j46": {
+          "value": null,
+          "suppressed": true,
+          "suppressionReason": "complementary_cell_suppression"
+        },
+        "circ_i00_i99": {
+          "value": 223,
+          "suppressed": false,
+          "suppressionReason": "none"
+        }
+      },
+      "simDeaths": {
+        "resp_j00_j99": {
+          "value": null,
+          "suppressed": false,
+          "suppressionReason": "missing_source"
+        },
+        "circ_i00_i99": {
+          "value": null,
+          "suppressed": false,
+          "suppressionReason": "missing_source"
+        }
+      }
+    },
+    {
+      "month": "2021-11",
+      "status": "consolidated",
+      "sihHospitalizations": {
+        "resp_j00_j99": {
+          "value": 127,
+          "suppressed": false,
+          "suppressionReason": "none"
+        },
+        "pneumonia_j12_j18": {
+          "value": 56,
+          "suppressed": false,
+          "suppressionReason": "none"
+        },
+        "dpoc_j40_j44": {
+          "value": 6,
+          "suppressed": false,
+          "suppressionReason": "none"
+        },
+        "asma_j45_j46": {
+          "value": 17,
+          "suppressed": false,
+          "suppressionReason": "none"
+        },
+        "circ_i00_i99": {
+          "value": 202,
+          "suppressed": false,
+          "suppressionReason": "none"
+        }
+      },
+      "simDeaths": {
+        "resp_j00_j99": {
+          "value": null,
+          "suppressed": false,
+          "suppressionReason": "missing_source"
+        },
+        "circ_i00_i99": {
+          "value": null,
+          "suppressed": false,
+          "suppressionReason": "missing_source"
+        }
+      }
+    },
+    {
+      "month": "2021-12",
+      "status": "consolidated",
+      "sihHospitalizations": {
+        "resp_j00_j99": {
+          "value": 179,
+          "suppressed": false,
+          "suppressionReason": "none"
+        },
+        "pneumonia_j12_j18": {
+          "value": 90,
+          "suppressed": false,
+          "suppressionReason": "none"
+        },
+        "dpoc_j40_j44": {
+          "value": 16,
+          "suppressed": false,
+          "suppressionReason": "none"
+        },
+        "asma_j45_j46": {
+          "value": 19,
+          "suppressed": false,
+          "suppressionReason": "none"
+        },
+        "circ_i00_i99": {
+          "value": 228,
+          "suppressed": false,
+          "suppressionReason": "none"
+        }
+      },
+      "simDeaths": {
+        "resp_j00_j99": {
+          "value": null,
+          "suppressed": false,
+          "suppressionReason": "missing_source"
+        },
+        "circ_i00_i99": {
+          "value": null,
+          "suppressed": false,
+          "suppressionReason": "missing_source"
+        }
+      }
+    },
+    {
+      "month": "2022-01",
+      "status": "consolidated",
+      "sihHospitalizations": {
+        "resp_j00_j99": {
+          "value": 156,
+          "suppressed": false,
+          "suppressionReason": "none"
+        },
+        "pneumonia_j12_j18": {
+          "value": 94,
+          "suppressed": false,
+          "suppressionReason": "none"
+        },
+        "dpoc_j40_j44": {
+          "value": 9,
+          "suppressed": false,
+          "suppressionReason": "none"
+        },
+        "asma_j45_j46": {
+          "value": 5,
+          "suppressed": false,
+          "suppressionReason": "none"
+        },
+        "circ_i00_i99": {
+          "value": 231,
+          "suppressed": false,
+          "suppressionReason": "none"
+        }
+      },
+      "simDeaths": {
+        "resp_j00_j99": {
+          "value": null,
+          "suppressed": false,
+          "suppressionReason": "missing_source"
+        },
+        "circ_i00_i99": {
+          "value": null,
+          "suppressed": false,
+          "suppressionReason": "missing_source"
+        }
+      }
+    },
+    {
+      "month": "2022-02",
+      "status": "consolidated",
+      "sihHospitalizations": {
+        "resp_j00_j99": {
+          "value": 109,
+          "suppressed": false,
+          "suppressionReason": "none"
+        },
+        "pneumonia_j12_j18": {
+          "value": 49,
+          "suppressed": false,
+          "suppressionReason": "none"
+        },
+        "dpoc_j40_j44": {
+          "value": 8,
+          "suppressed": false,
+          "suppressionReason": "none"
+        },
+        "asma_j45_j46": {
+          "value": 13,
+          "suppressed": false,
+          "suppressionReason": "none"
+        },
+        "circ_i00_i99": {
+          "value": 204,
+          "suppressed": false,
+          "suppressionReason": "none"
+        }
+      },
+      "simDeaths": {
+        "resp_j00_j99": {
+          "value": null,
+          "suppressed": false,
+          "suppressionReason": "missing_source"
+        },
+        "circ_i00_i99": {
+          "value": null,
+          "suppressed": false,
+          "suppressionReason": "missing_source"
+        }
+      }
+    },
+    {
+      "month": "2022-03",
+      "status": "consolidated",
+      "sihHospitalizations": {
+        "resp_j00_j99": {
+          "value": 145,
+          "suppressed": false,
+          "suppressionReason": "none"
+        },
+        "pneumonia_j12_j18": {
+          "value": 68,
+          "suppressed": false,
+          "suppressionReason": "none"
+        },
+        "dpoc_j40_j44": {
+          "value": 7,
+          "suppressed": false,
+          "suppressionReason": "none"
+        },
+        "asma_j45_j46": {
+          "value": 19,
+          "suppressed": false,
+          "suppressionReason": "none"
+        },
+        "circ_i00_i99": {
+          "value": 291,
+          "suppressed": false,
+          "suppressionReason": "none"
+        }
+      },
+      "simDeaths": {
+        "resp_j00_j99": {
+          "value": null,
+          "suppressed": false,
+          "suppressionReason": "missing_source"
+        },
+        "circ_i00_i99": {
+          "value": null,
+          "suppressed": false,
+          "suppressionReason": "missing_source"
+        }
+      }
+    },
+    {
+      "month": "2022-04",
+      "status": "consolidated",
+      "sihHospitalizations": {
+        "resp_j00_j99": {
+          "value": 153,
+          "suppressed": false,
+          "suppressionReason": "none"
+        },
+        "pneumonia_j12_j18": {
+          "value": 63,
+          "suppressed": false,
+          "suppressionReason": "none"
+        },
+        "dpoc_j40_j44": {
+          "value": 10,
+          "suppressed": false,
+          "suppressionReason": "none"
+        },
+        "asma_j45_j46": {
+          "value": 23,
+          "suppressed": false,
+          "suppressionReason": "none"
+        },
+        "circ_i00_i99": {
+          "value": 258,
+          "suppressed": false,
+          "suppressionReason": "none"
+        }
+      },
+      "simDeaths": {
+        "resp_j00_j99": {
+          "value": null,
+          "suppressed": false,
+          "suppressionReason": "missing_source"
+        },
+        "circ_i00_i99": {
+          "value": null,
+          "suppressed": false,
+          "suppressionReason": "missing_source"
+        }
+      }
+    },
+    {
+      "month": "2022-05",
+      "status": "consolidated",
+      "sihHospitalizations": {
+        "resp_j00_j99": {
+          "value": 203,
+          "suppressed": false,
+          "suppressionReason": "none"
+        },
+        "pneumonia_j12_j18": {
+          "value": 100,
+          "suppressed": false,
+          "suppressionReason": "none"
+        },
+        "dpoc_j40_j44": {
+          "value": 17,
+          "suppressed": false,
+          "suppressionReason": "none"
+        },
+        "asma_j45_j46": {
+          "value": 30,
+          "suppressed": false,
+          "suppressionReason": "none"
+        },
+        "circ_i00_i99": {
+          "value": 313,
+          "suppressed": false,
+          "suppressionReason": "none"
+        }
+      },
+      "simDeaths": {
+        "resp_j00_j99": {
+          "value": null,
+          "suppressed": false,
+          "suppressionReason": "missing_source"
+        },
+        "circ_i00_i99": {
+          "value": null,
+          "suppressed": false,
+          "suppressionReason": "missing_source"
+        }
+      }
+    },
+    {
+      "month": "2022-06",
+      "status": "consolidated",
+      "sihHospitalizations": {
+        "resp_j00_j99": {
+          "value": 163,
+          "suppressed": false,
+          "suppressionReason": "none"
+        },
+        "pneumonia_j12_j18": {
+          "value": 99,
+          "suppressed": false,
+          "suppressionReason": "none"
+        },
+        "dpoc_j40_j44": {
+          "value": 19,
+          "suppressed": false,
+          "suppressionReason": "none"
+        },
+        "asma_j45_j46": {
+          "value": 11,
+          "suppressed": false,
+          "suppressionReason": "none"
+        },
+        "circ_i00_i99": {
+          "value": 259,
+          "suppressed": false,
+          "suppressionReason": "none"
+        }
+      },
+      "simDeaths": {
+        "resp_j00_j99": {
+          "value": null,
+          "suppressed": false,
+          "suppressionReason": "missing_source"
+        },
+        "circ_i00_i99": {
+          "value": null,
+          "suppressed": false,
+          "suppressionReason": "missing_source"
+        }
+      }
+    },
+    {
+      "month": "2022-07",
+      "status": "consolidated",
+      "sihHospitalizations": {
+        "resp_j00_j99": {
+          "value": 165,
+          "suppressed": false,
+          "suppressionReason": "none"
+        },
+        "pneumonia_j12_j18": {
+          "value": 87,
+          "suppressed": false,
+          "suppressionReason": "none"
+        },
+        "dpoc_j40_j44": {
+          "value": 9,
+          "suppressed": false,
+          "suppressionReason": "none"
+        },
+        "asma_j45_j46": {
+          "value": 14,
+          "suppressed": false,
+          "suppressionReason": "none"
+        },
+        "circ_i00_i99": {
+          "value": 307,
+          "suppressed": false,
+          "suppressionReason": "none"
+        }
+      },
+      "simDeaths": {
+        "resp_j00_j99": {
+          "value": null,
+          "suppressed": false,
+          "suppressionReason": "missing_source"
+        },
+        "circ_i00_i99": {
+          "value": null,
+          "suppressed": false,
+          "suppressionReason": "missing_source"
+        }
+      }
+    },
+    {
+      "month": "2022-08",
+      "status": "consolidated",
+      "sihHospitalizations": {
+        "resp_j00_j99": {
+          "value": 138,
+          "suppressed": false,
+          "suppressionReason": "none"
+        },
+        "pneumonia_j12_j18": {
+          "value": 50,
+          "suppressed": false,
+          "suppressionReason": "none"
+        },
+        "dpoc_j40_j44": {
+          "value": 17,
+          "suppressed": false,
+          "suppressionReason": "none"
+        },
+        "asma_j45_j46": {
+          "value": 25,
+          "suppressed": false,
+          "suppressionReason": "none"
+        },
+        "circ_i00_i99": {
+          "value": 302,
+          "suppressed": false,
+          "suppressionReason": "none"
+        }
+      },
+      "simDeaths": {
+        "resp_j00_j99": {
+          "value": null,
+          "suppressed": false,
+          "suppressionReason": "missing_source"
+        },
+        "circ_i00_i99": {
+          "value": null,
+          "suppressed": false,
+          "suppressionReason": "missing_source"
+        }
+      }
+    },
+    {
+      "month": "2022-09",
+      "status": "consolidated",
+      "sihHospitalizations": {
+        "resp_j00_j99": {
+          "value": 117,
+          "suppressed": false,
+          "suppressionReason": "none"
+        },
+        "pneumonia_j12_j18": {
+          "value": 48,
+          "suppressed": false,
+          "suppressionReason": "none"
+        },
+        "dpoc_j40_j44": {
+          "value": 14,
+          "suppressed": false,
+          "suppressionReason": "none"
+        },
+        "asma_j45_j46": {
+          "value": 15,
+          "suppressed": false,
+          "suppressionReason": "none"
+        },
+        "circ_i00_i99": {
+          "value": 262,
+          "suppressed": false,
+          "suppressionReason": "none"
+        }
+      },
+      "simDeaths": {
+        "resp_j00_j99": {
+          "value": null,
+          "suppressed": false,
+          "suppressionReason": "missing_source"
+        },
+        "circ_i00_i99": {
+          "value": null,
+          "suppressed": false,
+          "suppressionReason": "missing_source"
+        }
+      }
+    },
+    {
+      "month": "2022-10",
+      "status": "consolidated",
+      "sihHospitalizations": {
+        "resp_j00_j99": {
+          "value": 114,
+          "suppressed": false,
+          "suppressionReason": "none"
+        },
+        "pneumonia_j12_j18": {
+          "value": 46,
+          "suppressed": false,
+          "suppressionReason": "none"
+        },
+        "dpoc_j40_j44": {
+          "value": 10,
+          "suppressed": false,
+          "suppressionReason": "none"
+        },
+        "asma_j45_j46": {
+          "value": 15,
+          "suppressed": false,
+          "suppressionReason": "none"
+        },
+        "circ_i00_i99": {
+          "value": 289,
+          "suppressed": false,
+          "suppressionReason": "none"
+        }
+      },
+      "simDeaths": {
+        "resp_j00_j99": {
+          "value": null,
+          "suppressed": false,
+          "suppressionReason": "missing_source"
+        },
+        "circ_i00_i99": {
+          "value": null,
+          "suppressed": false,
+          "suppressionReason": "missing_source"
+        }
+      }
+    },
+    {
+      "month": "2022-11",
+      "status": "consolidated",
+      "sihHospitalizations": {
+        "resp_j00_j99": {
+          "value": 139,
+          "suppressed": false,
+          "suppressionReason": "none"
+        },
+        "pneumonia_j12_j18": {
+          "value": 56,
+          "suppressed": false,
+          "suppressionReason": "none"
+        },
+        "dpoc_j40_j44": {
+          "value": 7,
+          "suppressed": false,
+          "suppressionReason": "none"
+        },
+        "asma_j45_j46": {
+          "value": 19,
+          "suppressed": false,
+          "suppressionReason": "none"
+        },
+        "circ_i00_i99": {
+          "value": 236,
+          "suppressed": false,
+          "suppressionReason": "none"
+        }
+      },
+      "simDeaths": {
+        "resp_j00_j99": {
+          "value": null,
+          "suppressed": false,
+          "suppressionReason": "missing_source"
+        },
+        "circ_i00_i99": {
+          "value": null,
+          "suppressed": false,
+          "suppressionReason": "missing_source"
+        }
+      }
+    },
+    {
+      "month": "2022-12",
+      "status": "consolidated",
+      "sihHospitalizations": {
+        "resp_j00_j99": {
+          "value": 101,
+          "suppressed": false,
+          "suppressionReason": "none"
+        },
+        "pneumonia_j12_j18": {
+          "value": 52,
+          "suppressed": false,
+          "suppressionReason": "none"
+        },
+        "dpoc_j40_j44": {
+          "value": 5,
+          "suppressed": false,
+          "suppressionReason": "none"
+        },
+        "asma_j45_j46": {
+          "value": 16,
+          "suppressed": false,
+          "suppressionReason": "none"
+        },
+        "circ_i00_i99": {
+          "value": 180,
+          "suppressed": false,
+          "suppressionReason": "none"
+        }
+      },
+      "simDeaths": {
+        "resp_j00_j99": {
+          "value": null,
+          "suppressed": false,
+          "suppressionReason": "missing_source"
+        },
+        "circ_i00_i99": {
+          "value": null,
+          "suppressed": false,
+          "suppressionReason": "missing_source"
+        }
+      }
+    },
+    {
+      "month": "2023-01",
+      "status": "consolidated",
+      "sihHospitalizations": {
+        "resp_j00_j99": {
+          "value": 133,
+          "suppressed": false,
+          "suppressionReason": "none"
+        },
+        "pneumonia_j12_j18": {
+          "value": 54,
+          "suppressed": false,
+          "suppressionReason": "none"
+        },
+        "dpoc_j40_j44": {
+          "value": 8,
+          "suppressed": false,
+          "suppressionReason": "none"
+        },
+        "asma_j45_j46": {
+          "value": 11,
+          "suppressed": false,
+          "suppressionReason": "none"
+        },
+        "circ_i00_i99": {
+          "value": 269,
+          "suppressed": false,
+          "suppressionReason": "none"
+        }
+      },
+      "simDeaths": {
+        "resp_j00_j99": {
+          "value": null,
+          "suppressed": false,
+          "suppressionReason": "missing_source"
+        },
+        "circ_i00_i99": {
+          "value": null,
+          "suppressed": false,
+          "suppressionReason": "missing_source"
+        }
+      }
+    },
+    {
+      "month": "2023-02",
+      "status": "consolidated",
+      "sihHospitalizations": {
+        "resp_j00_j99": {
+          "value": 120,
+          "suppressed": false,
+          "suppressionReason": "none"
+        },
+        "pneumonia_j12_j18": {
+          "value": 49,
+          "suppressed": false,
+          "suppressionReason": "none"
+        },
+        "dpoc_j40_j44": {
+          "value": null,
+          "suppressed": true,
+          "suppressionReason": "primary_small_cell"
+        },
+        "asma_j45_j46": {
+          "value": null,
+          "suppressed": true,
+          "suppressionReason": "complementary_cell_suppression"
+        },
+        "circ_i00_i99": {
+          "value": 271,
+          "suppressed": false,
+          "suppressionReason": "none"
+        }
+      },
+      "simDeaths": {
+        "resp_j00_j99": {
+          "value": null,
+          "suppressed": false,
+          "suppressionReason": "missing_source"
+        },
+        "circ_i00_i99": {
+          "value": null,
+          "suppressed": false,
+          "suppressionReason": "missing_source"
+        }
+      }
+    },
+    {
+      "month": "2023-03",
+      "status": "consolidated",
+      "sihHospitalizations": {
+        "resp_j00_j99": {
+          "value": 161,
+          "suppressed": false,
+          "suppressionReason": "none"
+        },
+        "pneumonia_j12_j18": {
+          "value": 63,
+          "suppressed": false,
+          "suppressionReason": "none"
+        },
+        "dpoc_j40_j44": {
+          "value": 10,
+          "suppressed": false,
+          "suppressionReason": "none"
+        },
+        "asma_j45_j46": {
+          "value": 21,
+          "suppressed": false,
+          "suppressionReason": "none"
+        },
+        "circ_i00_i99": {
+          "value": 330,
+          "suppressed": false,
+          "suppressionReason": "none"
+        }
+      },
+      "simDeaths": {
+        "resp_j00_j99": {
+          "value": null,
+          "suppressed": false,
+          "suppressionReason": "missing_source"
+        },
+        "circ_i00_i99": {
+          "value": null,
+          "suppressed": false,
+          "suppressionReason": "missing_source"
+        }
+      }
+    },
+    {
+      "month": "2023-04",
+      "status": "consolidated",
+      "sihHospitalizations": {
+        "resp_j00_j99": {
+          "value": 254,
+          "suppressed": false,
+          "suppressionReason": "none"
+        },
+        "pneumonia_j12_j18": {
+          "value": 131,
+          "suppressed": false,
+          "suppressionReason": "none"
+        },
+        "dpoc_j40_j44": {
+          "value": 11,
+          "suppressed": false,
+          "suppressionReason": "none"
+        },
+        "asma_j45_j46": {
+          "value": 21,
+          "suppressed": false,
+          "suppressionReason": "none"
+        },
+        "circ_i00_i99": {
+          "value": 278,
+          "suppressed": false,
+          "suppressionReason": "none"
+        }
+      },
+      "simDeaths": {
+        "resp_j00_j99": {
+          "value": null,
+          "suppressed": false,
+          "suppressionReason": "missing_source"
+        },
+        "circ_i00_i99": {
+          "value": null,
+          "suppressed": false,
+          "suppressionReason": "missing_source"
+        }
+      }
+    },
+    {
+      "month": "2023-05",
+      "status": "consolidated",
+      "sihHospitalizations": {
+        "resp_j00_j99": {
+          "value": 208,
+          "suppressed": false,
+          "suppressionReason": "none"
+        },
+        "pneumonia_j12_j18": {
+          "value": 86,
+          "suppressed": false,
+          "suppressionReason": "none"
+        },
+        "dpoc_j40_j44": {
+          "value": 8,
+          "suppressed": false,
+          "suppressionReason": "none"
+        },
+        "asma_j45_j46": {
+          "value": 35,
+          "suppressed": false,
+          "suppressionReason": "none"
+        },
+        "circ_i00_i99": {
+          "value": 275,
+          "suppressed": false,
+          "suppressionReason": "none"
+        }
+      },
+      "simDeaths": {
+        "resp_j00_j99": {
+          "value": null,
+          "suppressed": false,
+          "suppressionReason": "missing_source"
+        },
+        "circ_i00_i99": {
+          "value": null,
+          "suppressed": false,
+          "suppressionReason": "missing_source"
+        }
+      }
+    },
+    {
+      "month": "2023-06",
+      "status": "consolidated",
+      "sihHospitalizations": {
+        "resp_j00_j99": {
+          "value": 189,
+          "suppressed": false,
+          "suppressionReason": "none"
+        },
+        "pneumonia_j12_j18": {
+          "value": 103,
+          "suppressed": false,
+          "suppressionReason": "none"
+        },
+        "dpoc_j40_j44": {
+          "value": 10,
+          "suppressed": false,
+          "suppressionReason": "none"
+        },
+        "asma_j45_j46": {
+          "value": 14,
+          "suppressed": false,
+          "suppressionReason": "none"
+        },
+        "circ_i00_i99": {
+          "value": 329,
+          "suppressed": false,
+          "suppressionReason": "none"
+        }
+      },
+      "simDeaths": {
+        "resp_j00_j99": {
+          "value": null,
+          "suppressed": false,
+          "suppressionReason": "missing_source"
+        },
+        "circ_i00_i99": {
+          "value": null,
+          "suppressed": false,
+          "suppressionReason": "missing_source"
+        }
+      }
+    },
+    {
+      "month": "2023-07",
+      "status": "consolidated",
+      "sihHospitalizations": {
+        "resp_j00_j99": {
+          "value": 183,
+          "suppressed": false,
+          "suppressionReason": "none"
+        },
+        "pneumonia_j12_j18": {
+          "value": 100,
+          "suppressed": false,
+          "suppressionReason": "none"
+        },
+        "dpoc_j40_j44": {
+          "value": null,
+          "suppressed": true,
+          "suppressionReason": "primary_small_cell"
+        },
+        "asma_j45_j46": {
+          "value": null,
+          "suppressed": true,
+          "suppressionReason": "complementary_cell_suppression"
+        },
+        "circ_i00_i99": {
+          "value": 340,
+          "suppressed": false,
+          "suppressionReason": "none"
+        }
+      },
+      "simDeaths": {
+        "resp_j00_j99": {
+          "value": null,
+          "suppressed": false,
+          "suppressionReason": "missing_source"
+        },
+        "circ_i00_i99": {
+          "value": null,
+          "suppressed": false,
+          "suppressionReason": "missing_source"
+        }
+      }
+    },
+    {
+      "month": "2023-08",
+      "status": "consolidated",
+      "sihHospitalizations": {
+        "resp_j00_j99": {
+          "value": 181,
+          "suppressed": false,
+          "suppressionReason": "none"
+        },
+        "pneumonia_j12_j18": {
+          "value": 85,
+          "suppressed": false,
+          "suppressionReason": "none"
+        },
+        "dpoc_j40_j44": {
+          "value": 11,
+          "suppressed": false,
+          "suppressionReason": "none"
+        },
+        "asma_j45_j46": {
+          "value": 19,
+          "suppressed": false,
+          "suppressionReason": "none"
+        },
+        "circ_i00_i99": {
+          "value": 320,
+          "suppressed": false,
+          "suppressionReason": "none"
+        }
+      },
+      "simDeaths": {
+        "resp_j00_j99": {
+          "value": null,
+          "suppressed": false,
+          "suppressionReason": "missing_source"
+        },
+        "circ_i00_i99": {
+          "value": null,
+          "suppressed": false,
+          "suppressionReason": "missing_source"
+        }
+      }
+    },
+    {
+      "month": "2023-09",
+      "status": "consolidated",
+      "sihHospitalizations": {
+        "resp_j00_j99": {
+          "value": 191,
+          "suppressed": false,
+          "suppressionReason": "none"
+        },
+        "pneumonia_j12_j18": {
+          "value": 118,
+          "suppressed": false,
+          "suppressionReason": "none"
+        },
+        "dpoc_j40_j44": {
+          "value": 10,
+          "suppressed": false,
+          "suppressionReason": "none"
+        },
+        "asma_j45_j46": {
+          "value": 14,
+          "suppressed": false,
+          "suppressionReason": "none"
+        },
+        "circ_i00_i99": {
+          "value": 304,
+          "suppressed": false,
+          "suppressionReason": "none"
+        }
+      },
+      "simDeaths": {
+        "resp_j00_j99": {
+          "value": null,
+          "suppressed": false,
+          "suppressionReason": "missing_source"
+        },
+        "circ_i00_i99": {
+          "value": null,
+          "suppressed": false,
+          "suppressionReason": "missing_source"
+        }
+      }
+    },
+    {
+      "month": "2023-10",
+      "status": "consolidated",
+      "sihHospitalizations": {
+        "resp_j00_j99": {
+          "value": 151,
+          "suppressed": false,
+          "suppressionReason": "none"
+        },
+        "pneumonia_j12_j18": {
+          "value": 80,
+          "suppressed": false,
+          "suppressionReason": "none"
+        },
+        "dpoc_j40_j44": {
+          "value": 10,
+          "suppressed": false,
+          "suppressionReason": "none"
+        },
+        "asma_j45_j46": {
+          "value": 11,
+          "suppressed": false,
+          "suppressionReason": "none"
+        },
+        "circ_i00_i99": {
+          "value": 321,
+          "suppressed": false,
+          "suppressionReason": "none"
+        }
+      },
+      "simDeaths": {
+        "resp_j00_j99": {
+          "value": null,
+          "suppressed": false,
+          "suppressionReason": "missing_source"
+        },
+        "circ_i00_i99": {
+          "value": null,
+          "suppressed": false,
+          "suppressionReason": "missing_source"
+        }
+      }
+    },
+    {
+      "month": "2023-11",
+      "status": "consolidated",
+      "sihHospitalizations": {
+        "resp_j00_j99": {
+          "value": 149,
+          "suppressed": false,
+          "suppressionReason": "none"
+        },
+        "pneumonia_j12_j18": {
+          "value": 83,
+          "suppressed": false,
+          "suppressionReason": "none"
+        },
+        "dpoc_j40_j44": {
+          "value": 7,
+          "suppressed": false,
+          "suppressionReason": "none"
+        },
+        "asma_j45_j46": {
+          "value": 20,
+          "suppressed": false,
+          "suppressionReason": "none"
+        },
+        "circ_i00_i99": {
+          "value": 311,
+          "suppressed": false,
+          "suppressionReason": "none"
+        }
+      },
+      "simDeaths": {
+        "resp_j00_j99": {
+          "value": null,
+          "suppressed": false,
+          "suppressionReason": "missing_source"
+        },
+        "circ_i00_i99": {
+          "value": null,
+          "suppressed": false,
+          "suppressionReason": "missing_source"
+        }
+      }
+    },
+    {
+      "month": "2023-12",
+      "status": "consolidated",
+      "sihHospitalizations": {
+        "resp_j00_j99": {
+          "value": 113,
+          "suppressed": false,
+          "suppressionReason": "none"
+        },
+        "pneumonia_j12_j18": {
+          "value": 67,
+          "suppressed": false,
+          "suppressionReason": "none"
+        },
+        "dpoc_j40_j44": {
+          "value": null,
+          "suppressed": true,
+          "suppressionReason": "primary_small_cell"
+        },
+        "asma_j45_j46": {
+          "value": null,
+          "suppressed": true,
+          "suppressionReason": "complementary_cell_suppression"
+        },
+        "circ_i00_i99": {
+          "value": 277,
+          "suppressed": false,
+          "suppressionReason": "none"
+        }
+      },
+      "simDeaths": {
+        "resp_j00_j99": {
+          "value": null,
+          "suppressed": false,
+          "suppressionReason": "missing_source"
+        },
+        "circ_i00_i99": {
+          "value": null,
+          "suppressed": false,
+          "suppressionReason": "missing_source"
+        }
+      }
+    },
+    {
+      "month": "2024-01",
+      "status": "consolidated",
+      "sihHospitalizations": {
+        "resp_j00_j99": {
+          "value": 129,
+          "suppressed": false,
+          "suppressionReason": "none"
+        },
+        "pneumonia_j12_j18": {
+          "value": 71,
+          "suppressed": false,
+          "suppressionReason": "none"
+        },
+        "dpoc_j40_j44": {
+          "value": null,
+          "suppressed": true,
+          "suppressionReason": "complementary_cell_suppression"
+        },
+        "asma_j45_j46": {
+          "value": null,
+          "suppressed": true,
+          "suppressionReason": "primary_small_cell"
+        },
+        "circ_i00_i99": {
+          "value": 313,
+          "suppressed": false,
+          "suppressionReason": "none"
+        }
+      },
+      "simDeaths": {
+        "resp_j00_j99": {
+          "value": null,
+          "suppressed": false,
+          "suppressionReason": "missing_source"
+        },
+        "circ_i00_i99": {
+          "value": null,
+          "suppressed": false,
+          "suppressionReason": "missing_source"
+        }
+      }
+    },
+    {
+      "month": "2024-02",
+      "status": "consolidated",
+      "sihHospitalizations": {
+        "resp_j00_j99": {
+          "value": 151,
+          "suppressed": false,
+          "suppressionReason": "none"
+        },
+        "pneumonia_j12_j18": {
+          "value": 86,
+          "suppressed": false,
+          "suppressionReason": "none"
+        },
+        "dpoc_j40_j44": {
+          "value": null,
+          "suppressed": true,
+          "suppressionReason": "primary_small_cell"
+        },
+        "asma_j45_j46": {
+          "value": null,
+          "suppressed": true,
+          "suppressionReason": "primary_small_cell"
+        },
+        "circ_i00_i99": {
+          "value": 300,
+          "suppressed": false,
+          "suppressionReason": "none"
+        }
+      },
+      "simDeaths": {
+        "resp_j00_j99": {
+          "value": null,
+          "suppressed": false,
+          "suppressionReason": "missing_source"
+        },
+        "circ_i00_i99": {
+          "value": null,
+          "suppressed": false,
+          "suppressionReason": "missing_source"
+        }
+      }
+    },
+    {
+      "month": "2024-03",
+      "status": "consolidated",
+      "sihHospitalizations": {
+        "resp_j00_j99": {
+          "value": 222,
+          "suppressed": false,
+          "suppressionReason": "none"
+        },
+        "pneumonia_j12_j18": {
+          "value": 118,
+          "suppressed": false,
+          "suppressionReason": "none"
+        },
+        "dpoc_j40_j44": {
+          "value": 24,
+          "suppressed": false,
+          "suppressionReason": "none"
+        },
+        "asma_j45_j46": {
+          "value": 16,
+          "suppressed": false,
+          "suppressionReason": "none"
+        },
+        "circ_i00_i99": {
+          "value": 293,
+          "suppressed": false,
+          "suppressionReason": "none"
+        }
+      },
+      "simDeaths": {
+        "resp_j00_j99": {
+          "value": null,
+          "suppressed": false,
+          "suppressionReason": "missing_source"
+        },
+        "circ_i00_i99": {
+          "value": null,
+          "suppressed": false,
+          "suppressionReason": "missing_source"
+        }
+      }
+    },
+    {
+      "month": "2024-04",
+      "status": "consolidated",
+      "sihHospitalizations": {
+        "resp_j00_j99": {
+          "value": 283,
+          "suppressed": false,
+          "suppressionReason": "none"
+        },
+        "pneumonia_j12_j18": {
+          "value": 163,
+          "suppressed": false,
+          "suppressionReason": "none"
+        },
+        "dpoc_j40_j44": {
+          "value": 11,
+          "suppressed": false,
+          "suppressionReason": "none"
+        },
+        "asma_j45_j46": {
+          "value": 15,
+          "suppressed": false,
+          "suppressionReason": "none"
+        },
+        "circ_i00_i99": {
+          "value": 337,
+          "suppressed": false,
+          "suppressionReason": "none"
+        }
+      },
+      "simDeaths": {
+        "resp_j00_j99": {
+          "value": null,
+          "suppressed": false,
+          "suppressionReason": "missing_source"
+        },
+        "circ_i00_i99": {
+          "value": null,
+          "suppressed": false,
+          "suppressionReason": "missing_source"
+        }
+      }
+    },
+    {
+      "month": "2024-05",
+      "status": "consolidated",
+      "sihHospitalizations": {
+        "resp_j00_j99": {
+          "value": 215,
+          "suppressed": false,
+          "suppressionReason": "none"
+        },
+        "pneumonia_j12_j18": {
+          "value": 120,
+          "suppressed": false,
+          "suppressionReason": "none"
+        },
+        "dpoc_j40_j44": {
+          "value": 9,
+          "suppressed": false,
+          "suppressionReason": "none"
+        },
+        "asma_j45_j46": {
+          "value": 16,
+          "suppressed": false,
+          "suppressionReason": "none"
+        },
+        "circ_i00_i99": {
+          "value": 318,
+          "suppressed": false,
+          "suppressionReason": "none"
+        }
+      },
+      "simDeaths": {
+        "resp_j00_j99": {
+          "value": null,
+          "suppressed": false,
+          "suppressionReason": "missing_source"
+        },
+        "circ_i00_i99": {
+          "value": null,
+          "suppressed": false,
+          "suppressionReason": "missing_source"
+        }
+      }
+    },
+    {
+      "month": "2024-06",
+      "status": "consolidated",
+      "sihHospitalizations": {
+        "resp_j00_j99": {
+          "value": 207,
+          "suppressed": false,
+          "suppressionReason": "none"
+        },
+        "pneumonia_j12_j18": {
+          "value": 102,
+          "suppressed": false,
+          "suppressionReason": "none"
+        },
+        "dpoc_j40_j44": {
+          "value": 9,
+          "suppressed": false,
+          "suppressionReason": "none"
+        },
+        "asma_j45_j46": {
+          "value": 23,
+          "suppressed": false,
+          "suppressionReason": "none"
+        },
+        "circ_i00_i99": {
+          "value": 336,
+          "suppressed": false,
+          "suppressionReason": "none"
+        }
+      },
+      "simDeaths": {
+        "resp_j00_j99": {
+          "value": null,
+          "suppressed": false,
+          "suppressionReason": "missing_source"
+        },
+        "circ_i00_i99": {
+          "value": null,
+          "suppressed": false,
+          "suppressionReason": "missing_source"
+        }
+      }
+    },
+    {
+      "month": "2024-07",
+      "status": "consolidated",
+      "sihHospitalizations": {
+        "resp_j00_j99": {
+          "value": 218,
+          "suppressed": false,
+          "suppressionReason": "none"
+        },
+        "pneumonia_j12_j18": {
+          "value": 128,
+          "suppressed": false,
+          "suppressionReason": "none"
+        },
+        "dpoc_j40_j44": {
+          "value": 12,
+          "suppressed": false,
+          "suppressionReason": "none"
+        },
+        "asma_j45_j46": {
+          "value": 10,
+          "suppressed": false,
+          "suppressionReason": "none"
+        },
+        "circ_i00_i99": {
+          "value": 323,
+          "suppressed": false,
+          "suppressionReason": "none"
+        }
+      },
+      "simDeaths": {
+        "resp_j00_j99": {
+          "value": null,
+          "suppressed": false,
+          "suppressionReason": "missing_source"
+        },
+        "circ_i00_i99": {
+          "value": null,
+          "suppressed": false,
+          "suppressionReason": "missing_source"
+        }
+      }
+    },
+    {
+      "month": "2024-08",
+      "status": "consolidated",
+      "sihHospitalizations": {
+        "resp_j00_j99": {
+          "value": 197,
+          "suppressed": false,
+          "suppressionReason": "none"
+        },
+        "pneumonia_j12_j18": {
+          "value": 110,
+          "suppressed": false,
+          "suppressionReason": "none"
+        },
+        "dpoc_j40_j44": {
+          "value": 14,
+          "suppressed": false,
+          "suppressionReason": "none"
+        },
+        "asma_j45_j46": {
+          "value": 19,
+          "suppressed": false,
+          "suppressionReason": "none"
+        },
+        "circ_i00_i99": {
+          "value": 338,
+          "suppressed": false,
+          "suppressionReason": "none"
+        }
+      },
+      "simDeaths": {
+        "resp_j00_j99": {
+          "value": null,
+          "suppressed": false,
+          "suppressionReason": "missing_source"
+        },
+        "circ_i00_i99": {
+          "value": null,
+          "suppressed": false,
+          "suppressionReason": "missing_source"
+        }
+      }
+    },
+    {
+      "month": "2024-09",
+      "status": "consolidated",
+      "sihHospitalizations": {
+        "resp_j00_j99": {
+          "value": 210,
+          "suppressed": false,
+          "suppressionReason": "none"
+        },
+        "pneumonia_j12_j18": {
+          "value": 126,
+          "suppressed": false,
+          "suppressionReason": "none"
+        },
+        "dpoc_j40_j44": {
+          "value": 15,
+          "suppressed": false,
+          "suppressionReason": "none"
+        },
+        "asma_j45_j46": {
+          "value": 14,
+          "suppressed": false,
+          "suppressionReason": "none"
+        },
+        "circ_i00_i99": {
+          "value": 362,
+          "suppressed": false,
+          "suppressionReason": "none"
+        }
+      },
+      "simDeaths": {
+        "resp_j00_j99": {
+          "value": null,
+          "suppressed": false,
+          "suppressionReason": "missing_source"
+        },
+        "circ_i00_i99": {
+          "value": null,
+          "suppressed": false,
+          "suppressionReason": "missing_source"
+        }
+      }
+    },
+    {
+      "month": "2024-10",
+      "status": "consolidated",
+      "sihHospitalizations": {
+        "resp_j00_j99": {
+          "value": 190,
+          "suppressed": false,
+          "suppressionReason": "none"
+        },
+        "pneumonia_j12_j18": {
+          "value": 108,
+          "suppressed": false,
+          "suppressionReason": "none"
+        },
+        "dpoc_j40_j44": {
+          "value": 12,
+          "suppressed": false,
+          "suppressionReason": "none"
+        },
+        "asma_j45_j46": {
+          "value": 13,
+          "suppressed": false,
+          "suppressionReason": "none"
+        },
+        "circ_i00_i99": {
+          "value": 374,
+          "suppressed": false,
+          "suppressionReason": "none"
+        }
+      },
+      "simDeaths": {
+        "resp_j00_j99": {
+          "value": null,
+          "suppressed": false,
+          "suppressionReason": "missing_source"
+        },
+        "circ_i00_i99": {
+          "value": null,
+          "suppressed": false,
+          "suppressionReason": "missing_source"
+        }
+      }
+    },
+    {
+      "month": "2024-11",
+      "status": "consolidated",
+      "sihHospitalizations": {
+        "resp_j00_j99": {
+          "value": 196,
+          "suppressed": false,
+          "suppressionReason": "none"
+        },
+        "pneumonia_j12_j18": {
+          "value": 106,
+          "suppressed": false,
+          "suppressionReason": "none"
+        },
+        "dpoc_j40_j44": {
+          "value": 10,
+          "suppressed": false,
+          "suppressionReason": "none"
+        },
+        "asma_j45_j46": {
+          "value": 8,
+          "suppressed": false,
+          "suppressionReason": "none"
+        },
+        "circ_i00_i99": {
+          "value": 323,
+          "suppressed": false,
+          "suppressionReason": "none"
+        }
+      },
+      "simDeaths": {
+        "resp_j00_j99": {
+          "value": null,
+          "suppressed": false,
+          "suppressionReason": "missing_source"
+        },
+        "circ_i00_i99": {
+          "value": null,
+          "suppressed": false,
+          "suppressionReason": "missing_source"
+        }
+      }
+    },
+    {
+      "month": "2024-12",
+      "status": "consolidated",
+      "sihHospitalizations": {
+        "resp_j00_j99": {
+          "value": 154,
+          "suppressed": false,
+          "suppressionReason": "none"
+        },
+        "pneumonia_j12_j18": {
+          "value": 77,
+          "suppressed": false,
+          "suppressionReason": "none"
+        },
+        "dpoc_j40_j44": {
+          "value": 12,
+          "suppressed": false,
+          "suppressionReason": "none"
+        },
+        "asma_j45_j46": {
+          "value": 12,
+          "suppressed": false,
+          "suppressionReason": "none"
+        },
+        "circ_i00_i99": {
+          "value": 286,
+          "suppressed": false,
+          "suppressionReason": "none"
+        }
+      },
+      "simDeaths": {
+        "resp_j00_j99": {
+          "value": null,
+          "suppressed": false,
+          "suppressionReason": "missing_source"
+        },
+        "circ_i00_i99": {
+          "value": null,
+          "suppressed": false,
+          "suppressionReason": "missing_source"
+        }
+      }
+    },
+    {
+      "month": "2025-01",
+      "status": "provisional",
+      "sihHospitalizations": {
+        "resp_j00_j99": {
+          "value": 138,
+          "suppressed": false,
+          "suppressionReason": "none"
+        },
+        "pneumonia_j12_j18": {
+          "value": 72,
+          "suppressed": false,
+          "suppressionReason": "none"
+        },
+        "dpoc_j40_j44": {
+          "value": null,
+          "suppressed": true,
+          "suppressionReason": "primary_small_cell"
+        },
+        "asma_j45_j46": {
+          "value": null,
+          "suppressed": true,
+          "suppressionReason": "complementary_cell_suppression"
+        },
+        "circ_i00_i99": {
+          "value": 353,
+          "suppressed": false,
+          "suppressionReason": "none"
+        }
+      },
+      "simDeaths": {
+        "resp_j00_j99": {
+          "value": null,
+          "suppressed": false,
+          "suppressionReason": "missing_source"
+        },
+        "circ_i00_i99": {
+          "value": null,
+          "suppressed": false,
+          "suppressionReason": "missing_source"
+        }
+      }
+    },
+    {
+      "month": "2025-02",
+      "status": "provisional",
+      "sihHospitalizations": {
+        "resp_j00_j99": {
+          "value": 133,
+          "suppressed": false,
+          "suppressionReason": "none"
+        },
+        "pneumonia_j12_j18": {
+          "value": 66,
+          "suppressed": false,
+          "suppressionReason": "none"
+        },
+        "dpoc_j40_j44": {
+          "value": 6,
+          "suppressed": false,
+          "suppressionReason": "none"
+        },
+        "asma_j45_j46": {
+          "value": 11,
+          "suppressed": false,
+          "suppressionReason": "none"
+        },
+        "circ_i00_i99": {
+          "value": 314,
+          "suppressed": false,
+          "suppressionReason": "none"
+        }
+      },
+      "simDeaths": {
+        "resp_j00_j99": {
+          "value": null,
+          "suppressed": false,
+          "suppressionReason": "missing_source"
+        },
+        "circ_i00_i99": {
+          "value": null,
+          "suppressed": false,
+          "suppressionReason": "missing_source"
+        }
+      }
+    },
+    {
+      "month": "2025-03",
+      "status": "provisional",
+      "sihHospitalizations": {
+        "resp_j00_j99": {
+          "value": 158,
+          "suppressed": false,
+          "suppressionReason": "none"
+        },
+        "pneumonia_j12_j18": {
+          "value": 72,
+          "suppressed": false,
+          "suppressionReason": "none"
+        },
+        "dpoc_j40_j44": {
+          "value": 5,
+          "suppressed": false,
+          "suppressionReason": "none"
+        },
+        "asma_j45_j46": {
+          "value": 15,
+          "suppressed": false,
+          "suppressionReason": "none"
+        },
+        "circ_i00_i99": {
+          "value": 330,
+          "suppressed": false,
+          "suppressionReason": "none"
+        }
+      },
+      "simDeaths": {
+        "resp_j00_j99": {
+          "value": null,
+          "suppressed": false,
+          "suppressionReason": "missing_source"
+        },
+        "circ_i00_i99": {
+          "value": null,
+          "suppressed": false,
+          "suppressionReason": "missing_source"
+        }
+      }
+    },
+    {
+      "month": "2025-04",
+      "status": "provisional",
+      "sihHospitalizations": {
+        "resp_j00_j99": {
+          "value": 205,
+          "suppressed": false,
+          "suppressionReason": "none"
+        },
+        "pneumonia_j12_j18": {
+          "value": 116,
+          "suppressed": false,
+          "suppressionReason": "none"
+        },
+        "dpoc_j40_j44": {
+          "value": 17,
+          "suppressed": false,
+          "suppressionReason": "none"
+        },
+        "asma_j45_j46": {
+          "value": 13,
+          "suppressed": false,
+          "suppressionReason": "none"
+        },
+        "circ_i00_i99": {
+          "value": 336,
+          "suppressed": false,
+          "suppressionReason": "none"
+        }
+      },
+      "simDeaths": {
+        "resp_j00_j99": {
+          "value": null,
+          "suppressed": false,
+          "suppressionReason": "missing_source"
+        },
+        "circ_i00_i99": {
+          "value": null,
+          "suppressed": false,
+          "suppressionReason": "missing_source"
+        }
+      }
+    },
+    {
+      "month": "2025-05",
+      "status": "provisional",
+      "sihHospitalizations": {
+        "resp_j00_j99": {
+          "value": 341,
+          "suppressed": false,
+          "suppressionReason": "none"
+        },
+        "pneumonia_j12_j18": {
+          "value": 174,
+          "suppressed": false,
+          "suppressionReason": "none"
+        },
+        "dpoc_j40_j44": {
+          "value": 25,
+          "suppressed": false,
+          "suppressionReason": "none"
+        },
+        "asma_j45_j46": {
+          "value": 19,
+          "suppressed": false,
+          "suppressionReason": "none"
+        },
+        "circ_i00_i99": {
+          "value": 363,
+          "suppressed": false,
+          "suppressionReason": "none"
+        }
+      },
+      "simDeaths": {
+        "resp_j00_j99": {
+          "value": null,
+          "suppressed": false,
+          "suppressionReason": "missing_source"
+        },
+        "circ_i00_i99": {
+          "value": null,
+          "suppressed": false,
+          "suppressionReason": "missing_source"
+        }
+      }
+    },
+    {
+      "month": "2025-06",
+      "status": "provisional",
+      "sihHospitalizations": {
+        "resp_j00_j99": {
+          "value": 262,
+          "suppressed": false,
+          "suppressionReason": "none"
+        },
+        "pneumonia_j12_j18": {
+          "value": 137,
+          "suppressed": false,
+          "suppressionReason": "none"
+        },
+        "dpoc_j40_j44": {
+          "value": 15,
+          "suppressed": false,
+          "suppressionReason": "none"
+        },
+        "asma_j45_j46": {
+          "value": 16,
+          "suppressed": false,
+          "suppressionReason": "none"
+        },
+        "circ_i00_i99": {
+          "value": 343,
+          "suppressed": false,
+          "suppressionReason": "none"
+        }
+      },
+      "simDeaths": {
+        "resp_j00_j99": {
+          "value": null,
+          "suppressed": false,
+          "suppressionReason": "missing_source"
+        },
+        "circ_i00_i99": {
+          "value": null,
+          "suppressed": false,
+          "suppressionReason": "missing_source"
+        }
+      }
+    },
+    {
+      "month": "2025-07",
+      "status": "provisional",
+      "sihHospitalizations": {
+        "resp_j00_j99": {
+          "value": 200,
+          "suppressed": false,
+          "suppressionReason": "none"
+        },
+        "pneumonia_j12_j18": {
+          "value": 97,
+          "suppressed": false,
+          "suppressionReason": "none"
+        },
+        "dpoc_j40_j44": {
+          "value": 16,
+          "suppressed": false,
+          "suppressionReason": "none"
+        },
+        "asma_j45_j46": {
+          "value": 12,
+          "suppressed": false,
+          "suppressionReason": "none"
+        },
+        "circ_i00_i99": {
+          "value": 389,
+          "suppressed": false,
+          "suppressionReason": "none"
+        }
+      },
+      "simDeaths": {
+        "resp_j00_j99": {
+          "value": null,
+          "suppressed": false,
+          "suppressionReason": "missing_source"
+        },
+        "circ_i00_i99": {
+          "value": null,
+          "suppressed": false,
+          "suppressionReason": "missing_source"
+        }
+      }
+    },
+    {
+      "month": "2025-08",
+      "status": "provisional",
+      "sihHospitalizations": {
+        "resp_j00_j99": {
+          "value": 195,
+          "suppressed": false,
+          "suppressionReason": "none"
+        },
+        "pneumonia_j12_j18": {
+          "value": 88,
+          "suppressed": false,
+          "suppressionReason": "none"
+        },
+        "dpoc_j40_j44": {
+          "value": 13,
+          "suppressed": false,
+          "suppressionReason": "none"
+        },
+        "asma_j45_j46": {
+          "value": 18,
+          "suppressed": false,
+          "suppressionReason": "none"
+        },
+        "circ_i00_i99": {
+          "value": 360,
+          "suppressed": false,
+          "suppressionReason": "none"
+        }
+      },
+      "simDeaths": {
+        "resp_j00_j99": {
+          "value": null,
+          "suppressed": false,
+          "suppressionReason": "missing_source"
+        },
+        "circ_i00_i99": {
+          "value": null,
+          "suppressed": false,
+          "suppressionReason": "missing_source"
+        }
+      }
+    },
+    {
+      "month": "2025-09",
+      "status": "provisional",
+      "sihHospitalizations": {
+        "resp_j00_j99": {
+          "value": 178,
+          "suppressed": false,
+          "suppressionReason": "none"
+        },
+        "pneumonia_j12_j18": {
+          "value": 113,
+          "suppressed": false,
+          "suppressionReason": "none"
+        },
+        "dpoc_j40_j44": {
+          "value": 14,
+          "suppressed": false,
+          "suppressionReason": "none"
+        },
+        "asma_j45_j46": {
+          "value": 9,
+          "suppressed": false,
+          "suppressionReason": "none"
+        },
+        "circ_i00_i99": {
+          "value": 339,
+          "suppressed": false,
+          "suppressionReason": "none"
+        }
+      },
+      "simDeaths": {
+        "resp_j00_j99": {
+          "value": null,
+          "suppressed": false,
+          "suppressionReason": "missing_source"
+        },
+        "circ_i00_i99": {
+          "value": null,
+          "suppressed": false,
+          "suppressionReason": "missing_source"
+        }
+      }
+    },
+    {
+      "month": "2025-10",
+      "status": "provisional",
+      "sihHospitalizations": {
+        "resp_j00_j99": {
+          "value": 163,
+          "suppressed": false,
+          "suppressionReason": "none"
+        },
+        "pneumonia_j12_j18": {
+          "value": 93,
+          "suppressed": false,
+          "suppressionReason": "none"
+        },
+        "dpoc_j40_j44": {
+          "value": null,
+          "suppressed": true,
+          "suppressionReason": "primary_small_cell"
+        },
+        "asma_j45_j46": {
+          "value": null,
+          "suppressed": true,
+          "suppressionReason": "complementary_cell_suppression"
+        },
+        "circ_i00_i99": {
+          "value": 334,
+          "suppressed": false,
+          "suppressionReason": "none"
+        }
+      },
+      "simDeaths": {
+        "resp_j00_j99": {
+          "value": null,
+          "suppressed": false,
+          "suppressionReason": "missing_source"
+        },
+        "circ_i00_i99": {
+          "value": null,
+          "suppressed": false,
+          "suppressionReason": "missing_source"
+        }
+      }
+    },
+    {
+      "month": "2025-11",
+      "status": "provisional",
+      "sihHospitalizations": {
+        "resp_j00_j99": {
+          "value": 175,
+          "suppressed": false,
+          "suppressionReason": "none"
+        },
+        "pneumonia_j12_j18": {
+          "value": 100,
+          "suppressed": false,
+          "suppressionReason": "none"
+        },
+        "dpoc_j40_j44": {
+          "value": 11,
+          "suppressed": false,
+          "suppressionReason": "none"
+        },
+        "asma_j45_j46": {
+          "value": 7,
+          "suppressed": false,
+          "suppressionReason": "none"
+        },
+        "circ_i00_i99": {
+          "value": 322,
+          "suppressed": false,
+          "suppressionReason": "none"
+        }
+      },
+      "simDeaths": {
+        "resp_j00_j99": {
+          "value": null,
+          "suppressed": false,
+          "suppressionReason": "missing_source"
+        },
+        "circ_i00_i99": {
+          "value": null,
+          "suppressed": false,
+          "suppressionReason": "missing_source"
+        }
+      }
+    },
+    {
+      "month": "2025-12",
+      "status": "provisional",
+      "sihHospitalizations": {
+        "resp_j00_j99": {
+          "value": 135,
+          "suppressed": false,
+          "suppressionReason": "none"
+        },
+        "pneumonia_j12_j18": {
+          "value": 73,
+          "suppressed": false,
+          "suppressionReason": "none"
+        },
+        "dpoc_j40_j44": {
+          "value": null,
+          "suppressed": true,
+          "suppressionReason": "complementary_cell_suppression"
+        },
+        "asma_j45_j46": {
+          "value": null,
+          "suppressed": true,
+          "suppressionReason": "primary_small_cell"
+        },
+        "circ_i00_i99": {
+          "value": 335,
+          "suppressed": false,
+          "suppressionReason": "none"
+        }
+      },
+      "simDeaths": {
+        "resp_j00_j99": {
+          "value": null,
+          "suppressed": false,
+          "suppressionReason": "missing_source"
+        },
+        "circ_i00_i99": {
+          "value": null,
+          "suppressed": false,
+          "suppressionReason": "missing_source"
+        }
+      }
+    },
+    {
+      "month": "2026-01",
+      "status": "provisional",
+      "sihHospitalizations": {
+        "resp_j00_j99": {
+          "value": 129,
+          "suppressed": false,
+          "suppressionReason": "none"
+        },
+        "pneumonia_j12_j18": {
+          "value": 66,
+          "suppressed": false,
+          "suppressionReason": "none"
+        },
+        "dpoc_j40_j44": {
+          "value": null,
+          "suppressed": true,
+          "suppressionReason": "complementary_cell_suppression"
+        },
+        "asma_j45_j46": {
+          "value": null,
+          "suppressed": true,
+          "suppressionReason": "primary_small_cell"
+        },
+        "circ_i00_i99": {
+          "value": 339,
+          "suppressed": false,
+          "suppressionReason": "none"
+        }
+      },
+      "simDeaths": {
+        "resp_j00_j99": {
+          "value": null,
+          "suppressed": false,
+          "suppressionReason": "missing_source"
+        },
+        "circ_i00_i99": {
+          "value": null,
+          "suppressed": false,
+          "suppressionReason": "missing_source"
+        }
+      }
+    },
+    {
+      "month": "2026-02",
+      "status": "provisional",
+      "sihHospitalizations": {
+        "resp_j00_j99": {
+          "value": 115,
+          "suppressed": false,
+          "suppressionReason": "none"
+        },
+        "pneumonia_j12_j18": {
+          "value": 58,
+          "suppressed": false,
+          "suppressionReason": "none"
+        },
+        "dpoc_j40_j44": {
+          "value": 6,
+          "suppressed": false,
+          "suppressionReason": "none"
+        },
+        "asma_j45_j46": {
+          "value": 6,
+          "suppressed": false,
+          "suppressionReason": "none"
+        },
+        "circ_i00_i99": {
+          "value": 276,
+          "suppressed": false,
+          "suppressionReason": "none"
+        }
+      },
+      "simDeaths": {
+        "resp_j00_j99": {
+          "value": null,
+          "suppressed": false,
+          "suppressionReason": "missing_source"
+        },
+        "circ_i00_i99": {
+          "value": null,
+          "suppressed": false,
+          "suppressionReason": "missing_source"
+        }
+      }
+    },
+    {
+      "month": "2026-03",
+      "status": "provisional",
+      "sihHospitalizations": {
+        "resp_j00_j99": {
+          "value": 171,
+          "suppressed": false,
+          "suppressionReason": "none"
+        },
+        "pneumonia_j12_j18": {
+          "value": 83,
+          "suppressed": false,
+          "suppressionReason": "none"
+        },
+        "dpoc_j40_j44": {
+          "value": 9,
+          "suppressed": false,
+          "suppressionReason": "none"
+        },
+        "asma_j45_j46": {
+          "value": 13,
+          "suppressed": false,
+          "suppressionReason": "none"
+        },
+        "circ_i00_i99": {
+          "value": 281,
+          "suppressed": false,
+          "suppressionReason": "none"
+        }
+      },
+      "simDeaths": {
+        "resp_j00_j99": {
+          "value": null,
+          "suppressed": false,
+          "suppressionReason": "missing_source"
+        },
+        "circ_i00_i99": {
+          "value": null,
+          "suppressed": false,
+          "suppressionReason": "missing_source"
+        }
+      }
+    },
+    {
+      "month": "2026-04",
+      "status": "provisional",
+      "sihHospitalizations": {
+        "resp_j00_j99": {
+          "value": 208,
+          "suppressed": false,
+          "suppressionReason": "none"
+        },
+        "pneumonia_j12_j18": {
+          "value": 88,
+          "suppressed": false,
+          "suppressionReason": "none"
+        },
+        "dpoc_j40_j44": {
+          "value": 18,
+          "suppressed": false,
+          "suppressionReason": "none"
+        },
+        "asma_j45_j46": {
+          "value": 14,
+          "suppressed": false,
+          "suppressionReason": "none"
+        },
+        "circ_i00_i99": {
+          "value": 289,
+          "suppressed": false,
+          "suppressionReason": "none"
+        }
+      },
+      "simDeaths": {
+        "resp_j00_j99": {
+          "value": null,
+          "suppressed": false,
+          "suppressionReason": "missing_source"
+        },
+        "circ_i00_i99": {
+          "value": null,
+          "suppressed": false,
+          "suppressionReason": "missing_source"
+        }
+      }
+    },
+    {
+      "month": "2026-05",
+      "status": "provisional",
+      "sihHospitalizations": {
+        "resp_j00_j99": {
+          "value": 189,
+          "suppressed": false,
+          "suppressionReason": "none"
+        },
+        "pneumonia_j12_j18": {
+          "value": 82,
+          "suppressed": false,
+          "suppressionReason": "none"
+        },
+        "dpoc_j40_j44": {
+          "value": 6,
+          "suppressed": false,
+          "suppressionReason": "none"
+        },
+        "asma_j45_j46": {
+          "value": 19,
+          "suppressed": false,
+          "suppressionReason": "none"
+        },
+        "circ_i00_i99": {
+          "value": 281,
+          "suppressed": false,
+          "suppressionReason": "none"
+        }
+      },
+      "simDeaths": {
+        "resp_j00_j99": {
+          "value": null,
+          "suppressed": false,
+          "suppressionReason": "missing_source"
+        },
+        "circ_i00_i99": {
+          "value": null,
+          "suppressed": false,
+          "suppressionReason": "missing_source"
+        }
+      }
+    },
+    {
+      "month": "2026-06",
+      "status": "provisional",
+      "sihHospitalizations": {
+        "resp_j00_j99": {
+          "value": 188,
+          "suppressed": false,
+          "suppressionReason": "none"
+        },
+        "pneumonia_j12_j18": {
+          "value": 81,
+          "suppressed": false,
+          "suppressionReason": "none"
+        },
+        "dpoc_j40_j44": {
+          "value": 16,
+          "suppressed": false,
+          "suppressionReason": "none"
+        },
+        "asma_j45_j46": {
+          "value": 19,
+          "suppressed": false,
+          "suppressionReason": "none"
+        },
+        "circ_i00_i99": {
+          "value": 320,
+          "suppressed": false,
+          "suppressionReason": "none"
+        }
+      },
+      "simDeaths": {
+        "resp_j00_j99": {
+          "value": null,
+          "suppressed": false,
+          "suppressionReason": "missing_source"
+        },
+        "circ_i00_i99": {
+          "value": null,
+          "suppressed": false,
+          "suppressionReason": "missing_source"
+        }
+      }
+    },
+    {
+      "month": "2026-07",
+      "status": "provisional",
+      "sihHospitalizations": {
+        "resp_j00_j99": {
+          "value": 222,
+          "suppressed": false,
+          "suppressionReason": "none"
+        },
+        "pneumonia_j12_j18": {
+          "value": 112,
+          "suppressed": false,
+          "suppressionReason": "none"
+        },
+        "dpoc_j40_j44": {
+          "value": 19,
+          "suppressed": false,
+          "suppressionReason": "none"
+        },
+        "asma_j45_j46": {
+          "value": 18,
+          "suppressed": false,
+          "suppressionReason": "none"
+        },
+        "circ_i00_i99": {
+          "value": 367,
+          "suppressed": false,
+          "suppressionReason": "none"
+        }
+      },
+      "simDeaths": {
+        "resp_j00_j99": {
+          "value": null,
+          "suppressed": false,
+          "suppressionReason": "missing_source"
+        },
+        "circ_i00_i99": {
+          "value": null,
+          "suppressed": false,
+          "suppressionReason": "missing_source"
+        }
+      }
+    },
+    {
+      "month": "2026-08",
+      "status": "provisional",
+      "sihHospitalizations": {
+        "resp_j00_j99": {
+          "value": 135,
+          "suppressed": false,
+          "suppressionReason": "none"
+        },
+        "pneumonia_j12_j18": {
+          "value": 60,
+          "suppressed": false,
+          "suppressionReason": "none"
+        },
+        "dpoc_j40_j44": {
+          "value": 13,
+          "suppressed": false,
+          "suppressionReason": "none"
+        },
+        "asma_j45_j46": {
+          "value": 6,
+          "suppressed": false,
+          "suppressionReason": "none"
+        },
+        "circ_i00_i99": {
+          "value": 323,
+          "suppressed": false,
+          "suppressionReason": "none"
+        }
+      },
+      "simDeaths": {
+        "resp_j00_j99": {
+          "value": null,
+          "suppressed": false,
+          "suppressionReason": "missing_source"
+        },
+        "circ_i00_i99": {
+          "value": null,
+          "suppressed": false,
+          "suppressionReason": "missing_source"
+        }
+      }
+    },
+    {
+      "month": "2026-09",
+      "status": "provisional",
+      "sihHospitalizations": {
+        "resp_j00_j99": {
+          "value": 82,
+          "suppressed": false,
+          "suppressionReason": "none"
+        },
+        "pneumonia_j12_j18": {
+          "value": 35,
+          "suppressed": false,
+          "suppressionReason": "none"
+        },
+        "dpoc_j40_j44": {
+          "value": null,
+          "suppressed": true,
+          "suppressionReason": "primary_small_cell"
+        },
+        "asma_j45_j46": {
+          "value": null,
+          "suppressed": true,
+          "suppressionReason": "complementary_cell_suppression"
+        },
+        "circ_i00_i99": {
+          "value": 247,
+          "suppressed": false,
+          "suppressionReason": "none"
+        }
+      },
+      "simDeaths": {
+        "resp_j00_j99": {
+          "value": null,
+          "suppressed": false,
+          "suppressionReason": "missing_source"
+        },
+        "circ_i00_i99": {
+          "value": null,
+          "suppressed": false,
+          "suppressionReason": "missing_source"
+        }
+      }
+    }
+  ],
+  "annualHospitalizationsByAge": {
+    "resp_j00_j99": [
+      {
+        "year": 2020,
+        "total": {
+          "value": 986,
+          "suppressed": false,
+          "suppressionReason": "none"
+        },
+        "ageGroups": [
+          {
+            "label": "Menor 1 ano",
+            "value": 28,
+            "suppressed": false,
+            "suppressionReason": "none"
+          },
+          {
+            "label": "1 a 4 anos",
+            "value": 81,
+            "suppressed": false,
+            "suppressionReason": "none"
+          },
+          {
+            "label": "5 a 9 anos",
+            "value": 67,
+            "suppressed": false,
+            "suppressionReason": "none"
+          },
+          {
+            "label": "10 a 14 anos",
+            "value": 20,
+            "suppressed": false,
+            "suppressionReason": "none"
+          },
+          {
+            "label": "15 a 19 anos",
+            "value": 9,
+            "suppressed": false,
+            "suppressionReason": "none"
+          },
+          {
+            "label": "20 a 29 anos",
+            "value": 29,
+            "suppressed": false,
+            "suppressionReason": "none"
+          },
+          {
+            "label": "30 a 39 anos",
+            "value": 48,
+            "suppressed": false,
+            "suppressionReason": "none"
+          },
+          {
+            "label": "40 a 49 anos",
+            "value": 77,
+            "suppressed": false,
+            "suppressionReason": "none"
+          },
+          {
+            "label": "50 a 59 anos",
+            "value": 104,
+            "suppressed": false,
+            "suppressionReason": "none"
+          },
+          {
+            "label": "60 a 69 anos",
+            "value": 226,
+            "suppressed": false,
+            "suppressionReason": "none"
+          },
+          {
+            "label": "70 a 79 anos",
+            "value": 170,
+            "suppressed": false,
+            "suppressionReason": "none"
+          },
+          {
+            "label": "80 anos e mais",
+            "value": 127,
+            "suppressed": false,
+            "suppressionReason": "none"
+          }
+        ]
+      },
+      {
+        "year": 2021,
+        "total": {
+          "value": 1253,
+          "suppressed": false,
+          "suppressionReason": "none"
+        },
+        "ageGroups": [
+          {
+            "label": "Menor 1 ano",
+            "value": 122,
+            "suppressed": false,
+            "suppressionReason": "none"
+          },
+          {
+            "label": "1 a 4 anos",
+            "value": 143,
+            "suppressed": false,
+            "suppressionReason": "none"
+          },
+          {
+            "label": "5 a 9 anos",
+            "value": 57,
+            "suppressed": false,
+            "suppressionReason": "none"
+          },
+          {
+            "label": "10 a 14 anos",
+            "value": 17,
+            "suppressed": false,
+            "suppressionReason": "none"
+          },
+          {
+            "label": "15 a 19 anos",
+            "value": 12,
+            "suppressed": false,
+            "suppressionReason": "none"
+          },
+          {
+            "label": "20 a 29 anos",
+            "value": 47,
+            "suppressed": false,
+            "suppressionReason": "none"
+          },
+          {
+            "label": "30 a 39 anos",
+            "value": 66,
+            "suppressed": false,
+            "suppressionReason": "none"
+          },
+          {
+            "label": "40 a 49 anos",
+            "value": 73,
+            "suppressed": false,
+            "suppressionReason": "none"
+          },
+          {
+            "label": "50 a 59 anos",
+            "value": 136,
+            "suppressed": false,
+            "suppressionReason": "none"
+          },
+          {
+            "label": "60 a 69 anos",
+            "value": 234,
+            "suppressed": false,
+            "suppressionReason": "none"
+          },
+          {
+            "label": "70 a 79 anos",
+            "value": 189,
+            "suppressed": false,
+            "suppressionReason": "none"
+          },
+          {
+            "label": "80 anos e mais",
+            "value": 157,
+            "suppressed": false,
+            "suppressionReason": "none"
+          }
+        ]
+      },
+      {
+        "year": 2022,
+        "total": {
+          "value": 1703,
+          "suppressed": false,
+          "suppressionReason": "none"
+        },
+        "ageGroups": [
+          {
+            "label": "Menor 1 ano",
+            "value": 192,
+            "suppressed": false,
+            "suppressionReason": "none"
+          },
+          {
+            "label": "1 a 4 anos",
+            "value": 248,
+            "suppressed": false,
+            "suppressionReason": "none"
+          },
+          {
+            "label": "5 a 9 anos",
+            "value": 168,
+            "suppressed": false,
+            "suppressionReason": "none"
+          },
+          {
+            "label": "10 a 14 anos",
+            "value": 43,
+            "suppressed": false,
+            "suppressionReason": "none"
+          },
+          {
+            "label": "15 a 19 anos",
+            "value": 15,
+            "suppressed": false,
+            "suppressionReason": "none"
+          },
+          {
+            "label": "20 a 29 anos",
+            "value": 54,
+            "suppressed": false,
+            "suppressionReason": "none"
+          },
+          {
+            "label": "30 a 39 anos",
+            "value": 45,
+            "suppressed": false,
+            "suppressionReason": "none"
+          },
+          {
+            "label": "40 a 49 anos",
+            "value": 103,
+            "suppressed": false,
+            "suppressionReason": "none"
+          },
+          {
+            "label": "50 a 59 anos",
+            "value": 158,
+            "suppressed": false,
+            "suppressionReason": "none"
+          },
+          {
+            "label": "60 a 69 anos",
+            "value": 256,
+            "suppressed": false,
+            "suppressionReason": "none"
+          },
+          {
+            "label": "70 a 79 anos",
+            "value": 232,
+            "suppressed": false,
+            "suppressionReason": "none"
+          },
+          {
+            "label": "80 anos e mais",
+            "value": 189,
+            "suppressed": false,
+            "suppressionReason": "none"
+          }
+        ]
+      },
+      {
+        "year": 2023,
+        "total": {
+          "value": 2033,
+          "suppressed": false,
+          "suppressionReason": "none"
+        },
+        "ageGroups": [
+          {
+            "label": "Menor 1 ano",
+            "value": 291,
+            "suppressed": false,
+            "suppressionReason": "none"
+          },
+          {
+            "label": "1 a 4 anos",
+            "value": 290,
+            "suppressed": false,
+            "suppressionReason": "none"
+          },
+          {
+            "label": "5 a 9 anos",
+            "value": 176,
+            "suppressed": false,
+            "suppressionReason": "none"
+          },
+          {
+            "label": "10 a 14 anos",
+            "value": 43,
+            "suppressed": false,
+            "suppressionReason": "none"
+          },
+          {
+            "label": "15 a 19 anos",
+            "value": 27,
+            "suppressed": false,
+            "suppressionReason": "none"
+          },
+          {
+            "label": "20 a 29 anos",
+            "value": 64,
+            "suppressed": false,
+            "suppressionReason": "none"
+          },
+          {
+            "label": "30 a 39 anos",
+            "value": 66,
+            "suppressed": false,
+            "suppressionReason": "none"
+          },
+          {
+            "label": "40 a 49 anos",
+            "value": 100,
+            "suppressed": false,
+            "suppressionReason": "none"
+          },
+          {
+            "label": "50 a 59 anos",
+            "value": 155,
+            "suppressed": false,
+            "suppressionReason": "none"
+          },
+          {
+            "label": "60 a 69 anos",
+            "value": 331,
+            "suppressed": false,
+            "suppressionReason": "none"
+          },
+          {
+            "label": "70 a 79 anos",
+            "value": 237,
+            "suppressed": false,
+            "suppressionReason": "none"
+          },
+          {
+            "label": "80 anos e mais",
+            "value": 253,
+            "suppressed": false,
+            "suppressionReason": "none"
+          }
+        ]
+      },
+      {
+        "year": 2024,
+        "total": {
+          "value": 2372,
+          "suppressed": false,
+          "suppressionReason": "none"
+        },
+        "ageGroups": [
+          {
+            "label": "Menor 1 ano",
+            "value": 221,
+            "suppressed": false,
+            "suppressionReason": "none"
+          },
+          {
+            "label": "1 a 4 anos",
+            "value": 219,
+            "suppressed": false,
+            "suppressionReason": "none"
+          },
+          {
+            "label": "5 a 9 anos",
+            "value": 146,
+            "suppressed": false,
+            "suppressionReason": "none"
+          },
+          {
+            "label": "10 a 14 anos",
+            "value": 51,
+            "suppressed": false,
+            "suppressionReason": "none"
+          },
+          {
+            "label": "15 a 19 anos",
+            "value": 27,
+            "suppressed": false,
+            "suppressionReason": "none"
+          },
+          {
+            "label": "20 a 29 anos",
+            "value": 86,
+            "suppressed": false,
+            "suppressionReason": "none"
+          },
+          {
+            "label": "30 a 39 anos",
+            "value": 113,
+            "suppressed": false,
+            "suppressionReason": "none"
+          },
+          {
+            "label": "40 a 49 anos",
+            "value": 127,
+            "suppressed": false,
+            "suppressionReason": "none"
+          },
+          {
+            "label": "50 a 59 anos",
+            "value": 212,
+            "suppressed": false,
+            "suppressionReason": "none"
+          },
+          {
+            "label": "60 a 69 anos",
+            "value": 381,
+            "suppressed": false,
+            "suppressionReason": "none"
+          },
+          {
+            "label": "70 a 79 anos",
+            "value": 439,
+            "suppressed": false,
+            "suppressionReason": "none"
+          },
+          {
+            "label": "80 anos e mais",
+            "value": 350,
+            "suppressed": false,
+            "suppressionReason": "none"
+          }
+        ]
+      },
+      {
+        "year": 2025,
+        "total": {
+          "value": 2283,
+          "suppressed": false,
+          "suppressionReason": "none"
+        },
+        "ageGroups": [
+          {
+            "label": "Menor 1 ano",
+            "value": 193,
+            "suppressed": false,
+            "suppressionReason": "none"
+          },
+          {
+            "label": "1 a 4 anos",
+            "value": 188,
+            "suppressed": false,
+            "suppressionReason": "none"
+          },
+          {
+            "label": "5 a 9 anos",
+            "value": 142,
+            "suppressed": false,
+            "suppressionReason": "none"
+          },
+          {
+            "label": "10 a 14 anos",
+            "value": 55,
+            "suppressed": false,
+            "suppressionReason": "none"
+          },
+          {
+            "label": "15 a 19 anos",
+            "value": 39,
+            "suppressed": false,
+            "suppressionReason": "none"
+          },
+          {
+            "label": "20 a 29 anos",
+            "value": 81,
+            "suppressed": false,
+            "suppressionReason": "none"
+          },
+          {
+            "label": "30 a 39 anos",
+            "value": 100,
+            "suppressed": false,
+            "suppressionReason": "none"
+          },
+          {
+            "label": "40 a 49 anos",
+            "value": 134,
+            "suppressed": false,
+            "suppressionReason": "none"
+          },
+          {
+            "label": "50 a 59 anos",
+            "value": 193,
+            "suppressed": false,
+            "suppressionReason": "none"
+          },
+          {
+            "label": "60 a 69 anos",
+            "value": 358,
+            "suppressed": false,
+            "suppressionReason": "none"
+          },
+          {
+            "label": "70 a 79 anos",
+            "value": 456,
+            "suppressed": false,
+            "suppressionReason": "none"
+          },
+          {
+            "label": "80 anos e mais",
+            "value": 344,
+            "suppressed": false,
+            "suppressionReason": "none"
+          }
+        ]
+      },
+      {
+        "year": 2026,
+        "total": {
+          "value": 1439,
+          "suppressed": false,
+          "suppressionReason": "none"
+        },
+        "ageGroups": [
+          {
+            "label": "Menor 1 ano",
+            "value": 153,
+            "suppressed": false,
+            "suppressionReason": "none"
+          },
+          {
+            "label": "1 a 4 anos",
+            "value": 146,
+            "suppressed": false,
+            "suppressionReason": "none"
+          },
+          {
+            "label": "5 a 9 anos",
+            "value": 83,
+            "suppressed": false,
+            "suppressionReason": "none"
+          },
+          {
+            "label": "10 a 14 anos",
+            "value": 32,
+            "suppressed": false,
+            "suppressionReason": "none"
+          },
+          {
+            "label": "15 a 19 anos",
+            "value": 23,
+            "suppressed": false,
+            "suppressionReason": "none"
+          },
+          {
+            "label": "20 a 29 anos",
+            "value": 50,
+            "suppressed": false,
+            "suppressionReason": "none"
+          },
+          {
+            "label": "30 a 39 anos",
+            "value": 56,
+            "suppressed": false,
+            "suppressionReason": "none"
+          },
+          {
+            "label": "40 a 49 anos",
+            "value": 89,
+            "suppressed": false,
+            "suppressionReason": "none"
+          },
+          {
+            "label": "50 a 59 anos",
+            "value": 111,
+            "suppressed": false,
+            "suppressionReason": "none"
+          },
+          {
+            "label": "60 a 69 anos",
+            "value": 218,
+            "suppressed": false,
+            "suppressionReason": "none"
+          },
+          {
+            "label": "70 a 79 anos",
+            "value": 267,
+            "suppressed": false,
+            "suppressionReason": "none"
+          },
+          {
+            "label": "80 anos e mais",
+            "value": 211,
+            "suppressed": false,
+            "suppressionReason": "none"
+          }
+        ]
+      }
+    ],
+    "circ_i00_i99": []
+  }
+}

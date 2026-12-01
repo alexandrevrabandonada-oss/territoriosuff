@@ -1,0 +1,21 @@
+{
+  "source": "Open-Meteo Historical Weather API; ECMWF IFS 9 km reanalysis",
+  "endpoint": "https://archive-api.open-meteo.com/v1/archive",
+  "query": "https://archive-api.open-meteo.com/v1/archive?latitude=-22.52&longitude=-44.10&start_date=2026-11-19&end_date=2026-11-26&hourly=temperature_2m%2Crelative_humidity_2m%2Cwind_speed_10m%2Cwind_direction_10m%2Cprecipitation&temperature_unit=celsius&wind_speed_unit=ms&precipitation_unit=mm&timezone=UTC&timeformat=iso8601&models=ecmwf_ifs&cell_selection=land",
+  "captured_at_utc": "2026-11-27T00:21:46.0921928+00:00",
+  "completed_at_utc": "2026-11-27T00:21:47.0103173+00:00",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "bytes": 8288,
+  "sha256": "2041e6a2f60dbcd7d84e44c4ee19484c4a9ff6083ebd92775a8e19486d3be0ac",
+  "model": "ecmwf_ifs",
+  "latitude": -22.530756,
+  "longitude": -44.066376,
+  "elevation_m": 419.0,
+  "timezone": "GMT",
+  "utc_offset_seconds": 0,
+  "hourly_units": "{\"time\":\"iso8601\",\"temperature_2m\":\"°C\",\"relative_humidity_2m\":\"%\",\"wind_speed_10m\":\"m/s\",\"wind_direction_10m\":\"°\",\"precipitation\":\"mm\"}",
+  "hourly_slots": 192,
+  "methodology": "ECMWF IFS 9 km historical reanalysis served by Open-Meteo; distinct dataset and provider pipeline from NASA POWER GEOS-IT",
+  "limitations": "Model grid/downscaled point output; not a local instrument. ECMWF IFS versioning and the Open-Meteo model composition can differ from NASA POWER GEOS-IT."
+}

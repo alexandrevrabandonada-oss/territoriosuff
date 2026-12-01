@@ -44,7 +44,7 @@ for (const day of dataset.days) {
     assert.equal(rec.aqi_class, undefined, `${ctx}: classe AQI indevida sem metodo`);
     for (const [key, unit] of [["pm25", "µg/m³"], ["no2", "ppb"]]) {
       const v = rec[key];
-      assert.equal(v.unit, unit, `${ctx}: unidade ${key} invalida`);
+      assert.equal(v.unit, unit, `${ctx}: rótulo de unidade ${key} ausente ou alterado`);
       assert.ok(Number.isFinite(v.mean) && v.mean >= 0, `${ctx}: media negativa/invalida`);
       assert.ok(Number.isFinite(v.max) && v.max >= v.mean, `${ctx}: maximo inferior a media`);
       requireValidTime(v.max_time, `${ctx}/${key}`);
@@ -59,7 +59,7 @@ for (const day of dataset.days) {
       if (!rec.flags.includes("NO2_SUSPECT_SPIKE")) {
         errors.push(`${ctx}: NO2 extremo sem flag de investigacao`);
       }
-      warnings.push(`${ctx}: NO2 ${rec.no2.max} ppb registrado; validar sensor e CSV antes de conclusao`);
+      warnings.push(`${ctx}: pico NO2 ${rec.no2.max} (rótulo ppb informado na fonte, ainda não confirmado por CSV/documentação); manter suspeita e revisar antes de conclusão`);
     }
   }
 }
@@ -88,4 +88,4 @@ if (errors.length) {
   console.log(`OK — ${dataset.days.length} dias, ${stationIds.length} sensores, ${completeDays.length} dia(s) com cobertura integral; resumo validado estruturalmente.`);
 }
 for (const warning of warnings) console.warn("ATENÇÃO:", warning);
-console.log("NOTA: sem auditoria dos CSVs, sem validação instrumental, sem classificação AQI.");
+console.log("NOTA: os rótulos de unidade reproduzem o resumo recebido; não são validação da unidade no CSV/API nem da calibração. Sem validação instrumental, sem classificação AQI.");

@@ -1,0 +1,11 @@
+{
+  "source": "https://apitempo.inmet.gov.br/estacao/2026-11-19/2026-11-26/A626",
+  "retrieved_at_utc": "2026-11-26T23:37:45.5166812Z",
+  "http_status": 204,
+  "content_type": "",
+  "bytes": 0,
+  "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "parsed_rows": 0,
+  "parse_error": null,
+  "first_record_keys": null
+}

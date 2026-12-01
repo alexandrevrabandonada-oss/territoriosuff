@@ -474,6 +474,13 @@ export function AirAtlasMap() {
       </div>
 
       {/* Main Grid for Map and Side Panel - order-2 on mobile, order-3 on desktop */}
+      <label className="order-1 block text-sm font-semibold text-slate-100">
+        Selecionar estação do INEA
+        <select className="mt-2 block w-full rounded border border-slate-400 bg-slate-950 p-2 text-white"
+          value={selectedStation} onChange={event => setSelectedStation(event.target.value)}>
+          {Object.values(mapData).map(station => <option key={station.id} value={station.id}>{station.name}</option>)}
+        </select>
+      </label>
       <div className="order-2 lg:order-3 grid grid-cols-1 lg:grid-cols-4 gap-6">
         
         {/* The map */}

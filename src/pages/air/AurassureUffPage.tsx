@@ -1,11 +1,12 @@
-import { useEffect, useMemo, useState } from "react";
-import { Link } from "react-router-dom";
+import { useEffect, useId, useMemo, useState } from "react";
+import { Link, useSearchParams } from "react-router-dom";
 
 import { SurfaceCard } from "../../components/BrandSystem";
-import { StationLiveReading } from "../../components/StationLiveReading";
+import { AurassureCompleteness } from "../../components/AurassureCompleteness";
+import { AurassureDailyCoverage } from "../../components/AurassureDailyCoverage";
 import { usePageMetadata } from "../../hooks/usePageMetadata";
 import { supabase } from "../../lib/supabase/client";
-import { formatAurassureLocalTime, stationCollectionLabel, stationCollectionTone, useAurassureStationStatus } from "../../hooks/useAurassureStationStatus";
+import { formatAurassureLocalTime, stationCollectionLabel, stationCollectionTone, stationMeasurementAgeLabel, useAurassureStationStatus } from "../../hooks/useAurassureStationStatus";
 
 const STATIONS = [
   { id: 46560, name: "UFF", neighborhood: "Vila Santa Cecília", detail: "Campus da UFF" },
@@ -19,6 +20,13 @@ type PublicMeasurement = {
   averaging_period_seconds: number;
   pm25_ug_m3: number | null;
   pm10_ug_m3: number | null;
+  temperature_c: number | null;
+  relative_humidity_pct: number | null;
+  published_at: string | null;
+  source_response_sha256: string;
+  reviewer_reference: string | null;
+  unit_validation_reference: string | null;
+  methodology_reference: string | null;
 };
 
 type Pollutant = "pm25_ug_m3" | "pm10_ug_m3";
@@ -30,7 +38,7 @@ const DAYS = [1, 7, 30] as const;
 type Days = typeof DAYS[number];
 
 const DATE_FORMAT = new Intl.DateTimeFormat("pt-BR", {
-  timeZone: "America/Sao_Paulo", day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit"
+  timeZone: "America/Sao_Paulo", day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit"
 });
 const NUMBER_FORMAT = new Intl.NumberFormat("pt-BR", { maximumFractionDigits: 1 });
 const PAGE_SIZE = 500;
@@ -47,7 +55,7 @@ function formatNumber(value: number | null | undefined) {
 
 function csvCell(value: string | number | null | undefined) {
   const literal = String(value ?? "");
-  const sanitized = /^[=+@\t\r]/.test(literal) ? "'" + literal : literal;
+  const sanitized = typeof value === "string" && /^(?:\s*[=+@-]|[\t\r\n])/.test(literal) ? "'" + literal : literal;
   return '"' + sanitized.replace(/"/g, '""') + '"';
 }
 
@@ -68,7 +76,7 @@ function buildSegments(points: PublicMeasurement[], pollutant: Pollutant, timeFr
       lastTime = null;
       continue;
     }
-    if (lastTime !== null && time - lastTime > 22.5 * 60_000) {
+    if (lastTime !== null && time - lastTime > 90 * 60_000) {
       if (current.length) paths.push(current.join(" "));
       current = [];
     }
@@ -82,6 +90,7 @@ function buildSegments(points: PublicMeasurement[], pollutant: Pollutant, timeFr
 }
 
 function TrendChart({ points, pollutant }: { points: PublicMeasurement[]; pollutant: Pollutant }) {
+  const gradientId = useId();
   const valid = useMemo(
     () => points.filter((point) => {
       const value = point[pollutant];
@@ -93,9 +102,9 @@ function TrendChart({ points, pollutant }: { points: PublicMeasurement[]; pollut
     return (
       <div className="flex min-h-72 flex-col items-center justify-center gap-3 rounded-2xl border border-dashed border-slate-300 bg-slate-50 px-6 text-center">
         <span className="text-3xl" aria-hidden="true">◌</span>
-        <p className="max-w-md font-semibold text-slate-800">Ainda não há dados suficientes para este recorte.</p>
+        <p className="max-w-md font-semibold text-slate-800">Ainda não há uma série aprovada para este recorte.</p>
         <p className="max-w-md text-sm text-slate-600">
-          Leituras ausentes ou com alertas de qualidade não são exibidas.
+          A integração já recebe informações da Aurassure, mas a publicação de concentrações depende de revisão técnica, unidades e metodologia verificadas.
         </p>
       </div>
     );
@@ -103,14 +112,16 @@ function TrendChart({ points, pollutant }: { points: PublicMeasurement[]; pollut
   const minTime = new Date(valid[0].measured_at).getTime();
   const maxTime = new Date(valid[valid.length - 1].measured_at).getTime();
   const maxValue = Math.max(...valid.map((point) => point[pollutant] || 0), 1) * 1.12;
+  // Keep null readings in the sequence so they split the line instead of
+  // joining observations across an unmeasured slot.
   const segments = buildSegments(points, pollutant, minTime, maxTime, maxValue);
   const last = valid[valid.length - 1];
   return (
     <div className="w-full overflow-x-auto">
       <svg viewBox="0 0 960 325" className="min-w-[540px] w-full" role="img"
-        aria-label={"Série temporal preliminar de " + POLLUTANT_LABELS[pollutant] + " em microgramas por metro cúbico"}>
+        aria-label={"Série temporal aprovada de " + POLLUTANT_LABELS[pollutant] + " em microgramas por metro cúbico"}>
         <defs>
-          <linearGradient id="aurassureTrendStroke" x1="0" y1="0" x2="1" y2="1">
+          <linearGradient id={gradientId} x1="0" y1="0" x2="1" y2="1">
             <stop offset="0%" stopColor="#047857" />
             <stop offset="100%" stopColor="#0891b2" />
           </linearGradient>
@@ -125,7 +136,7 @@ function TrendChart({ points, pollutant }: { points: PublicMeasurement[]; pollut
           );
         })}
         {segments.map((path, index) => (
-          <path key={index} d={path} fill="none" stroke="url(#aurassureTrendStroke)"
+          <path key={index} d={path} fill="none" stroke={"url(#" + gradientId + ")"}
             strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round" />
         ))}
         <text x="62" y="307" fill="#475569" fontSize="14">{formatDate(valid[0].measured_at)}</text>
@@ -136,88 +147,119 @@ function TrendChart({ points, pollutant }: { points: PublicMeasurement[]; pollut
   );
 }
 
-async function fetchApproved(stationId: number, days: Days): Promise<PublicMeasurement[]> {
+async function fetchApproved(stationId: number, days: Days, asOf: number, signal: AbortSignal) {
   if (!supabase) throw new Error("Cliente de dados indisponível.");
-  const from = new Date(Date.now() - days * 86_400_000).toISOString();
+  const from = new Date(asOf - days * 86_400_000).toISOString();
   const result: PublicMeasurement[] = [];
   for (let page = 0; page < MAX_PAGES; page++) {
     const start = page * PAGE_SIZE;
     const { data, error } = await supabase
-      .from("aurassure_preliminary_readings")
-      .select("station_id,measured_at,averaging_period_seconds,pm25_ug_m3,pm10_ug_m3")
+      .from("aurassure_public_measurements")
+      .select("station_id,measured_at,averaging_period_seconds,pm25_ug_m3,pm10_ug_m3,temperature_c,relative_humidity_pct,published_at,source_response_sha256,reviewer_reference,unit_validation_reference,methodology_reference")
       .eq("station_id", stationId)
       .eq("averaging_period_seconds", 900)
       .gte("measured_at", from)
+      .lte("measured_at", new Date(asOf).toISOString())
+      .not("published_at", "is", null)
+      .lte("published_at", new Date(asOf).toISOString())
       .order("measured_at", { ascending: true })
-      .range(start, start + PAGE_SIZE - 1);
-    if (error) throw new Error("Não foi possível carregar a série preliminar.");
+      .range(start, start + PAGE_SIZE - 1)
+      .abortSignal(signal);
+    if (error) throw new Error("Não foi possível carregar a série pública revisada.");
     const pageRows = (data || []) as PublicMeasurement[];
     result.push(...pageRows);
-    if (pageRows.length < PAGE_SIZE) break;
+    if (pageRows.length < PAGE_SIZE) return { rows: result, complete: true };
   }
-  return result;
+  return { rows: result, complete: false };
 }
 
 export function AurassureUffPage() {
   usePageMetadata({
     title: "Leituras SEMEAR UFF e Aurassure | SEMEAR",
-    description: "Acompanhe as leituras preliminares da rede complementar de três estações em Volta Redonda."
+    description: "Acompanhe a rede complementar de três estações em Volta Redonda, o estágio de validação e, quando liberadas, as séries revisadas de qualidade do ar."
   });
+  const [searchParams] = useSearchParams();
   const { stations: operationalStations, loading: statusLoading, error: statusError, savedAt: statusSavedAt } = useAurassureStationStatus();
-  const [stationId, setStationId] = useState<number>(46560);
+  const [stationId, setStationId] = useState<number>(() => {
+    const requestedStation = Number(searchParams.get("station"));
+    return STATIONS.some((station) => station.id === requestedStation) ? requestedStation : 46560;
+  });
   const [pollutant, setPollutant] = useState<Pollutant>("pm25_ug_m3");
   const [days, setDays] = useState<Days>(1);
   const [rows, setRows] = useState<PublicMeasurement[]>([]);
   const [loading, setLoading] = useState(true);
+  const [complete, setComplete] = useState(true);
+  const [asOf, setAsOf] = useState<number | null>(null);
+  const [comparison, setComparison] = useState<number | null>(null);
+  const [compared, setCompared] = useState<{ rows: PublicMeasurement[]; complete: boolean } | "loading" | "unavailable" | null>(null);
+  const [tablePage, setTablePage] = useState(0);
   const [error, setError] = useState<string | null>(null);
   const [retry, setRetry] = useState(0);
 
   useEffect(() => {
-    let canceled = false;
-    let requestVersion = 0;
+    const controller = new AbortController();
+    const time = Date.now();
+    setAsOf(time);
+    setTablePage(0);
     setLoading(true);
     setError(null);
     setRows([]);
-    function refresh() {
-      const version = ++requestVersion;
-      void fetchApproved(stationId, days)
-      .then((data) => { if (!canceled && version === requestVersion) { setRows(data); setError(null); } })
-      .catch((cause: unknown) => {
-        if (!canceled && version === requestVersion) {
-          setRows([]);
-          setError(cause instanceof Error ? cause.message : "Não foi possível consultar a série.");
-        }
+    void fetchApproved(stationId, days, time, controller.signal)
+      .then(({ rows: data, complete }) => {
+        if (!controller.signal.aborted) { setRows(data); setComplete(complete); }
       })
-      .finally(() => { if (!canceled && version === requestVersion) setLoading(false); });
-    }
-    refresh();
-    const timer = window.setInterval(() => { if (document.visibilityState === "visible") refresh(); }, 60_000);
-    const onVisibilityChange = () => { if (document.visibilityState === "visible") refresh(); };
-    document.addEventListener("visibilitychange", onVisibilityChange);
-    window.addEventListener("online", refresh);
-    return () => { canceled = true; window.clearInterval(timer); document.removeEventListener("visibilitychange", onVisibilityChange); window.removeEventListener("online", refresh); };
+      .catch((cause: unknown) => {
+        if (!controller.signal.aborted) setError(cause instanceof Error ? cause.message : "Não foi possível consultar a série.");
+      })
+      .finally(() => { if (!controller.signal.aborted) setLoading(false); });
+    return () => controller.abort();
   }, [stationId, days, retry]);
+
+  useEffect(() => {
+    if (comparison === null || comparison === stationId || loading || asOf === null) {
+      setCompared(null);
+      return;
+    }
+    const controller = new AbortController();
+    setCompared("loading");
+    void fetchApproved(comparison, days, asOf, controller.signal).then(result => {
+      if (!controller.signal.aborted) setCompared(result);
+    }, () => {
+      if (!controller.signal.aborted) setCompared("unavailable");
+    });
+    return () => controller.abort();
+  }, [asOf, comparison, days, loading, stationId]);
 
   const selectedStation = STATIONS.find((station) => station.id === stationId) || STATIONS[0];
   const lastStatusUpdate = operationalStations[0]?.last_checked_at ?? null;
   const latest = rows.length ? rows[rows.length - 1] : undefined;
-  const valid = rows.filter((row) => row[pollutant] !== null);
+  const valid = useMemo(() => rows.filter(row => Number.isFinite(row[pollutant])), [rows, pollutant]);
+  const comparisonValues = useMemo(() => compared && typeof compared !== "string"
+    ? compared.rows.flatMap(row => { const value = row[pollutant]; return value !== null && Number.isFinite(value) ? [value] : []; }) : [], [compared, pollutant]);
   const peak = valid.length ? Math.max(...valid.map((row) => row[pollutant] || 0)) : null;
   const average = valid.length ? valid.reduce((sum, row) => sum + (row[pollutant] || 0), 0) / valid.length : null;
-  const isStale = latest ? (Date.now() - new Date(latest.measured_at).getTime() > 45 * 60_000) : true;
+  const isStale = latest ? (Date.now() - new Date(latest.measured_at).getTime() > 2 * 3600_000) : true;
+
+  function resetSeries() {
+    setRows([]);
+    setCompared(null);
+    setError(null);
+    setLoading(true);
+  }
 
   function exportCsv() {
-    if (!rows.length) return;
-    const header = ["estacao","medido_em_utc","periodo_segundos","pm25_ug_m3","pm10_ug_m3"];
+    if (!rows.length || loading || !complete) return;
+    const header = ["estacao","medido_em_utc","periodo_segundos","pm25_ug_m3","pm10_ug_m3","temperatura_c","umidade_pct","publicado_em_utc","sha256_fonte","referencia_revisao","referencia_unidades","referencia_metodologia"];
     const values = rows.map((row) => [
       row.station_id,row.measured_at,row.averaging_period_seconds,row.pm25_ug_m3 ?? "",
-      row.pm10_ug_m3 ?? ""
+      row.pm10_ug_m3 ?? "",row.temperature_c ?? "",row.relative_humidity_pct ?? "",row.published_at ?? "",
+      row.source_response_sha256,row.reviewer_reference ?? "",row.unit_validation_reference ?? "",row.methodology_reference ?? ""
      ].map(csvCell).join(","));
     const blob = new Blob(["\uFEFF" + [header.map(csvCell).join(","), ...values].join("\r\n")], { type: "text/csv;charset=utf-8;" });
     const url = URL.createObjectURL(blob);
     const anchor = document.createElement("a");
     anchor.href = url;
-    anchor.download = "semear-uff-aurassure-preliminar-" + stationId + "-" + days + "d.csv";
+    anchor.download = "semear-uff-aurassure-aprovado-" + stationId + "-" + days + "d.csv";
     anchor.click();
     URL.revokeObjectURL(url);
   }
@@ -231,12 +273,12 @@ export function AurassureUffPage() {
             O ar do território, observado por três estações.
           </h1>
           <p className="max-w-2xl text-base leading-relaxed text-emerald-50/90">
-            Leituras preliminares de partículas das estações UFF/Aurassure. Sensores móveis têm limitações de precisão e não substituem estações de referência.
+            Conexão técnica entre SEMEAR, UFF e a plataforma Aurassure. Dados capturados e auditados por estação, com publicação condicionada à revisão das unidades, do método e da qualidade de cada leitura.
           </p>
           <div className="flex flex-wrap gap-2 text-xs font-semibold">
             <span className="rounded-full border border-emerald-300/40 bg-white/10 px-3 py-2">Três estações com coleta integrada</span>
             <span className="rounded-full border border-emerald-300/40 bg-white/10 px-3 py-2">Coleta programada a cada 15 min</span>
-            <span className="rounded-full border border-amber-200/40 bg-amber-300/10 px-3 py-2 text-amber-100">Leituras preliminares</span>
+            <span className="rounded-full border border-amber-200/40 bg-amber-300/10 px-3 py-2 text-amber-100">Concentrações em revisão técnica</span>
           </div>
         </div>
       </SurfaceCard>
@@ -248,27 +290,35 @@ export function AurassureUffPage() {
             <p className="mt-1 text-sm text-slate-600">Informações operacionais do Supabase, atualizadas após a coleta. Não representam classificação da qualidade do ar.</p>
           </div>
           <p className="text-xs text-slate-500" role="status">
-            {lastStatusUpdate ? "Conferido em " + formatAurassureLocalTime(lastStatusUpdate) : statusLoading ? "Consultando estados da rede…" : "Sem atualização disponível"}
+            {statusSavedAt ? "Consulta salva em " + formatAurassureLocalTime(statusSavedAt) + (lastStatusUpdate ? "; última conferência registrada em " + formatAurassureLocalTime(lastStatusUpdate) : "") : lastStatusUpdate ? "Conferido em " + formatAurassureLocalTime(lastStatusUpdate) : statusLoading ? "Consultando estados da rede…" : "Sem atualização disponível"}
           </p>
         </div>
-        {statusError ? <p role="alert" className="rounded-xl border border-amber-200 bg-amber-50 p-3 text-sm text-amber-900">{statusError} {statusSavedAt ? `Exibindo consulta salva em ${formatAurassureLocalTime(statusSavedAt)}, que pode estar desatualizada.` : ""}</p> : null}
+        {statusError ? <p role="alert" className="rounded-xl border border-amber-200 bg-amber-50 p-3 text-sm text-amber-900">{statusError} {statusSavedAt ? `Exibindo consulta salva em ${formatAurassureLocalTime(statusSavedAt)}, que pode estar desatualizada.` : ""} Os dados de concentração permanecem sob revisão.</p> : null}
         <div className="grid gap-4 md:grid-cols-3" role="group" aria-label="Selecionar estação da rede UFF">
         {STATIONS.map((station) => {
           const status = operationalStations.find((row) => row.station_id === station.id);
-          const coverage = typeof status?.coverage_24h_percent === "number" || typeof status?.coverage_24h_percent === "string"
-            ? Number(status.coverage_24h_percent) : null;
+          const rawCoverage = status?.coverage_24h_percent;
+          const coverage = rawCoverage == null || rawCoverage === "" ? null : Number(rawCoverage);
+          const readings = typeof status?.readings_last_24h === "number" && Number.isFinite(status.readings_last_24h)
+            ? `${status.readings_last_24h} de 96 horários com medição`
+            : "Contagem de horários indisponível";
           return (
-            <button key={station.id} type="button" onClick={() => setStationId(station.id)}
+            <button key={station.id} type="button" onClick={() => {
+              if (station.id === stationId) return;
+              resetSeries();
+              if (comparison === station.id) setComparison(null);
+              setStationId(station.id);
+            }}
               aria-pressed={station.id === stationId}
               className={"min-h-56 rounded-2xl border p-5 text-left shadow-sm transition-all focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-600 " +
                 (station.id === stationId ? "border-emerald-700 bg-emerald-50 shadow-md" : "border-slate-200 bg-white hover:border-emerald-300")}>
               <span className="mb-2 block text-xs font-black uppercase tracking-widest text-emerald-800">{station.name} · #{station.id}</span>
               <strong className="block text-xl font-black text-slate-900">{station.neighborhood}</strong>
-              <span className={"mt-3 inline-flex rounded-full border px-3 py-1 text-xs font-semibold " + stationCollectionTone(status)}>
-                {stationCollectionLabel(status)}
+              <span className={"mt-3 inline-flex rounded-full border px-3 py-1 text-xs font-semibold " + stationCollectionTone(status, Date.now(), Boolean(statusSavedAt))}>
+                {stationCollectionLabel(status, Date.now(), Boolean(statusSavedAt))}
               </span>
               <div className="mt-4 flex items-baseline justify-between gap-2">
-                <span className="text-xs font-semibold text-slate-500">Cobertura nas últimas 24h</span>
+                <span className="text-xs font-semibold text-slate-500">Cobertura operacional provisória · 24h</span>
                 <strong className="text-xl font-black tabular-nums text-slate-900">
                   {coverage !== null && Number.isFinite(coverage) ? coverage.toLocaleString("pt-BR", { maximumFractionDigits: 1 }) + "%" : "—"}
                 </strong>
@@ -278,32 +328,32 @@ export function AurassureUffPage() {
                   style={{ width: Math.max(0, Math.min(100, coverage ?? 0)) + "%" }} />
               </div>
               <p className="mt-3 text-xs leading-relaxed text-slate-600">
-                {status ? status.readings_last_24h + " de 96 horários com medição" : "Aguardando consulta operacional"}
+                {status ? readings : "Aguardando consulta operacional"}
               </p>
-              <p className="mt-1 text-xs text-slate-500">Última medição recebida: {formatAurassureLocalTime(status?.last_measured_at)}</p>
+              <p className="mt-1 text-xs text-slate-500">Última medição recebida: {formatAurassureLocalTime(status?.last_measured_at)} · {stationMeasurementAgeLabel(status)}</p>
             </button>
           );
         })}
         </div>
         <p className="text-xs leading-relaxed text-slate-600">
-          A cobertura mede a presença de registros de 15 minutos, não a confiabilidade metrológica nem a situação sanitária do ar.
-          Em caso de lacuna, não presumimos concentração zero.
+          A cobertura é provisória até a correção da contagem de horários repetidos. Mede presença de registros de 15 minutos, não confiabilidade metrológica nem situação sanitária do ar.
+          Em caso de lacuna ou contagem indisponível, não presumimos concentração zero.
         </p>
       </section>
 
-      <StationLiveReading stationId={stationId} />
-
-      <SurfaceCard className="overflow-hidden border border-slate-200 bg-white p-5 md:p-8">
+      <AurassureCompleteness />
+      <AurassureDailyCoverage />
+      <SurfaceCard id="historico" className="overflow-hidden border border-slate-200 bg-white p-5 md:p-8">
         <div className="flex flex-col gap-5 border-b border-slate-100 pb-6 lg:flex-row lg:items-start lg:justify-between">
           <div className="space-y-2">
-            <p className="text-xs font-black uppercase tracking-widest text-emerald-700">Série preliminar · {selectedStation.neighborhood}</p>
+            <p className="text-xs font-black uppercase tracking-widest text-emerald-700">Série revisada · {selectedStation.neighborhood}</p>
             <h2 className="text-2xl font-black tracking-tight text-slate-900 md:text-3xl">Histórico das partículas</h2>
             <p className="max-w-xl text-sm leading-relaxed text-slate-600">
-              O gráfico apresenta médias de 15 minutos; registros com alertas de qualidade ficam indisponíveis.
+              A rede está conectada e sua disponibilidade acima é consultada diretamente no banco. O gráfico apresenta exclusivamente concentrações que já passaram pela aprovação técnica para divulgação.
               A ausência de pontos não significa ausência de poluição.
             </p>
           </div>
-          <button type="button" onClick={() => setRetry((value) => value + 1)}
+          <button type="button" onClick={() => { resetSeries(); setRetry(value => value + 1); }}
             className="rounded-xl border border-slate-200 px-4 py-2.5 text-sm font-bold text-slate-700 hover:bg-slate-50">
             Atualizar consulta
           </button>
@@ -319,9 +369,9 @@ export function AurassureUffPage() {
               </button>
             ))}
           </div>
-          <div className="flex gap-2" role="group" aria-label="Intervalo do histórico">
+          <div className="flex flex-wrap gap-2" role="group" aria-label="Intervalo do histórico">
             {DAYS.map((period) => (
-              <button type="button" key={period} onClick={() => setDays(period)} aria-pressed={days === period}
+              <button type="button" key={period} onClick={() => { if (period !== days) { resetSeries(); setDays(period); } }} aria-pressed={days === period}
                 className={"rounded-xl px-3 py-2.5 text-sm font-bold " +
                   (days === period ? "border border-emerald-700 bg-emerald-50 text-emerald-900" : "border border-slate-200 text-slate-600 hover:bg-slate-50")}>
                 {period === 1 ? "24h" : period === 7 ? "7 dias" : "30 dias"}
@@ -332,11 +382,11 @@ export function AurassureUffPage() {
 
         {error ? (
           <div role="alert" className="rounded-2xl border border-rose-200 bg-rose-50 p-5 text-sm text-rose-900">
-            Não foi possível carregar os dados: {error}
+            Não foi possível carregar dados revisados: {error}
           </div>
         ) : loading ? (
           <div className="flex min-h-72 items-center justify-center rounded-2xl bg-slate-50 text-sm font-semibold text-slate-600" role="status">
-            Consultando registros…
+            Consultando registros aprovados…
           </div>
         ) : (
           <TrendChart points={rows} pollutant={pollutant} />
@@ -352,16 +402,58 @@ export function AurassureUffPage() {
             <p className="mt-1 text-2xl font-black text-slate-900">{formatNumber(peak)} <span className="text-xs font-semibold text-slate-500">µg/m³</span></p>
           </div>
           <div className="rounded-xl bg-slate-50 p-4">
-            <p className="text-xs font-bold uppercase tracking-widest text-slate-500">Último registro disponível</p>
-            <p className="mt-2 text-sm font-bold text-slate-900">{latest ? formatDate(latest.measured_at) : "Sem leitura disponível"}</p>
+            <p className="text-xs font-bold uppercase tracking-widest text-slate-500">Último registro aprovado</p>
+            <p className="mt-2 text-sm font-bold text-slate-900">{latest ? formatDate(latest.measured_at) : error ? "Consulta indisponível" : loading ? "Consultando…" : "Nenhum registro aprovado no recorte"}</p>
             {latest && isStale ? <p className="mt-1 text-xs text-amber-700">O registro não é recente.</p> : null}
           </div>
         </div>
+        {!loading && !error && !complete && <p role="status" className="mt-4 text-sm text-amber-900">Série parcial. O limite da consulta foi atingido. Reduza o período para exportar.</p>}
+        {!loading && !error && rows.length > 0 && (
+          <details className="mt-5 rounded-xl border border-slate-200 p-3">
+            <summary className="motion-focus cursor-pointer py-2 font-semibold">Tabela de medições · {POLLUTANT_LABELS[pollutant]} (µg/m³)</summary>
+            <table className="w-full text-left text-sm">
+              <caption className="text-left text-slate-700">Médias de 15 minutos. Horário de Brasília. “—” indica valor ausente.</caption>
+              <thead><tr><th scope="col" className="p-2">Horário</th><th scope="col" className="p-2">Concentração (µg/m³)</th></tr></thead>
+              <tbody>{rows.slice(tablePage * 25, tablePage * 25 + 25).map(row => (
+                <tr key={row.measured_at} className="border-t border-slate-200"><td className="p-2"><time dateTime={row.measured_at}>{formatDate(row.measured_at)}</time></td><td className="p-2">{formatNumber(row[pollutant])}</td></tr>
+              ))}</tbody>
+            </table>
+            <div className="mt-2 flex flex-wrap items-center gap-3">
+              <button type="button" className="ui-btn-secondary" disabled={!tablePage} onClick={() => setTablePage(page => page - 1)}>Anterior</button>
+              <span role="status">{tablePage + 1} de {Math.ceil(rows.length / 25)}</span>
+              <button type="button" className="ui-btn-secondary" disabled={(tablePage + 1) * 25 >= rows.length} onClick={() => setTablePage(page => page + 1)}>Próxima</button>
+            </div>
+          </details>
+        )}
+        <div className="mt-6 border-t border-slate-200 pt-4">
+          <label className="block text-sm font-semibold" htmlFor="compare-aurassure">Comparar com outra estação UFF/Aurassure</label>
+          <select id="compare-aurassure" className="motion-focus mt-2 max-w-full rounded-lg border border-slate-300 p-2"
+            value={comparison ?? ""} onChange={event => { setCompared(null); setComparison(event.target.value ? Number(event.target.value) : null); }}>
+            <option value="">Selecionar estação</option>
+            {STATIONS.filter(station => station.id !== stationId).map(station => <option key={station.id} value={station.id}>{station.name}</option>)}
+          </select>
+          {comparison !== null && (
+            <div className="mt-3 space-y-2 text-sm text-slate-700" role="status">
+              {compared === null || compared === "loading" ? <p>Consultando estação de comparação…</p>
+                : compared === "unavailable" ? <p>Comparação indisponível.</p>
+                : <>
+                  <p>{POLLUTANT_LABELS[pollutant]} em µg/m³, médias de 15 minutos no mesmo recorte de {days} dia(s).</p>
+                  <p>{selectedStation.name}: {formatNumber(average)} · {valid.length} valores disponíveis.</p>
+                  <p>{STATIONS.find(station => station.id === comparison)?.name}: {formatNumber(comparisonValues.length
+                    ? comparisonValues.reduce((sum, value) => sum + value, 0) / comparisonValues.length : null)} · {comparisonValues.length} valores disponíveis.</p>
+                  <p>As médias usam os valores disponíveis de cada estação. A cobertura e os horários podem diferir.</p>
+                  {(!complete || !compared.complete) && <p>Comparação parcial. Reduza o período.</p>}
+                </>}
+            </div>
+          )}
+        </div>
         <div className="mt-5 flex flex-wrap items-center justify-between gap-4 text-xs text-slate-500">
-          <span>{rows.length.toLocaleString("pt-BR")} registros preliminares exibidos neste recorte.</span>
-          <button type="button" onClick={exportCsv} disabled={!rows.length}
+          <span>{error ? "Contagem indisponível." : loading ? "Contagem em consulta." : rows.length.toLocaleString("pt-BR") + " registros aprovados exibidos neste recorte."}
+            {latest ? " Origem auditável · SHA-256 " + latest.source_response_sha256.slice(0, 16) + "…" : ""}
+          </span>
+          <button type="button" onClick={exportCsv} disabled={!rows.length || loading || !complete}
             className="rounded-lg border border-slate-200 px-3 py-2 font-bold text-slate-700 disabled:cursor-not-allowed disabled:opacity-40 hover:bg-slate-50">
-            Exportar CSV preliminar
+            Exportar CSV aprovado
           </button>
         </div>
       </SurfaceCard>
@@ -372,7 +464,7 @@ export function AurassureUffPage() {
           <h2 className="mt-2 text-xl font-black text-slate-900">O que é medido e o que pode ser publicado</h2>
           <p className="mt-3 text-sm leading-relaxed text-slate-600">
             A integração armazena respostas originais da Aurassure em área protegida, preserva a origem de cada medição e trata duplicações.
-            Registros com alertas de qualidade ficam fora desta interface enquanto aguardam revisão.
+            Só concentrações com unidade e método verificados podem ser liberadas nesta interface.
           </p>
           <p className="mt-3 text-sm leading-relaxed text-slate-600">
             A leitura de sensores complementares não equivale à rede regulatória do INEA e não determina, isoladamente, a fonte da poluição.

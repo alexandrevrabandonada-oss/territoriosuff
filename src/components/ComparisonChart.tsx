@@ -1,6 +1,7 @@
 import { useEffect, useRef } from "react";
 import uPlot from "uplot";
 import "uplot/dist/uPlot.min.css";
+import { AccessibleSeriesTable } from "./AccessibleSeriesTable";
 
 type ComparisonChartProps = {
   data: uPlot.AlignedData; // [timestamps, val1, val2, ...]
@@ -180,12 +181,14 @@ export function ComparisonChart({ data, stationSeries, metricUnit }: ComparisonC
   }, [data, stationSeries, metricUnit]);
 
   return (
-    <div ref={containerRef} className="relative h-[320px] w-full overflow-hidden rounded-xl bg-white/40 dark:bg-slate-900/40 p-1">
+    <><div ref={containerRef} className="relative h-[320px] w-full overflow-hidden rounded-xl bg-white/40 dark:bg-slate-900/40 p-1">
       <div
         ref={tooltipRef}
         aria-hidden="true"
         className="pointer-events-none absolute z-10 hidden max-w-[240px] rounded-xl border border-slate-200/50 bg-white/95 dark:bg-slate-950/95 dark:border-slate-800 px-3.5 py-2.5 text-[11px] leading-relaxed text-text-primary shadow-xl backdrop-blur-md whitespace-pre-line"
       />
-    </div>
+    </div><AccessibleSeriesTable timestamps={Array.from(data[0] ?? [], value => new Date(Number(value) * 1000).toISOString())} series={stationSeries.flatMap((station, index) =>
+      station.show ? [{ label: station.label, unit: metricUnit, values: Array.from(data[index + 1] ?? []) }] : []
+    )} /></>
   );
 }

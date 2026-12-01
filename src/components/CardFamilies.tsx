@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 /**
  * CardFamilies — 4 famílias de card com papel editorial distinto.
  *
@@ -193,7 +194,7 @@ interface DocumentalCardProps {
   featured?: boolean;
   variant: "featured" | "compact";
   onTagClick?: (tag: string) => void;
-  cta?: string;
+  href: string;
   className?: string;
 }
 
@@ -208,7 +209,7 @@ export function DocumentalCard({
   featured,
   variant,
   onTagClick,
-  cta = "Abrir PDF",
+  href,
   className = "",
 }: DocumentalCardProps) {
   if (variant === "featured") {
@@ -243,7 +244,7 @@ export function DocumentalCard({
             {date && <span className="cf-documental-date">{date}</span>}
           </div>
 
-          <h3 className="cf-documental-featured-title line-clamp-2">{title}</h3>
+          <h3 className="cf-documental-featured-title line-clamp-2"><Link className="motion-focus underline underline-offset-2" to={href}>{title}</Link></h3>
 
           {summary && (
             <p className="line-clamp-3 text-sm leading-relaxed text-text-secondary">{summary}</p>
@@ -255,7 +256,7 @@ export function DocumentalCard({
                 <button
                   key={tag}
                   type="button"
-                  className="cf-documental-tag"
+                  className="cf-documental-tag motion-focus min-h-8"
                   onClick={(e) => { e.preventDefault(); e.stopPropagation(); onTagClick?.(tag); }}
                   aria-label={`Filtrar por ${tag}`}
                 >
@@ -264,15 +265,6 @@ export function DocumentalCard({
               ))}
             </div>
           )}
-
-          <div className="mt-auto pt-2">
-            <span className="cf-documental-cta" aria-hidden="true">
-              <svg className="h-3.5 w-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-              </svg>
-              {cta}
-            </span>
-          </div>
         </div>
       </article>
     );
@@ -287,7 +279,7 @@ export function DocumentalCard({
           {date && <span className="cf-documental-date">{date}</span>}
         </div>
 
-        <h3 className="cf-documental-title line-clamp-2">{title}</h3>
+        <h3 className="cf-documental-title line-clamp-2"><Link className="motion-focus underline underline-offset-2" to={href}>{title}</Link></h3>
 
         {summary && (
           <p className="line-clamp-2 text-xs leading-relaxed text-text-secondary">{summary}</p>
@@ -299,7 +291,7 @@ export function DocumentalCard({
               <button
                 key={tag}
                 type="button"
-                className="cf-documental-tag"
+                className="cf-documental-tag motion-focus min-h-8"
                 onClick={(e) => { e.preventDefault(); e.stopPropagation(); onTagClick?.(tag); }}
                 aria-label={`Filtrar por ${tag}`}
               >
@@ -308,15 +300,6 @@ export function DocumentalCard({
             ))}
           </div>
         )}
-
-        <div className="pt-1">
-          <span className="cf-documental-cta" aria-hidden="true">
-            <svg className="h-3 w-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-            </svg>
-            {cta}
-          </span>
-        </div>
       </div>
     </article>
   );

@@ -42,14 +42,7 @@ const RadarMethodologyMode = lazy(() =>
   import("./radar/RadarMethodologyMode").then((module) => ({ default: module.RadarMethodologyMode }))
 );
 
-type RadarDataNotice =
-  | { kind: "validation"; message: string }
-  | { kind: "partial"; message: string; failedBlocks?: string[] }
-  | null;
-
-type LatestResponse = {
-  stations?: LatestResult[];
-};
+type LatestResponse = { stations?: LatestResult[] };
 
 const MODE_TO_PARAM: Record<RadarMode, string> = {
   OVERVIEW: "visao-geral",
@@ -96,7 +89,8 @@ export function IneaRadarPage() {
   const [stationMetadata, setStationMetadata] = useState<StationMetadataResponse["items"]>([]);
   const [timeseriesMeta, setTimeseriesMeta] = useState<{ total: number; limit: number; truncated: boolean } | null>(null);
   const [loading, setLoading] = useState(true);
-  const [notice, setNotice] = useState<RadarDataNotice>(null);
+  const [notice, setNotice] = useState<string | null>(null);
+  const [latestAvailable, setLatestAvailable] = useState(false);
   const [retryTrigger, setRetryTrigger] = useState(0);
   const [isLaiModalOpen, setIsLaiModalOpen] = useState(false);
   const [copiedLai, setCopiedLai] = useState(false);
@@ -116,6 +110,7 @@ export function IneaRadarPage() {
         setNotice(null);
         setSummary(null);
         setLatestData([]);
+        setLatestAvailable(false);
         setRankings({});
         setMonthlyProfile([]);
         setControllerFreq([]);
@@ -159,10 +154,14 @@ export function IneaRadarPage() {
         const resGaps = resultMap.get("gaps");
         const resStationsMetadata = resultMap.get("stationsMetadata");
 
-        if (resSummary) setSummary(resSummary as SummaryStats);
-        if (resLatest) {
+        const summaryData = resSummary as SummaryStats | undefined;
+        if (Number.isFinite(summaryData?.totalStations) && Number.isFinite(summaryData?.totalMeasurements)) {
+          setSummary(summaryData ?? null);
+        }
+        if (Array.isArray((resLatest as LatestResponse | undefined)?.stations)) {
           const list = ((resLatest as LatestResponse).stations || []);
           setLatestData(list);
+          setLatestAvailable(true);
           const activeStations = list.filter((r) => r.measured_at !== null);
           if (activeStations.length > 0) {
             setSelectedStationChart(activeStations[0].station.id);
@@ -176,48 +175,13 @@ export function IneaRadarPage() {
         if (resGaps) setDataGaps(resGaps as DataGapItem[]);
         if (resStationsMetadata) setStationMetadata((resStationsMetadata as StationMetadataResponse).items || []);
 
-        if (!resSummary || !resLatest || failedBlocks.length > 0) {
-          const isLocalValidation =
-            typeof window !== "undefined" &&
-            (window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1");
-
-          if (isLocalValidation) {
-            setNotice({
-              kind: "validation",
-              message: "Ambiente de validação: usando dados estáticos/fallback."
-            });
-          } else if (!resSummary && !resLatest) {
-            setNotice({
-              kind: "partial",
-              message: "Parte das leituras públicas está temporariamente indisponível. A experiência segue com contexto editorial e dados de apoio.",
-              failedBlocks
-            });
-          } else if (failedBlocks.length > 0) {
-            setNotice({
-              kind: "partial",
-              message: `Alguns blocos analíticos não responderam nesta carga: ${failedBlocks.join(", ")}.`,
-              failedBlocks
-            });
-          }
+        if (failedBlocks.length) {
+          setNotice(`Blocos indisponíveis nesta consulta: ${failedBlocks.join(", ")}.`);
         }
       } catch (err) {
         if (cancelled) return;
         console.error("Failed to load official INEA data:", err);
-        const isLocalValidation =
-          typeof window !== "undefined" &&
-          (window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1");
-
-        setNotice(
-          isLocalValidation
-            ? {
-                kind: "validation",
-                message: "Ambiente de validação: usando dados estáticos/fallback."
-              }
-            : {
-                kind: "partial",
-                message: "Parte das leituras públicas está temporariamente indisponível. A experiência segue com contexto editorial e dados de apoio."
-              }
-        );
+        setNotice("A consulta à base do INEA está temporariamente indisponível.");
       } finally {
         if (!cancelled) setLoading(false);
       }
@@ -284,14 +248,14 @@ export function IneaRadarPage() {
     }
   };
 
-  const navigateMode = (mode: RadarMode, tab?: RadarComparisonTab) => {
+  const navigateMode = (mode: RadarMode, tab?: RadarComparisonTab, fromTabList = false) => {
     setCurrentMode(mode);
     if (tab) setComparisonTab(tab);
     const nextParams = new URLSearchParams(searchParams);
     if (mode === "OVERVIEW") nextParams.delete("modo");
     else nextParams.set("modo", MODE_TO_PARAM[mode]);
     setSearchParams(nextParams, { replace: true });
-    requestAnimationFrame(() => scrollToId("subnav-anchor"));
+    if (!fromTabList) requestAnimationFrame(() => scrollToId("subnav-anchor"));
   };
 
   const handleCopyLai = async () => {
@@ -321,10 +285,9 @@ export function IneaRadarPage() {
   const chartPoints = useMemo(
     () =>
       timeseries
-        .filter((t) => typeof t.air_quality_index === "number")
         .map((t): RadarChartPoint => ({
           ts: t.measured_at,
-          value: t.air_quality_index
+          value: Number.isFinite(t.air_quality_index) ? t.air_quality_index : null
         })),
     [timeseries]
   );
@@ -334,21 +297,8 @@ export function IneaRadarPage() {
     [selectedStationChart, stationMetadata]
   );
 
-  const displaySummary: SummaryStats = summary || {
-    totalStations: latestData.length,
-    totalMeasurements: 0,
-    timeRange: { minDate: "", maxDate: "" },
-    moderateOrWorseDaysCount: 0,
-    mostFrequentControllingPollutant: "Base pública temporariamente indisponível",
-    source_system: "CKAN_XLSX",
-    data_freshness_label: "Última base pública disponível",
-    latest_measured_at: null,
-    latest_ingested_at: null,
-    is_realtime: false
-  };
-
   return (
-    <div className="inea-radar-page relative min-h-screen w-full overflow-hidden bg-ambient-zen bg-dot-grid py-8">
+    <div className="inea-radar-page relative min-h-screen w-full overflow-clip bg-ambient-zen bg-dot-grid py-8">
       <div className="pointer-events-none absolute left-1/4 top-1/4 h-[35rem] w-[35rem] rounded-full bg-emerald-400/5 blur-3xl" />
       <div className="pointer-events-none absolute right-1/4 top-2/3 h-[40rem] w-[40rem] rounded-full bg-blue-500/5 blur-3xl" />
       <div className="pointer-events-none absolute bottom-10 left-10 h-[30rem] w-[30rem] rounded-full bg-rose-500/5 blur-3xl" />
@@ -362,14 +312,7 @@ export function IneaRadarPage() {
           <span className="text-slate-800">Radar INEA</span>
         </div>
 
-        <RadarHeroCompact
-          onNavigate={navigateMode}
-          summary={displaySummary}
-          activeStations={latestData.filter((item) => item.measured_at !== null).length}
-        />
-
-        <div id="subnav-anchor" className="scroll-mt-24" />
-        <RadarModeNav currentMode={currentMode} onSelectMode={navigateMode} />
+        <RadarHeroCompact />
 
         <details className="group rounded-[1.5rem] border border-slate-200/80 bg-white/85 p-4 shadow-sm">
           <summary className="cursor-pointer list-none text-sm font-black text-slate-900 marker:hidden">
@@ -381,101 +324,107 @@ export function IneaRadarPage() {
           </div>
         </details>
 
-        {currentMode === "OVERVIEW" && (
-          <>
-            <RadarQuickSummary
-              compact
-              notice={notice}
+        {notice && (
+          <div className="rounded-xl border border-amber-300 bg-amber-50 p-4 text-sm text-amber-950">
+            <p role="status">{notice}</p>
+            <button type="button" className="mt-2 min-h-11 font-bold underline" onClick={() => setRetryTrigger((prev) => prev + 1)}>
+              Tentar atualizar
+            </button>
+          </div>
+        )}
+
+        <div id="subnav-anchor" className="scroll-mt-24" />
+        <RadarModeNav currentMode={currentMode} onSelectMode={(mode) => navigateMode(mode, undefined, true)} />
+
+        <section id="radar-panel-OVERVIEW" role="tabpanel" aria-labelledby="radar-tab-OVERVIEW" tabIndex={0} hidden={currentMode !== "OVERVIEW"} className="min-w-0 space-y-4">
+          {currentMode === "OVERVIEW" && (
+            <RadarQuickSummary loading={loading} summary={summary} latest={latestAvailable ? latestData : null} />
+          )}
+
+
+          {currentMode === "OVERVIEW" && (
+            <details id="radar-detailed-analysis" className="rounded-2xl border border-slate-200 bg-white p-5">
+            <summary className="cursor-pointer text-base font-bold text-slate-900">Abrir análise histórica detalhada</summary>
+            <RadarOverviewMode
               latestData={latestData}
               sortedRankings={sortedRankings}
-              displaySummary={displaySummary}
               stationMetadata={stationMetadata}
-              onRetry={() => setRetryTrigger((prev) => prev + 1)}
-              onNavigate={navigateMode}
-              onScrollToRecommendations={() => {
-                setCurrentMode("OVERVIEW");
-                const details = document.getElementById("radar-detailed-analysis") as HTMLDetailsElement | null;
-                if (details) details.open = true;
-                setTimeout(() => scrollToId("encaminhamentos"), 120);
-              }}
-            />
-          </>
-        )}
-
-        {currentMode === "OVERVIEW" && (
-          <details id="radar-detailed-analysis" className="rounded-2xl border border-slate-200 bg-white p-5">
-          <summary className="cursor-pointer text-base font-bold text-slate-900">Abrir análise histórica detalhada</summary>
-          <RadarOverviewMode
-            latestData={latestData}
-            sortedRankings={sortedRankings}
-            displaySummary={displaySummary}
-            stationMetadata={stationMetadata}
-            onOpenLai={() => setIsLaiModalOpen(true)}
-            onNavigate={navigateMode}
-            onTop={() => scrollToId("top-anchor")}
-            onScrollToRecommendations={() => scrollToId("encaminhamentos")}
-          />
-          </details>
-        )}
-
-        {currentMode === "MAP" && (
-          <Suspense fallback={<RadarModeLoadingFallback />}>
-            <RadarMapMode onNavigate={navigateMode} onTop={() => scrollToId("top-anchor")} />
-          </Suspense>
-        )}
-
-        {currentMode === "TIME" && (
-          <Suspense fallback={<RadarModeLoadingFallback />}>
-            <RadarTimeMode
-              comparisonTab={comparisonTab}
-              setComparisonTab={setComparisonTab}
-              chartPoints={chartPoints}
-              controllerFreq={controllerFreq}
-              dataGaps={dataGaps}
-              latestData={latestData}
-              latestIngestedAt={displaySummary.latest_ingested_at}
-              monthlyProfile={monthlyProfile}
-              selectedStationMetadata={selectedStationMetadata}
-              selectedStationChart={selectedStationChart}
-              setSelectedStationChart={setSelectedStationChart}
-              timeseriesMeta={timeseriesMeta}
-              onNavigate={navigateMode}
-              onTop={() => scrollToId("top-anchor")}
-            />
-          </Suspense>
-        )}
-
-        {currentMode === "TERRITORY" && (
-          <Suspense fallback={<RadarModeLoadingFallback />}>
-            <RadarTerritoryMode
-              stationMetadata={stationMetadata}
-              onNavigate={navigateMode}
-              onTop={() => scrollToId("top-anchor")}
-              onScrollToSocialMap={() => scrollToId("social-map-section")}
-            />
-          </Suspense>
-        )}
-
-        {currentMode === "STATIONS" && (
-          <RadarStationsMode
-            latestData={latestData}
-            stationMetadata={stationMetadata}
-            onNavigate={navigateMode}
-            onTop={() => scrollToId("top-anchor")}
-          />
-        )}
-
-        {currentMode === "METHODOLOGY" && (
-          <Suspense fallback={<RadarModeLoadingFallback />}>
-            <RadarMethodologyMode
-              displaySummary={displaySummary}
-              onNavigate={navigateMode}
               onOpenLai={() => setIsLaiModalOpen(true)}
-              stationMetadata={stationMetadata}
+              onNavigate={navigateMode}
               onTop={() => scrollToId("top-anchor")}
             />
-          </Suspense>
-        )}
+            </details>
+          )}
+        </section>
+
+        <section id="radar-panel-MAP" role="tabpanel" aria-labelledby="radar-tab-MAP" tabIndex={0} hidden={currentMode !== "MAP"} className="min-w-0 space-y-4">
+          {currentMode === "MAP" && (
+            <Suspense fallback={<RadarModeLoadingFallback />}>
+              <RadarMapMode onNavigate={navigateMode} onTop={() => scrollToId("top-anchor")} />
+            </Suspense>
+          )}
+        </section>
+
+        <section id="radar-panel-TIME" role="tabpanel" aria-labelledby="radar-tab-TIME" tabIndex={0} hidden={currentMode !== "TIME"} className="min-w-0 space-y-4">
+          {currentMode === "TIME" && (
+            <Suspense fallback={<RadarModeLoadingFallback />}>
+              <RadarTimeMode
+                comparisonTab={comparisonTab}
+                setComparisonTab={setComparisonTab}
+                chartPoints={chartPoints}
+                controllerFreq={controllerFreq}
+                dataGaps={dataGaps}
+                latestData={latestData}
+                latestIngestedAt={summary?.latest_ingested_at}
+                monthlyProfile={monthlyProfile}
+                selectedStationMetadata={selectedStationMetadata}
+                selectedStationChart={selectedStationChart}
+                setSelectedStationChart={setSelectedStationChart}
+                timeseriesMeta={timeseriesMeta}
+                onNavigate={navigateMode}
+                onTop={() => scrollToId("top-anchor")}
+              />
+            </Suspense>
+          )}
+        </section>
+
+        <section id="radar-panel-TERRITORY" role="tabpanel" aria-labelledby="radar-tab-TERRITORY" tabIndex={0} hidden={currentMode !== "TERRITORY"} className="min-w-0 space-y-4">
+          {currentMode === "TERRITORY" && (
+            <Suspense fallback={<RadarModeLoadingFallback />}>
+              <RadarTerritoryMode
+                stationMetadata={stationMetadata}
+                onNavigate={navigateMode}
+                onTop={() => scrollToId("top-anchor")}
+                onScrollToSocialMap={() => scrollToId("social-map-section")}
+              />
+            </Suspense>
+          )}
+        </section>
+
+        <section id="radar-panel-STATIONS" role="tabpanel" aria-labelledby="radar-tab-STATIONS" tabIndex={0} hidden={currentMode !== "STATIONS"} className="min-w-0 space-y-4">
+          {currentMode === "STATIONS" && (
+            <RadarStationsMode
+              latestData={latestData}
+              stationMetadata={stationMetadata}
+              onNavigate={navigateMode}
+              onTop={() => scrollToId("top-anchor")}
+            />
+          )}
+        </section>
+
+        <section id="radar-panel-METHODOLOGY" role="tabpanel" aria-labelledby="radar-tab-METHODOLOGY" tabIndex={0} hidden={currentMode !== "METHODOLOGY"} className="min-w-0 space-y-4">
+          {currentMode === "METHODOLOGY" && (
+            <Suspense fallback={<RadarModeLoadingFallback />}>
+              <RadarMethodologyMode
+                displaySummary={summary}
+                onNavigate={navigateMode}
+                onOpenLai={() => setIsLaiModalOpen(true)}
+                stationMetadata={stationMetadata}
+                onTop={() => scrollToId("top-anchor")}
+              />
+            </Suspense>
+          )}
+        </section>
 
         {isLaiModalOpen && (
           <RadarLaiModal copied={copiedLai} onClose={() => setIsLaiModalOpen(false)} onCopy={handleCopyLai} />
