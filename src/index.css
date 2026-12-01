@@ -1,3 +1,4 @@
+@import "./styles/design-tokens.css";
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -198,6 +199,8 @@ select,
   .home-news-row small {
     color: #102033;
   }
+
+
 }
 
 @media (forced-colors: active) {
@@ -268,7 +271,7 @@ select {
 
 @layer components {
   .portal-shell {
-    @apply relative isolate overflow-x-hidden;
+    @apply relative isolate overflow-x-clip;
     background:
       linear-gradient(180deg, rgba(255, 255, 255, 0.72), rgba(244, 247, 250, 0.82) 46%, rgba(238, 244, 248, 0.96)),
       radial-gradient(circle at 16% 12%, rgba(0, 93, 170, 0.13), transparent 24rem),
@@ -1849,15 +1852,24 @@ select {
   padding-right: env(safe-area-inset-right);
 }
 
+html {
+  scroll-padding-top: 6rem;
+}
+
 .site-topbar {
-  position: fixed;
-  inset: 0 0 auto;
+  position: sticky;
+  top: 0;
   z-index: 50;
   border-bottom: 1px solid rgba(255, 255, 255, 0.45);
-  background: rgba(255, 255, 255, 0.72);
+  background: rgba(255, 255, 255, 0.96);
   backdrop-filter: blur(20px) saturate(160%);
   box-shadow: 0 4px 30px rgba(0, 0, 0, 0.03);
   overflow: visible;
+}
+
+.site-topbar ~ .portal-main {
+  padding-top: 1rem;
+  scroll-margin-top: 6rem;
 }
 
 .site-topbar::after {
@@ -2582,7 +2594,7 @@ body.reader-mode-active main {
   }
 
   .site-semear-logo {
-    width: 3.35rem;
+    width: 4rem;
     height: 3.35rem;
   }
 
@@ -2843,3 +2855,81 @@ body.reader-mode-active main {
     justify-content: space-between;
   }
 }
+
+html[data-text-size="125"] { font-size: 125%; }
+html[data-text-size="150"] { font-size: 150%; }
+html[data-text-size="200"] { font-size: 200%; }
+
+html:is([data-text-size="150"], [data-text-size="200"]) .site-topbar {
+  position: relative;
+}
+
+html { scroll-padding-top: 6rem; }
+
+.accessibility-preferences {
+  max-width: 80rem;
+  margin: 0.5rem auto;
+  padding-inline: 1rem;
+  color: #16324f;
+}
+
+.accessibility-preferences summary {
+  cursor: pointer;
+  width: fit-content;
+  min-height: 2.75rem;
+  padding-block: 0.5rem;
+  font-weight: 700;
+}
+
+.accessibility-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1rem;
+  padding-block: 0.5rem;
+}
+
+.accessibility-controls label {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.accessibility-controls :is(select, button) {
+  border: 1px solid #4c5c6b;
+  border-radius: 0.4rem;
+  min-height: 2.75rem;
+  padding-inline: 0.5rem;
+}
+
+:root[data-high-contrast="true"] {
+  --a11y-link-decoration: underline;
+  --a11y-control-border: #334155;
+  --a11y-selected-width: 2px;
+}
+@media (prefers-contrast: more) {
+  :root {
+    --a11y-link-decoration: underline;
+    --a11y-control-border: #334155;
+    --a11y-selected-width: 2px;
+  }
+}
+main a:not([class*="bg-"]):not([role="button"]) {
+  text-decoration-line: var(--a11y-link-decoration, revert-layer);
+  text-underline-offset: 0.18em;
+}
+main :is(input, select, textarea) {
+  border-color: var(--a11y-control-border, revert-layer);
+}
+main :is([role="tab"][aria-selected="true"], button[aria-pressed="true"]):not(:focus-visible) {
+  outline: solid var(--a11y-selected-width, 0px) currentColor;
+  outline-offset: -4px;
+}
+@media (forced-colors: active) {
+  .accessibility-preferences { color: CanvasText; }
+  .accessibility-controls :is(select, button) { border-color: ButtonText; }
+}
+
+/* Lazy Radar panels change height when a mode opens. Keep the focused tab as the viewport reference. */
+html:has(.inea-radar-page) { overflow-anchor: none; }

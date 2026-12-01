@@ -12,15 +12,28 @@ import {
   STATIC_ROUTE_METADATA
 } from "./src/content/siteMetadata";
 
+const pwaCacheRevision = process.env.SEMEAR_PWA_CACHE_REVISION?.trim()
+  || `build-${Date.now().toString(36)}`;
+const pwaRouteUrls = [
+  "/", "/dados", "/acervo", "/acervo/linha", "/blog", "/relatorios",
+  "/transparencia", "/status", "/mapa", "/governanca", "/imprensa", "/apresentacao"
+];
+const pwaRouteManifestEntries = pwaRouteUrls.flatMap((url) => [
+  { url, revision: pwaCacheRevision },
+  ...(url === "/" ? [] : [{ url: `${url}/`, revision: pwaCacheRevision }])
+]);
+
 function buildChunksManifest() {
   return {
     name: "build-chunks-manifest",
     closeBundle() {
       const distDir = path.join(process.cwd(), "dist");
       if (!fs.existsSync(distDir)) return;
+      // Draft scientific reports remain in the source archive, not the public build.
+      fs.rmSync(path.join(distDir, "reports"), { recursive: true, force: true });
 
-      const manifest = {};
-      const walk = (dir) => {
+      const manifest: Record<string, { file: string; type: "chunk" | "asset"; isEntry: boolean }> = {};
+      const walk = (dir: string) => {
         for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
           const fullPath = path.join(dir, entry.name);
           if (entry.isDirectory()) {
@@ -40,52 +53,6 @@ function buildChunksManifest() {
 
       walk(distDir);
       fs.writeFileSync(path.join(distDir, "manifest.json"), JSON.stringify(manifest, null, 2));
-    }
-  };
-}
-
-function routeAssetsPreloader(): Plugin {
-  const routeEntries = {
-    "/": "/src/pages/HomePage.tsx",
-    "/dados": "/src/pages/DadosPage.tsx",
-    "/mapa": "/src/pages/MapaLandingPage.tsx",
-    "/transparencia": "/src/pages/TransparenciaPage.tsx",
-    "/qualidade-ar/inea": "/src/pages/air/IneaRadarPage.tsx"
-  } as const;
-
-  return {
-    name: "route-assets-preloader",
-    transformIndexHtml: {
-      order: "post",
-      handler(_html, context) {
-        if (!context.bundle) return [];
-
-        const assetsByRoute: Record<string, Array<{ href: string; kind: "script" | "style" }>> = {};
-        const chunks = Object.values(context.bundle).filter((entry) => entry.type === "chunk");
-
-        for (const [route, sourceSuffix] of Object.entries(routeEntries)) {
-          const expectedName = sourceSuffix.split("/").at(-1)?.replace(/\.tsx$/, "");
-          const chunk = chunks.find((entry) =>
-            entry.facadeModuleId?.replace(/\\/g, "/").endsWith(sourceSuffix) || entry.name === expectedName
-          );
-          if (!chunk) continue;
-
-          const assets: Array<{ href: string; kind: "script" | "style" }> = [
-            { href: `/${chunk.fileName}`, kind: "script" }
-          ];
-          assetsByRoute[route] = assets;
-        }
-
-        const routeMap = JSON.stringify(assetsByRoute).replace(/</g, "\\u003c");
-        return {
-          html: _html,
-          tags: [{
-            tag: "script",
-            injectTo: "head-prepend",
-            children: `(()=>{const routes=${routeMap};const path=location.pathname.replace(/\\/+$/,"")||"/";for(const asset of routes[path]||[]){const link=document.createElement("link");link.href=asset.href;link.crossOrigin="anonymous";if(asset.kind==="script"){link.rel="modulepreload";}else{link.rel="preload";link.as="style";}document.head.appendChild(link);}})();`
-          }]
-        };
-      }
     }
   };
 }
@@ -119,6 +86,9 @@ function renderRouteMetadataHtml(baseHtml: string, route: (typeof STATIC_ROUTE_M
   html = replaceHeadTag(html, /<meta\s+name="twitter:title"[^>]*>/i, `<meta name="twitter:title" content="${title}" />`);
   html = replaceHeadTag(html, /<meta\s+name="twitter:description"[\s\S]*?>/i, `<meta name="twitter:description" content="${description}" />`);
   html = replaceHeadTag(html, /<meta\s+name="twitter:image"[^>]*>/i, `<meta name="twitter:image" content="${socialImage}" />`);
+  if (route.indexing === "noindex") {
+    html = replaceHeadTag(html, /<meta\s+name="robots"[^>]*>/i, '<meta name="robots" content="noindex, nofollow" />');
+  }
   return html;
 }
 
@@ -192,7 +162,6 @@ export default defineConfig({
   },
   plugins: [
     react(),
-    routeAssetsPreloader(),
     routeMetadataHtml(),
     buildChunksManifest(),
     ...(process.env.SENTRY_AUTH_TOKEN && process.env.SENTRY_ORG && process.env.SENTRY_PROJECT
@@ -260,15 +229,18 @@ export default defineConfig({
         globPatterns: ["**/*.{js,css,html,ico,png,svg}"],
         globIgnores: [
           "_seo/*.html",
+          // Avoid retaining superseded bulletin URLs in the offline precache.
+          "boletins/2026-10-29-aurassure.html",
+          "boletins/2026-10-30-aurassure.html",
           "assets/Admin*.js",
           "assets/Admin*.css",
           "assets/acervo-*.css",
           "assets/MapaPage-*.css",
-          "assets/*Page-*.js",
+          // The prerendered offline documents need their lazy route modules at install time.
+          "assets/!(Dados|MapaLanding|Transparencia)Page-*.js",
           "assets/extractPdfText-*.js",
           "assets/transparencyLiveParser-*.js",
           "assets/vendor-pdf-*.js",
-          "assets/vendor-maps-*.js",
           "assets/vendor-maps-*.css",
           "assets/vendor-uplot-*.js",
           "assets/vendor-uplot-*.css",
@@ -276,20 +248,7 @@ export default defineConfig({
           "assets/attention-episodes-*.js",
           "assets/availability-matrix-*.js"
         ],
-        additionalManifestEntries: [
-          { url: "/", revision: null },
-          { url: "/dados", revision: null },
-          { url: "/acervo", revision: null },
-          { url: "/acervo/linha", revision: null },
-          { url: "/blog", revision: null },
-          { url: "/relatorios", revision: null },
-          { url: "/transparencia", revision: null },
-          { url: "/status", revision: null },
-          { url: "/mapa", revision: null },
-          { url: "/governanca", revision: null },
-          { url: "/imprensa", revision: null },
-          { url: "/apresentacao", revision: null }
-        ]
+        additionalManifestEntries: pwaRouteManifestEntries
       }
     })
   ]

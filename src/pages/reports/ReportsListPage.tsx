@@ -6,6 +6,7 @@ import { BrandIllustratedEmptyState, BrandTextureSkeleton } from "../../componen
 import { AxisEyebrow } from "../../components/AxisSystem";
 import { DocumentalCard } from "../../components/CardFamilies";
 import { PortalSectionHeader } from "../../components/portal";
+import { foldSearch } from "../../lib/acervoDiscovery";
 import { getOptimizedCover } from "../../lib/imageOptimization";
 import type { ReportDocument, ReportKind } from "../../lib/api";
 
@@ -18,13 +19,14 @@ const KIND_LABEL: Record<ReportKind, string> = {
 
 export function ReportsListPage() {
   const [allReports, setAllReports] = useState<ReportDocument[]>([]);
-  const [loading, setLoading] = useState(false);
+  const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
   const [year, setYear] = useState<string>("all");
   const [kind, setKind] = useState<"all" | ReportKind>("all");
   const [tag, setTag] = useState<string>("all");
   const [q, setQ] = useState("");
+  const [visibleLimit, setVisibleLimit] = useState(24);
 
   useEffect(() => {
     let cancelled = false;
@@ -33,11 +35,11 @@ export function ReportsListPage() {
         setLoading(true);
         setError(null);
         const { listReports } = await import("../../lib/api/content");
-        const data = await listReports({ limit: 500 });
+        const data = await listReports({ limit: 500, catalog: true });
         if (cancelled) return;
         setAllReports(data);
-      } catch (err) {
-        if (!cancelled) setError(err instanceof Error ? err.message : "Falha ao carregar relatórios.");
+      } catch {
+        if (!cancelled) setError("Não foi possível consultar os relatórios.");
       } finally {
         if (!cancelled) setLoading(false);
       }
@@ -49,13 +51,13 @@ export function ReportsListPage() {
   }, []);
 
   const reports = useMemo(() => {
-    const term = q.trim().toLocaleLowerCase("pt-BR");
+    const term = foldSearch(q);
     return allReports.filter((item) => {
       if (year !== "all" && item.year !== Number(year)) return false;
       if (kind !== "all" && item.kind !== kind) return false;
       if (tag !== "all" && !item.tags.includes(tag)) return false;
       if (!term) return true;
-      return `${item.title} ${item.summary ?? ""}`.toLocaleLowerCase("pt-BR").includes(term);
+      return foldSearch([item.title, item.summary, ...item.tags].join(" ")).includes(term);
     });
   }, [allReports, kind, q, tag, year]);
 
@@ -73,6 +75,7 @@ export function ReportsListPage() {
   const featuredReports = useMemo(() => reports.filter((item) => item.featured).slice(0, 3), [reports]);
   const featuredIds = useMemo(() => new Set(featuredReports.map((item) => item.id)), [featuredReports]);
   const regularReports = useMemo(() => reports.filter((item) => !featuredIds.has(item.id)), [featuredIds, reports]);
+  useEffect(() => { setVisibleLimit(24); }, [kind, q, tag, year]);
   const catalogIsEmpty = !loading && !error && allReports.length === 0;
 
   return (
@@ -85,7 +88,7 @@ export function ReportsListPage() {
         />
         <div className="grid gap-5 md:grid-cols-4">
           <label className="block">
-            <span className="mb-1 block text-xs font-semibold uppercase tracking-wide text-text-secondary">Ano</span>
+            <span className="mb-1 block text-xs font-semibold uppercase tracking-wide text-text-secondary">Ano do catálogo</span>
             <select
               value={year}
               onChange={(e) => setYear(e.target.value)}
@@ -108,6 +111,7 @@ export function ReportsListPage() {
                   <button
                     key={value}
                     type="button"
+                    aria-pressed={isActive}
                     onClick={() => setKind(value)}
                     className={`ui-segment-tab ${isActive ? "ui-segment-tab-active" : ""}`}
                   >
@@ -138,7 +142,7 @@ export function ReportsListPage() {
               type="search"
               value={q}
               onChange={(e) => setQ(e.target.value)}
-              placeholder="Título ou resumo..."
+              placeholder="Título, resumo ou tema"
               className="motion-focus w-full rounded-full border border-border-subtle bg-surface-1 px-3 py-2 text-sm"
             />
           </label>
@@ -161,12 +165,9 @@ export function ReportsListPage() {
                 ? new Date(item.published_at).toLocaleDateString("pt-BR")
                 : item.year ? String(item.year) : undefined;
               return (
-                <Link
-                  key={item.id}
-                  to={`/relatorios/${item.slug}`}
-                  className="group motion-list-item block h-full"
-                >
-                  <DocumentalCard
+                <DocumentalCard
+                    key={item.id}
+                    href={"/relatorios/" + item.slug}
                     variant="featured"
                     thumbUrl={thumbUrl}
                     thumbAlt={`Capa de ${item.title}`}
@@ -177,9 +178,7 @@ export function ReportsListPage() {
                     tags={item.tags}
                     featured={true}
                     onTagClick={(t) => setTag(t)}
-                    cta="Abrir PDF"
-                  />
-                </Link>
+                />
               );
             })}
           </div>
@@ -187,6 +186,7 @@ export function ReportsListPage() {
       ) : null}
 
       <SurfaceCard className="p-6">
+        {!loading && !error && <p role="status" className="mb-3 text-sm text-text-secondary">{Math.min(regularReports.length, visibleLimit) + featuredReports.length} de {reports.length} documentos no recorte</p>}
         {!loading && !error && reports.length > 0 ? (
           <PortalSectionHeader
             eyebrow={<span className="badge-metodologia">Leitura editorial</span>}
@@ -225,17 +225,14 @@ export function ReportsListPage() {
           />
         ) : (
           <div className="grid gap-4 md:grid-cols-2">
-            {regularReports.map((item) => {
+            {regularReports.slice(0, visibleLimit).map((item) => {
               const dateStr = item.published_at
                 ? new Date(item.published_at).toLocaleDateString("pt-BR")
                 : item.year ? String(item.year) : undefined;
               return (
-                <Link
-                  key={item.id}
-                  to={`/relatorios/${item.slug}`}
-                  className="group motion-list-item block h-full"
-                >
-                  <DocumentalCard
+                <DocumentalCard
+                    key={item.id}
+                    href={"/relatorios/" + item.slug}
                     variant="compact"
                     kindLabel={KIND_LABEL[item.kind]}
                     date={dateStr}
@@ -243,12 +240,16 @@ export function ReportsListPage() {
                     summary={item.summary}
                     tags={item.tags}
                     onTagClick={(t) => setTag(t)}
-                    cta="Abrir PDF"
-                  />
-                </Link>
+                />
               );
             })}
           </div>
+        )}
+        {!loading && !error && regularReports.length > visibleLimit && (
+          <button type="button" className="ui-btn-secondary motion-focus mt-4"
+            onClick={() => setVisibleLimit(limit => limit + 24)}>
+            Mostrar mais 24 documentos
+          </button>
         )}
       </SurfaceCard>
     </>

@@ -51,9 +51,13 @@ test.describe("Hydratable production prerender @smoke", () => {
       await expect(page.locator("h1")).toBeVisible();
       await expect(page.locator('link[data-deferred-stylesheet="true"]')).toHaveCount(1);
 
-      await page.mouse.move(10, 10);
+      // Activate the deferred stylesheet through a supported accessible interaction.
+      await page.keyboard.press("Tab");
       await expect(page.locator('link[data-deferred-stylesheet="true"]')).toHaveCount(0);
       await expect(page.locator("#root")).toHaveAttribute("data-hydrated", "true", { timeout: 10_000 });
+      await expect.poll(() => page.evaluate(() => Array.from(document.styleSheets).some((sheet) => {
+        try { return Boolean(sheet.href?.includes('/assets/') && sheet.cssRules.length); } catch { return false; }
+      }))).toBe(true);
       await page.waitForTimeout(250);
       expect(hydrationErrors).toEqual([]);
     });

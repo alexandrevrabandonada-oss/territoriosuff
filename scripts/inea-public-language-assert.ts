@@ -163,7 +163,7 @@ async function runLanguageScan() {
       
       for (const term of FORBIDDEN_TERMS) {
         const matchesTerm = term === 'live'
-          ? (/\blive\b/i).test(line)
+          ? (/(?<!aria-)\blive\b/i).test(line)
           : lowerLine.includes(term);
 
         if (matchesTerm) {

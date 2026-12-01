@@ -1,28 +1,34 @@
 import { type PropsWithChildren } from "react";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useLocation } from "react-router-dom";
 
 import { Footer } from "../components/Footer";
-import { OfflineBanner } from "../components/OfflineBanner";
 import { Navbar } from "../components/Navbar";
+import { AccessibilityPreferences } from "../components/AccessibilityPreferences";
+import { PortalContextStrip, PortalProvider } from "../contexts/PortalContext";
 import { trackOfflineFallback } from "../lib/observability";
+import { useOnlineStatus } from "../hooks/useOnlineStatus";
 
 export function PortalLayout({ children }: PropsWithChildren) {
-  const [isOnline, setIsOnline] = useState(
-    typeof window === "undefined" || typeof navigator === "undefined" ? true : navigator.onLine
-  );
+  const isOnline = useOnlineStatus();
   const location = useLocation();
+  const wasOffline = useRef(false);
+  const [reconnected, setReconnected] = useState(false);
 
   useEffect(() => {
-    const onOnline = () => setIsOnline(true);
-    const onOffline = () => setIsOnline(false);
-    window.addEventListener("online", onOnline);
-    window.addEventListener("offline", onOffline);
-    return () => {
-      window.removeEventListener("online", onOnline);
-      window.removeEventListener("offline", onOffline);
-    };
-  }, []);
+    if (!isOnline) {
+      wasOffline.current = true;
+      setReconnected(false);
+      return;
+    }
+    if (!wasOffline.current) return;
+    setReconnected(true);
+    const timeout = window.setTimeout(() => {
+      wasOffline.current = false;
+      setReconnected(false);
+    }, 5000);
+    return () => window.clearTimeout(timeout);
+  }, [isOnline]);
 
   useEffect(() => {
     if (!isOnline) {
@@ -31,6 +37,7 @@ export function PortalLayout({ children }: PropsWithChildren) {
   }, [isOnline, location.pathname]);
 
   return (
+    <PortalProvider>
     <div className="portal-shell min-h-screen bg-bg-page">
       <div className="portal-ambient portal-ambient-a" aria-hidden="true" />
       <div className="portal-ambient portal-ambient-b" aria-hidden="true" />
@@ -49,17 +56,21 @@ export function PortalLayout({ children }: PropsWithChildren) {
         Ir para a navegação
       </a>
       <Navbar />
-      {!isOnline && (
-        <div className="mx-auto w-full max-w-7xl px-4 pt-4 md:px-6" role="status" aria-live="polite">
-          <OfflineBanner
-            compact
-            description="Você continua navegando com o que já foi carregado. Alguns dados e PDFs podem ficar indisponíveis até a conexão voltar."
-            onRetry={() => window.location.reload()}
-          />
-        </div>
-      )}
-      <main id="main-content" tabIndex={-1} className="portal-main mx-auto w-full max-w-7xl px-4 pb-0 pt-16 md:px-6 md:pt-20">{children}</main>
+      <AccessibilityPreferences />
+      <div role="status" aria-atomic="true" className="pointer-events-none fixed inset-x-3 bottom-[max(0.75rem,env(safe-area-inset-bottom))] z-40 mx-auto max-w-md">
+        {!isOnline && <p className="rounded-lg border border-amber-600 bg-amber-50 px-3 py-2 text-sm leading-snug text-amber-950 shadow-md">
+          <strong>Sem conexão.</strong> Você pode consultar o conteúdo já carregado.
+        </p>}
+        {isOnline && reconnected && <p className="rounded-lg border border-emerald-700 bg-emerald-50 px-3 py-2 text-sm leading-snug text-emerald-950 shadow-md">
+          Conexão restabelecida.
+        </p>}
+      </div>
+      <main id="main-content" tabIndex={-1} className="portal-main mx-auto w-full max-w-7xl px-4 pb-0 pt-16 md:px-6 md:pt-20">
+        <PortalContextStrip />
+        {children}
+      </main>
       <Footer />
     </div>
+    </PortalProvider>
   );
 }

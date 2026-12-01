@@ -19,7 +19,7 @@ test.describe("Portal Hero and Radar smoke @smoke", () => {
     await page.goto("/");
 
     await expect(page.locator(".portal-stage-hero")).toBeVisible();
-    await expect(page.getByRole("heading", { name: "Acompanhe o ar de Volta Redonda", level: 1 })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Acompanhe o ar da sua cidade", level: 1 })).toBeVisible();
     await expect(page.getByRole("heading", { name: "Projeto UFF SEMEAR", level: 2 })).toBeVisible();
     await expect(page.locator(".portal-stage-hero .portal-kpi-card")).toHaveCount(3);
     await expect(page.locator(".home-search")).toBeVisible();
@@ -44,7 +44,7 @@ test.describe("Portal Hero and Radar smoke @smoke", () => {
     const modes = [
       { label: /🗺️\s*Mapa/i, marker: /Onde o ar foi medido/i },
       { label: /⏱️\s*Tempo/i, marker: /Histórico Temporal/i },
-      { label: /👥\s*Território/i, marker: /Quem respira esse ar/i },
+      { label: /👥\s*Território/i, marker: /Quem vive nos territórios monitorados/i },
       { label: /📚\s*Metodologia e Dados/i, marker: /Guia público do Radar INEA|Leia o Radar sem transformar dado público/i }
     ] as const;
 

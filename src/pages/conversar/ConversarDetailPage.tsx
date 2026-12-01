@@ -11,7 +11,9 @@ import {
 import { IconShell, SurfaceCard } from "../../components/BrandSystem";
 import { InstagramEmbed } from "../../components/InstagramEmbed";
 import { SafeMarkdown } from "../../components/SafeMarkdown";
+import { TurnstileWidget } from "../../components/security/TurnstileWidget";
 import { usePageMetadata } from "../../hooks/usePageMetadata";
+import { isTurnstileEnabled } from "../../lib/turnstileContract";
 
 function SimpleMarkdown({ text }: { text: string }) {
     return <SafeMarkdown text={text} className="space-y-4 text-base leading-relaxed text-text-primary" />;
@@ -27,6 +29,9 @@ export function ConversarDetailPage() {
     const [name, setName] = useState("");
     const [body, setBody] = useState("");
     const [honeypot, setHoneypot] = useState("");
+    const [turnstileToken, setTurnstileToken] = useState<string | null>(null);
+    const [turnstileResetSignal, setTurnstileResetSignal] = useState(0);
+    const turnstileRequired = isTurnstileEnabled(import.meta.env.VITE_TURNSTILE_SITE_KEY as string | undefined);
     const [submitting, setSubmitting] = useState(false);
     const [submitSuccess, setSubmitSuccess] = useState<{ msg: string; type: 'success' | 'warn' } | null>(null);
     const [reportedIds, setReportedIds] = useState<Set<string>>(new Set());
@@ -63,6 +68,10 @@ export function ConversarDetailPage() {
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
         if (!conversation || !name.trim() || !body.trim()) return;
+        if (turnstileRequired && !turnstileToken) {
+            setSubmitSuccess({ msg: "Conclua a verificação anti-abuso (Cloudflare Turnstile) antes de publicar.", type: "warn" });
+            return;
+        }
 
         try {
             setSubmitting(true);
@@ -72,7 +81,9 @@ export function ConversarDetailPage() {
                 conversation_id: conversation.id,
                 name: name.trim(),
                 body: body.trim(),
-                honeypot: honeypot
+                honeypot: honeypot,
+                turnstile_token: turnstileToken,
+                turnstile_action: "conversation_comment",
             });
 
             if (result.status === 'published') {
@@ -85,9 +96,16 @@ export function ConversarDetailPage() {
             setName("");
             setBody("");
             setHoneypot("");
+            setTurnstileToken(null);
+            setTurnstileResetSignal((n) => n + 1);
         } catch (err) {
             console.error(err);
-            alert("Falha ao publicar comentário. Tente novamente.");
+            setTurnstileToken(null);
+            setTurnstileResetSignal((n) => n + 1);
+            setSubmitSuccess({
+                msg: err instanceof Error ? err.message : "Falha ao publicar comentário. Tente novamente.",
+                type: "warn",
+            });
         } finally {
             setSubmitting(false);
         }
@@ -254,9 +272,15 @@ export function ConversarDetailPage() {
                                 aria-required="true"
                             />
                         </div>
+                        <TurnstileWidget
+                            onTokenChange={setTurnstileToken}
+                            action="conversation_comment"
+                            actionLabel="publicação de comentário"
+                            resetSignal={turnstileResetSignal}
+                        />
                         <button
                             type="submit"
-                            disabled={submitting}
+                            disabled={submitting || (turnstileRequired && !turnstileToken)}
                             className="mt-2 inline-flex items-center justify-center rounded-lg bg-brand-primary px-6 py-3 font-black uppercase tracking-widest text-white transition-all hover:brightness-110 disabled:opacity-50"
                             aria-busy={submitting}
                         >

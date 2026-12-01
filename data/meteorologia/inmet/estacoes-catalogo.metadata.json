@@ -1,0 +1,39 @@
+{
+  "source": "https://apitempo.inmet.gov.br/estacoes/T",
+  "retrieved_at_utc": "2026-11-26T23:37:45.7339980Z",
+  "http_status": 200,
+  "bytes": 259884,
+  "sha256": "c1cf2e3114bccc864f5a47fcd519cb60c74269f560f94c4ec2c11db7cb8fa223",
+  "selected_stations": [
+    {
+      "CD_ESTACAO": "A609",
+      "DC_NOME": "RESENDE",
+      "CD_SITUACAO": "Operante",
+      "VL_LATITUDE": "-22.45138888",
+      "VL_LONGITUDE": "-44.44499999",
+      "VL_ALTITUDE": "438.83",
+      "CD_OSCAR": "0-2000-0-86874",
+      "CD_WSI": "0-76-0-3304201000000114"
+    },
+    {
+      "CD_ESTACAO": "A626",
+      "DC_NOME": "RIO CLARO",
+      "CD_SITUACAO": "Operante",
+      "VL_LATITUDE": "-22.653579",
+      "VL_LONGITUDE": "-44.040916",
+      "VL_ALTITUDE": "516",
+      "CD_OSCAR": "0-2000-0-84803",
+      "CD_WSI": "0-76-0-3304409000000518"
+    },
+    {
+      "CD_ESTACAO": "A611",
+      "DC_NOME": "VALENCA",
+      "CD_SITUACAO": "Operante",
+      "VL_LATITUDE": "-22.35805555",
+      "VL_LONGITUDE": "-43.69555555",
+      "VL_ALTITUDE": "370",
+      "CD_OSCAR": "0-2000-0-86875",
+      "CD_WSI": "0-76-0-3306107000000111"
+    }
+  ]
+}

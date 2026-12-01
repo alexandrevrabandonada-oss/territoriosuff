@@ -1,0 +1,38 @@
+{
+  "observedOn": "2026-11-29",
+  "counts": {
+    "education": {
+      "listed": 105,
+      "byQuality": {
+        "endereco_nao_conciliado": 94,
+        "cnefe_endereco_historico_2022": 5,
+        "endereco_indisponivel": 6
+      },
+      "withNeighborhood": 74
+    },
+    "assistance": {
+      "listed": 37,
+      "byQuality": {
+        "endereco_nao_conciliado": 37
+      },
+      "withNeighborhood": 2
+    }
+  },
+  "sources": {
+    "education": {
+      "url": "https://www2.voltaredonda.rj.gov.br/sme/mod/unidades/",
+      "kind": "sanitized_factual_extract_not_original_html",
+      "sha256": "b56d56513c79d847541a103fcba03f80bd6b3134de50328d1d75ddc8d132f8c8"
+    },
+    "assistance": {
+      "url": "https://smas.voltaredonda.rj.gov.br/a-secretaria/telefones-das-unidades",
+      "kind": "original_html",
+      "sha256": "71e0ec6b45c6c02b5834367d78e01ee35f884d43883cfecdb45003b6a202603e"
+    },
+    "historical": {
+      "url": "https://ftp.ibge.gov.br/Cadastro_Nacional_de_Enderecos_para_Fins_Estatisticos/Censo_Demografico_2022/Arquivos_CNEFE/CSV/Municipio/33_RJ/3306305_VOLTA_REDONDA.zip",
+      "sha256": "28aa351f06d085143080ae7ecbff11e5ec2cb417f30cb421fe8783bff68a4b58"
+    }
+  },
+  "outputSha256": "77c90c3d2e68fe4dae529eb37d10041ecce12952cfe4c73db9c0f9cabe4a62bb"
+}

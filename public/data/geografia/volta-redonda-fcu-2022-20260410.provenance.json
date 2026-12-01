@@ -1,0 +1,51 @@
+{
+  "dataset": "Favelas e Comunidades Urbanas (FCU), Volta Redonda",
+  "municipalityCode": "3306305",
+  "censusYear": 2022,
+  "polygonEdition": "08/11/2024",
+  "crosswalkEdition": "17/04/2025",
+  "polygonSource": "https://ftp.ibge.gov.br/Censos/Censo_Demografico_2022/Favelas_e_comunidades_urbanas_Resultados_do_universo/arquivos_vetoriais/poligonos_FCUs_shp.zip",
+  "unsectorizedPolygonSource": "https://ftp.ibge.gov.br/Censos/Censo_Demografico_2022/Favelas_e_comunidades_urbanas_Resultados_do_universo/arquivos_vetoriais/FCUs_nao_setorizadas_shp_20260410.zip",
+  "crosswalkSource": "https://ftp.ibge.gov.br/Censos/Censo_Demografico_2022/Favelas_e_comunidades_urbanas_Resultados_do_universo/Anexos/FavelaseComunidadesUrbanas2022Setores_20250417.xlsx",
+  "municipalReferenceSource": "https://apisidra.ibge.gov.br/values/t/9887/n6/3306305/v/9612,9909/p/2022/c3/59993,59998",
+  "originalFiles": {
+    "polygonArchiveSha256": "db65c89c2fd90b67df6d8726a920bb73eaffe59a1cccc7ac963ac4422c5bc2d9",
+    "unsectorizedPolygonArchiveSha256": "40131c9e32d015fc583ba79e0fa1eb18f5b4079a31da6401c2d44ab943aed8e6",
+    "sectorCrosswalkSha256": "209f5ef19ef7b85f9df5171790b650270cd1a3accef5afba6f74603c2b3cbf3c",
+    "sidraResponseSha256": "23493de70d41a857595a02b4b6f044e86a0888f1cea6c1afee2844ae61739c85",
+    "sectorAtlasSourceSha256": "7a4873c865b61b94ee80e4f82035d783727da89a2d2bc3e6d31947cc42a714c8"
+  },
+  "derivedGeoJsonSha256": "cf19320108f741242be5503238e4185a749daf06d9a3e27ee0b854a2edaa09c0",
+  "polygonCount": 147,
+  "distinctFcuCodes": 147,
+  "sectorizedFeatureCount": 59,
+  "unsectorizedFeatureCount": 88,
+  "mappedSectorCount": 101,
+  "unmatchedMappedSectorCount": 0,
+  "residentPopulationFromMappedSectors": 34617,
+  "sidra9887MunicipalReference": {
+    "residentPopulationAll": 34617,
+    "residentPopulationOccupiedPermanentPrivateDwellings": 34613,
+    "dwellingsAll": 13666,
+    "occupiedPermanentPrivateDwellings": 12119
+  },
+  "populationReconcilesToSidra": true,
+  "dwellingsIntegratedByCommunity": false,
+  "sectorHouseholdDenominatorSums": {
+    "waterSource": 6940,
+    "pipedWater": 9866,
+    "sewer": 5268,
+    "waste": 8461
+  },
+  "sectorsWithMissingHouseholdDenominator": {
+    "waterSource": 37,
+    "pipedWater": 19,
+    "sewer": 53,
+    "waste": 26
+  },
+  "dwellingsLimitation": "Sector denominators are incomplete and their available sums do not reconcile to SIDRA 9887. No FCU-level dwelling counts or household rates are published.",
+  "unsectorizedLimitation": "The April 2026 nonsectorized polygons have no sector crosswalk or census aggregates in the obtained files. Population and household values are null, not zero, for these geometries.",
+  "geographyLimitation": "FCU are a distinct IBGE census classification, not administrative neighborhoods. Areas without FCU classification are not evidence of absence of occupation or informality.",
+  "geometryCrsSource": "EPSG:4674 (SIRGAS 2000)",
+  "geometryCrsOutput": "EPSG:4326 (WGS 84 longitude/latitude)"
+}

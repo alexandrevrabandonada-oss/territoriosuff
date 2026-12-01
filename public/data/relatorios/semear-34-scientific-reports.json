@@ -1,0 +1,552 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-01T21:25:12.134Z",
+  "editorialNotice": "Prévia pública explicitamente autorizada (public_preview_authorized). Rascunhos internos (internal_draft) são excluídos automaticamente; nenhum estudo é promovido automaticamente a publicação definitiva.",
+  "reports": [
+    {
+      "schemaVersion": 1,
+      "id": "semear-34-relatorio-a-qualidade-ar",
+      "code": "REL-34-A",
+      "title": "Evolução histórica da qualidade do ar em Volta Redonda (2020–2026)",
+      "editorialStatus": "public_preview_authorized",
+      "epistemicClass": "descriptive_measured",
+      "generatedAt": "2026-12-01T21:25:12.134Z",
+      "scientificQuestion": "Qual é o comportamento histórico de excedências diárias da referência OMS para PM10 e PM2.5 e qual a cobertura efetiva das estações fixas do INEA em Volta Redonda entre 2020 e 2026?",
+      "rationale": "Volta Redonda concentra atividade siderúrgica e tráfego pesado em fundo de vale. A avaliação rigorosa das séries horárias consolidadas do INEA exige reportar excedências juntamente com a taxa de cobertura mensal, evitando lacunas interpretadas como ar limpo.",
+      "sources": [
+        "INEA/RJ — Rede Automática de Monitoramento da Qualidade do Ar (estações fixas em Volta Redonda, 2020–2026).",
+        "Organização Mundial da Saúde (OMS) — Global Air Quality Guidelines (2021): referências de 24h de 45 µg/m³ (PM10) e 15 µg/m³ (PM2.5)."
+      ],
+      "periodAnalyzed": "2020-01 a 2026-09 (séries históricas consolidadas em lote; não representa monitoramento em tempo real)",
+      "methodology": [
+        "Agregação mensal das séries validadas do INEA por estação e poluente (PM10 e PM2.5).",
+        "Contagem de dias com média diária acima das diretrizes OMS 2021 apenas sobre meses com cobertura horária registrada.",
+        "Separação explícita entre meses com cobertura ≥ 75% e meses com lacunas operacionais."
+      ],
+      "parameters": {
+        "whoPm10DailyRefUgM3": 45,
+        "whoPm25DailyRefUgM3": 15,
+        "recommendedCoverageThresholdPct": 75,
+        "stationsEvaluated": 3
+      },
+      "results": [
+        {
+          "id": "A1",
+          "metric": "Estações fixas INEA avaliadas",
+          "value": "3",
+          "unit": "estações",
+          "evidenceRef": "VR - Belmonte; VR - Retiro; VR - Santa Cecília"
+        },
+        {
+          "id": "A2",
+          "metric": "Registros mensais PM10 com cobertura ≥ 75%",
+          "value": "107 / 231",
+          "unit": "estação-mês",
+          "evidenceRef": "src/data/air/attention-episodes-2020-2026.ts"
+        },
+        {
+          "id": "A3",
+          "metric": "Dias acima da referência OMS 2021 para PM10 (45 µg/m³)",
+          "value": "304",
+          "unit": "estação-dias",
+          "evidenceRef": "src/data/air/attention-episodes-2020-2026.ts"
+        },
+        {
+          "id": "A4",
+          "metric": "Registros mensais PM2.5 com cobertura ≥ 75%",
+          "value": "108 / 231",
+          "unit": "estação-mês",
+          "evidenceRef": "src/data/air/attention-episodes-2020-2026.ts"
+        },
+        {
+          "id": "A5",
+          "metric": "Dias acima da referência OMS 2021 para PM2.5 (15 µg/m³)",
+          "value": "466",
+          "unit": "estação-dias",
+          "evidenceRef": "src/data/air/attention-episodes-2020-2026.ts"
+        }
+      ],
+      "limitations": [
+        "Medições pontuais de estações fixas não representam concentração uniforme em todo o município nem exposição individual.",
+        "Meses com cobertura inferior a 75% subestimam contagens absolutas de dias de excedência e não podem ser comparados diretamente a meses completos."
+      ],
+      "counterevidence": [
+        "Reduções aparentes no número de dias de excedência em determinados meses coincidem com quedas de cobertura instrumental ou interrupções de estação."
+      ],
+      "alternativeExplanations": [
+        "Oscilações sazonais de precipitação, estabilidade atmosférica e inversão térmica no inverno alteram fortemente a dispersão de particulados independentemente de mudanças na taxa de emissão."
+      ],
+      "supportedConclusions": [
+        {
+          "statement": "Foram contabilizados 304 estação-dias acima da referência OMS 2021 para PM10 e 466 estação-dias para PM2.5 no acervo consolidado das 3 estações INEA.",
+          "evidenceRefs": [
+            "A1",
+            "A3",
+            "A5"
+          ]
+        },
+        {
+          "statement": "A cobertura ≥ 75% foi atingida em 107 de 231 estação-meses de PM10 e em 108 de 231 estação-meses de PM2.5, confirmando lacunas operacionais relevantes que impedem leitura contínua sem auditoria de cobertura.",
+          "evidenceRefs": [
+            "A2",
+            "A4"
+          ]
+        }
+      ],
+      "bibliographicReferences": [
+        "WHO (2021). WHO Global Air Quality Guidelines: Particulate matter (PM2.5 and PM10), ozone, nitrogen dioxide, sulfur dioxide and carbon monoxide. Geneva.",
+        "INEA/RJ. Relatórios e séries históricas da Rede Automática de Monitoramento da Qualidade do Ar do Estado do Rio de Janeiro."
+      ],
+      "datasetVersions": [
+        {
+          "id": "inea-attention-episodes-2020-2026",
+          "path": "src/data/air/attention-episodes-2020-2026.ts",
+          "versionOrPeriod": "2020–2026",
+          "sha256": "747768c526f0e9e22ade67dd8848de2e84f9dc52e356037902c2468d59ab9d45"
+        }
+      ],
+      "readingLevels": {
+        "public": "Entre 2020 e 2026, as 3 estações oficiais do INEA em Volta Redonda registraram 304 dias acima do limite recomendado pela OMS para poeira grossa (PM10) e 466 dias para partículas finas (PM2.5). Nem todos os meses tiveram medições completas, por isso meses sem dados não significam automaticamente ar limpo.",
+        "technical": "Série histórica INEA (2020–2026) sumarizada por estação-mês com limiares OMS 2021 (45/15 µg/m³) e filtro de completude horária ≥ 75% (107/231 PM10; 108/231 PM2.5).",
+        "methodology": "Agregação estritamente observacional sem imputação de lacunas horárias, preservando separação entre cobertura instrumental e frequência de excedências.",
+        "evidence": "Métricas A1–A5 derivadas diretamente de src/data/air/attention-episodes-2020-2026.ts com hash SHA-256 verificado."
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "semear-34-relatorio-b-internacoes-respiratorias",
+      "code": "REL-34-B",
+      "title": "Evolução das internações respiratórias no SUS em Volta Redonda (2020–2026)",
+      "editorialStatus": "public_preview_authorized",
+      "epistemicClass": "descriptive_measured",
+      "generatedAt": "2026-12-01T21:25:12.134Z",
+      "scientificQuestion": "Como evoluíram as internações hospitalares aprovadas pelo SUS (AIH) por doenças do aparelho respiratório (CID-10 J00–J99) e seus subgrupos em residentes de Volta Redonda entre janeiro de 2020 e setembro de 2026?",
+      "rationale": "A série mensal por município de residência (IBGE 3306305) permite observar sazonalidade e volume assistencial hospitalar do SUS ao longo de 81 meses consecutivos, respeitando supressão de células pequenas e distinção entre registros consolidados e provisórios.",
+      "sources": [
+        "DATASUS TabNet — Sistema de Informações Hospitalares do SUS (SIH/SUS · nrrj.def · residentes em 330630 Volta Redonda).",
+        "IBGE — SIDRA Agregado 6579 e Censo Demográfico 2022 (denominadores populacionais anuais 2020–2026)."
+      ],
+      "periodAnalyzed": "2020-01 a 2026-09 (81/81 meses calendário; 21 meses provisórios)",
+      "methodology": [
+        "Extração mensal por ano/mês de atendimento para residentes em Volta Redonda (excluindo município de internação MUN_MOV).",
+        "Supressão primária (< 5 casos) e complementar por subtotal entre J00–J99 e subgrupos (J12–J18, J40–J44, J45–J46), sem converter ausências em zero.",
+        "Proibição explícita de somar subgrupos sobrepostos com o total do Capítulo X (J00–J99)."
+      ],
+      "parameters": {
+        "municipalityIbge7": "3306305",
+        "smallCellThreshold": 5,
+        "calendarSpanMonths": 81,
+        "provisionalMonthsCount": 21
+      },
+      "results": [
+        {
+          "id": "B1",
+          "metric": "Total de AIH respiratórias (CID-10 J00–J99)",
+          "value": "12069",
+          "unit": "AIH (2020-01..2026-09)",
+          "evidenceRef": "public/data/saude/volta-redonda-saude-coletiva.json"
+        },
+        {
+          "id": "B2",
+          "metric": "Cobertura temporal da série SIH-SUS",
+          "value": "81/81",
+          "unit": "meses calendário",
+          "evidenceRef": "public/data/saude/volta-redonda-saude-coletiva.json"
+        },
+        {
+          "id": "B3",
+          "metric": "Mês de pico observado (J00–J99)",
+          "value": "2025-05 (341 AIH · provisional)",
+          "unit": "AIH/mês",
+          "evidenceRef": "public/data/saude/volta-redonda-saude-coletiva.json"
+        },
+        {
+          "id": "B4",
+          "metric": "Evolução anual J00–J99 (2020 → 2024 consolidados)",
+          "value": "2020: 986, 2021: 1253, 2022: 1703, 2023: 2033, 2024: 2372",
+          "unit": "AIH/ano",
+          "evidenceRef": "public/data/saude/volta-redonda-saude-coletiva.json"
+        },
+        {
+          "id": "B5",
+          "metric": "Células suprimidas (< 5 ou complementar) em subgrupos",
+          "value": "Pneumonia: 1, DPOC: 24, Asma: 23 (1 ausente em Asma)",
+          "unit": "meses",
+          "evidenceRef": "public/data/saude/volta-redonda-saude-coletiva.json"
+        }
+      ],
+      "limitations": [
+        "AIH contabiliza eventos de internação pagos pelo SUS, não indivíduos únicos (um paciente pode ter múltiplas internações) nem atendimentos da rede privada/planos de saúde.",
+        "Os 21 meses de 2025–2026 estão marcados como provisórios por defasagem natural de processamento hospitalar.",
+        "Séries complementares de mortalidade (SIM) e SIH circulatório por faixa etária permanecem indisponíveis por timeout do TabNet nesta extração."
+      ],
+      "counterevidence": [
+        "O menor volume em 2020 (986 AIH) reflete retração de procura hospitalar e redirecionamento de leitos na pandemia de COVID-19, não necessariamente redução da carga real de doenças respiratórias."
+      ],
+      "alternativeExplanations": [
+        "O crescimento entre 2020 e 2024 pode refletir recomposição da oferta hospitalar SUS pós-pandemia, circulação de vírus respiratórios (VSR/influenza), envelhecimento populacional e mudanças de codificação CID-10."
+      ],
+      "supportedConclusions": [
+        {
+          "statement": "Foram registradas 12069 internações SUS por causas respiratórias (J00–J99) de residentes em Volta Redonda ao longo dos 81 meses contínuos (2020-01 a 2026-09), com pico mensal em 2025-05 (341 AIH).",
+          "evidenceRefs": [
+            "B1",
+            "B2",
+            "B3"
+          ]
+        },
+        {
+          "statement": "Entre 2020 e 2024 (anos consolidados), o volume anual de AIH respiratórias aumentou de 986 para 2372, exigindo interpretação cautelosa frente à retomada assistencial pós-2020 e à sazonalidade viral.",
+          "evidenceRefs": [
+            "B4"
+          ]
+        }
+      ],
+      "bibliographicReferences": [
+        "Brasil. Ministério da Saúde. DATASUS — Sistema de Informações Hospitalares do SUS (SIH/SUS), Notas Técnicas TabNet.",
+        "IBGE (2022). Censo Demográfico 2022 e Estimativas de População (SIDRA Agregado 6579)."
+      ],
+      "datasetVersions": [
+        {
+          "id": "volta-redonda-saude-coletiva",
+          "path": "public/data/saude/volta-redonda-saude-coletiva.json",
+          "versionOrPeriod": "2020-01..2026-09 (81m)",
+          "sha256": "de934b08df771b768727f47faf2022dc1f1ff042af73dbe435ba9fcc27e2a31f"
+        }
+      ],
+      "readingLevels": {
+        "public": "Entre janeiro de 2020 e setembro de 2026, residentes de Volta Redonda somaram 12069 internações no SUS por doenças respiratórias, com pico em 2025-05 (341 internações). Esses números representam internações aprovadas pelo SUS (não pessoas únicas nem planos privados) e meses recentes ainda podem ser atualizados.",
+        "technical": "Série mensal contínua SIH-SUS (81/81 meses, 0 lacunas calendário, 21 provisórios) para IBGE 3306305, com supressão primária e complementar aplicada e auditada (0 vazamentos).",
+        "methodology": "Base por residência (nrrj.def), separando diagnóstico principal J00–J99 dos subgrupos não aditivos J12–J18, J40–J44 e J45–J46.",
+        "evidence": "Métricas B1–B5 extraídas de public/data/saude/volta-redonda-saude-coletiva.json com auditoria de privacidade aprovada."
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "semear-34-relatorio-c-desigualdades-territoriais",
+      "code": "REL-34-C",
+      "title": "Desigualdades territoriais de infraestrutura, saneamento e renda em Volta Redonda (Censo 2022)",
+      "editorialStatus": "public_preview_authorized",
+      "epistemicClass": "descriptive_measured",
+      "generatedAt": "2026-12-01T21:25:12.134Z",
+      "scientificQuestion": "Quais disparidades mensuráveis de renda mediana, saneamento, arborização viária e cobertura de monitoramento ambiental existem entre os 58 bairros oficiais de Volta Redonda segundo o Censo IBGE 2022?",
+      "rationale": "A análise territorial desagregada por bairro expõe desigualdades estruturais ocultadas por médias municipais, orientando prioridades de infraestrutura e expansão do monitoramento ambiental sem recorrer a índices compostos arbitrários.",
+      "sources": [
+        "IBGE — Censo Demográfico 2022 (Agregados por Setores e Bairros de Volta Redonda — 58 bairros).",
+        "INEA/RJ — Localização das estações fixas oficiais de monitoramento da qualidade do ar."
+      ],
+      "periodAnalyzed": "Retrato censitário de 2022 (IBGE) + rede fixa INEA vigente em 2026",
+      "methodology": [
+        "Cálculo de proporções com denominadores específicos por universo (domicílios para água/esgoto/lixo; moradores avaliados no entorno para arborização/pavimentação).",
+        "Preservação da renda nominal mediana mensal como estatística não aditiva (proibido somar ou tirar média simples de medianas).",
+        "Identificação objetiva de bairros sem estação fixa oficial INEA sem criar rankings compostos."
+      ],
+      "parameters": {
+        "neighborhoodsEvaluated": 58,
+        "sewerAttentionThresholdPct": 90,
+        "noTreesAttentionThresholdPct": 40
+      },
+      "results": [
+        {
+          "id": "C1",
+          "metric": "Bairros oficiais avaliados (IBGE 2022)",
+          "value": "58",
+          "unit": "bairros",
+          "evidenceRef": "src/data/volta-redonda-atlas-integrado-2022.json"
+        },
+        {
+          "id": "C2",
+          "metric": "Amplitude da renda nominal mediana mensal entre bairros",
+          "value": "R$ 1212 (Belo Horizonte) a R$ 6000 (Jardim Suíça)",
+          "unit": "BRL/mês (não aditiva)",
+          "evidenceRef": "src/data/volta-redonda-atlas-integrado-2022.json"
+        },
+        {
+          "id": "C3",
+          "metric": "Bairros com esgoto em rede geral < 90%",
+          "value": "8 / 58",
+          "unit": "bairros",
+          "evidenceRef": "src/data/volta-redonda-atlas-integrado-2022.json"
+        },
+        {
+          "id": "C4",
+          "metric": "Bairros com ≥ 40% de moradores em vias sem arborização na face",
+          "value": "31 / 58",
+          "unit": "bairros",
+          "evidenceRef": "src/data/volta-redonda-atlas-integrado-2022.json"
+        },
+        {
+          "id": "C5",
+          "metric": "Cobertura territorial de estações fixas INEA",
+          "value": "3 com estação / 55 sem estação fixa",
+          "unit": "bairros",
+          "evidenceRef": "src/data/volta-redonda-atlas-integrado-2022.json"
+        }
+      ],
+      "limitations": [
+        "O Censo 2022 é um retrato transversal e não capta transformações urbanas ou socioeconômicas ocorridas entre 2023 e 2026.",
+        "Arborização na face do logradouro (v05200_v05230) não mede cobertura vegetal total de parques ou áreas verdes internas.",
+        "Dados municipais de saúde (SIH-SUS) não podem ser atribuídos aos bairros listados."
+      ],
+      "counterevidence": [
+        "Bairros sem estação fixa INEA podem estar a curta distância de uma estação vizinha; a ausência administrativa no bairro não implica automaticamente ausência total de informação regional."
+      ],
+      "alternativeExplanations": [
+        "Diferenças de infraestrutura refletem a história de ocupação urbana, topografia e consolidação imobiliária de cada bairro, não um fator ambiental isolado."
+      ],
+      "supportedConclusions": [
+        {
+          "statement": "Há forte heterogeneidade socioeconômica entre os 58 bairros de Volta Redonda, com rendimento nominal mediano variando de R$ 1212 (Belo Horizonte) a R$ 6000 (Jardim Suíça).",
+          "evidenceRefs": [
+            "C1",
+            "C2"
+          ]
+        },
+        {
+          "statement": "Lacunas de saneamento (< 90% em 8 bairros), déficit de arborização viária (≥ 40% sem árvores em 31 bairros) e concentração das estações fixas INEA em apenas 3 bairros justificam expansão direcionada de monitoramento e infraestrutura.",
+          "evidenceRefs": [
+            "C3",
+            "C4",
+            "C5"
+          ]
+        }
+      ],
+      "bibliographicReferences": [
+        "IBGE (2024). Censo Demográfico 2022: Características Urbanísticas do Entorno dos Domicílios e Agregados por Setores Censitários."
+      ],
+      "datasetVersions": [
+        {
+          "id": "volta-redonda-atlas-integrado-2022",
+          "path": "src/data/volta-redonda-atlas-integrado-2022.json",
+          "versionOrPeriod": "Censo 2022 (58 bairros)",
+          "sha256": "7a4873c865b61b94ee80e4f82035d783727da89a2d2bc3e6d31947cc42a714c8"
+        }
+      ],
+      "readingLevels": {
+        "public": "Nos 58 bairros de Volta Redonda, a renda mediana varia de R$ 1212 (Belo Horizonte) até R$ 6000 (Jardim Suíça). Além disso, 8 bairros têm menos de 90% de esgoto em rede geral, 31 bairros têm 40% ou mais dos moradores em ruas sem árvores e 55 bairros não possuem estação fixa do INEA.",
+        "technical": "Análise descritiva sobre os 58 bairros do Censo IBGE 2022 preservando denominadores distintos (domicílios vs moradores) e não-aditividade de medianas.",
+        "methodology": "Perfis descritivos sem criação de índice composto arbitrário nem atribuição ecológica de desfechos municipais de saúde.",
+        "evidence": "Métricas C1–C5 calculadas sobre src/data/volta-redonda-atlas-integrado-2022.json."
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "semear-34-relatorio-d-rede-assistencial-cnes",
+      "code": "REL-34-D",
+      "title": "Distribuição territorial da rede assistencial (CNES/MS) em Volta Redonda e suas limitações",
+      "editorialStatus": "public_preview_authorized",
+      "epistemicClass": "descriptive_measured",
+      "generatedAt": "2026-12-01T21:25:12.134Z",
+      "scientificQuestion": "Como se compõe a rede de estabelecimentos de saúde cadastrados no CNES em Volta Redonda segundo natureza jurídica, situação cadastral, vínculo SUS e correspondência territorial com os bairros do IBGE 2022?",
+      "rationale": "Contagens brutas do CNES misturam consultórios privados isolados com unidades públicas do SUS e estabelecimentos desabilitados. A revisão metodológica da SEMEAR 3.4 separa natureza jurídica, status cadastral e tipo de unidade para evitar leituras distorcidas da capacidade assistencial.",
+      "sources": [
+        "Ministério da Saúde — API Dados Abertos CNES (/cnes/estabelecimentos?codigo_municipio=330630).",
+        "IBGE — Malha nominal dos 58 bairros oficiais do Censo Demográfico 2022."
+      ],
+      "periodAnalyzed": "Extração cadastral CNES em 2026-12-01",
+      "methodology": [
+        "Classificação por natureza jurídica CONCLA/IBGE (1xxx Administração Pública, 2xxx Empresarial Privada, 3xxx Sem Fins Lucrativos, 4xxx Pessoa Física).",
+        "Separação entre estabelecimentos ativos e desabilitados (codigo_motivo_desabilitacao_estabelecimento).",
+        "Isolamento explícito dos consultórios isolados (tipo 22) frente à rede coletiva (UBS/UBSF, hospitais, UPA/PS).",
+        "Auditoria de georreferenciamento e taxa de correspondência nominal exata com os 58 bairros IBGE 2022."
+      ],
+      "parameters": {
+        "municipalityCode6": "330630",
+        "cnesSchemaVersion": 2
+      },
+      "results": [
+        {
+          "id": "D1",
+          "metric": "Total cadastrado no CNES (ativos vs desabilitados)",
+          "value": "1227 (1119 ativos; 108 desabilitados)",
+          "unit": "estabelecimentos",
+          "evidenceRef": "public/data/saude/volta-redonda-cnes-estrutura.json"
+        },
+        {
+          "id": "D2",
+          "metric": "Natureza jurídica CONCLA/IBGE",
+          "value": "Pública: 115, Empresarial privada: 732, Sem fins lucrativos: 18, Pessoa física: 362",
+          "unit": "estabelecimentos",
+          "evidenceRef": "public/data/saude/volta-redonda-cnes-estrutura.json"
+        },
+        {
+          "id": "D3",
+          "metric": "Consultórios isolados (tipo 22) vs demais estabelecimentos",
+          "value": "814 consultórios isolados (66.3%) vs 413 demais",
+          "unit": "estabelecimentos",
+          "evidenceRef": "public/data/saude/volta-redonda-cnes-estrutura.json"
+        },
+        {
+          "id": "D4",
+          "metric": "Rede coletiva e vínculo SUS declarado",
+          "value": "Pública: 115; Privada/filantrópica com SUS/hosp.: 51; UBS/Postos: 52; Hospitais: 19; UPA/PS: 3",
+          "unit": "unidades",
+          "evidenceRef": "public/data/saude/volta-redonda-cnes-estrutura.json"
+        },
+        {
+          "id": "D5",
+          "metric": "Qualidade territorial (georreferenciamento e match IBGE 2022)",
+          "value": "Coordenadas: 97.2% (1193/1227); Match nominal exato IBGE: 83.5% (1025/1227)",
+          "unit": "%",
+          "evidenceRef": "public/data/saude/volta-redonda-cnes-estrutura.json"
+        }
+      ],
+      "limitations": [
+        "A quantidade de estabelecimentos cadastrados no CNES não mede capacidade assistencial efetiva, número de leitos operacionais, taxa de ocupação, equipe médica ou tempo de espera.",
+        "Consultórios isolados (tipo 22) correspondem a 814 de 1227 registros (66.3%) e predominantemente representam consultórios privados individuais sem vínculo SUS.",
+        "Correspondência territorial nominal com os 58 bairros oficiais do Censo IBGE 2022: 1025/1227 (83.5%) coincidem exatamente; demais registros apresentam abreviações, grafias divergentes ou bairro não informado.",
+        "Georreferenciamento: 1193/1227 (97.2%) possuem coordenadas numéricas no cadastro, sujeitas a imprecisão cadastral.",
+        "Quantitativo detalhado de leitos SUS/não-SUS por especialidade não consta no endpoint /cnes/estabelecimentos; requer integração complementar futura de tabela de leitos CNES."
+      ],
+      "counterevidence": [
+        "Unidades privadas sem vínculo SUS (1.061 registros) compõem a maioria absoluta do cadastro CNES, mas não representam oferta pública universal."
+      ],
+      "alternativeExplanations": [
+        "A concentração de estabelecimentos em bairros centrais reflete economias de aglomeração médica e infraestrutura viária, não necessariamente maior necessidade epidemiológica nesses bairros."
+      ],
+      "supportedConclusions": [
+        {
+          "statement": "Dos 1227 estabelecimentos cadastrados no CNES em Volta Redonda, 814 (66.3%) são consultórios isolados e 108 constam desabilitados; apenas 115 pertencem à administração pública e 51 são entidades privadas/filantrópicas com atendimento SUS/hospitalar declarado.",
+          "evidenceRefs": [
+            "D1",
+            "D2",
+            "D3",
+            "D4"
+          ]
+        },
+        {
+          "statement": "Embora 97.2% possuam coordenadas no cadastro, 16.5% apresentam grafia de bairro divergente da malha oficial IBGE 2022, e o endpoint de estabelecimentos não informa número de leitos operacionais.",
+          "evidenceRefs": [
+            "D5"
+          ]
+        }
+      ],
+      "bibliographicReferences": [
+        "Brasil. Ministério da Saúde. Cadastro Nacional de Estabelecimentos de Saúde (CNES) — API Dados Abertos do SUS.",
+        "CONCLA/IBGE. Tabela de Natureza Jurídica (Resolução CONCLA)."
+      ],
+      "datasetVersions": [
+        {
+          "id": "volta-redonda-cnes-estrutura",
+          "path": "public/data/saude/volta-redonda-cnes-estrutura.json",
+          "versionOrPeriod": "schema v2 (2026-12-01)",
+          "sha256": "6c443ec143671d62e4f94105cac5410fdfaf68a4899b2d56fdbc4efe45e39673"
+        }
+      ],
+      "readingLevels": {
+        "public": "Volta Redonda tem 1227 registros no cadastro oficial de saúde (CNES), mas a grande maioria (814) são consultórios particulares isolados e 108 estão desabilitados. A rede pública soma 115 unidades (incluindo 52 UBS/postos e 3 UPA/pronto-socorros), complementada por 51 unidades privadas/filantrópicas com atendimento SUS/hospitalar. Quantidade de prédios não mede número de leitos nem tempo de espera.",
+        "technical": "Revisão CNES/MS v2 (IBGE 330630) estratificada por natureza jurídica CONCLA, situação cadastral, tipo de unidade, indicadores de serviços (14 centros cirúrgicos, 4 obstétricos, 9 neonatais) e auditoria de correspondência territorial IBGE (83.5%).",
+        "methodology": "Paginação integral da API Dados Abertos CNES com hash SHA-256 por página e reconciliação nominal contra os 58 bairros oficiais do Censo 2022.",
+        "evidence": "Métricas D1–D5 derivadas diretamente de public/data/saude/volta-redonda-cnes-estrutura.json."
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "semear-34-relatorio-e-exploratorio-ambiente-saude",
+      "code": "REL-34-E",
+      "title": "Análise ecológica exploratória: PM10 (Estação VR - Belmonte/INEA) × internações respiratórias SUS (2020–2026)",
+      "editorialStatus": "public_preview_authorized",
+      "epistemicClass": "exploratory_ecological",
+      "generatedAt": "2026-12-01T21:25:12.134Z",
+      "scientificQuestion": "Existe covariância mensal exploratória entre dias de excedência OMS de PM10 na estação VR - Belmonte (INEA, ID 69) e internações hospitalares SUS por causas respiratórias (J00–J99) em Volta Redonda após controle de cobertura (≥ 75%), defasagens (0–3m), múltiplas comparações (Bonferroni) e tamanho amostral efetivo ajustado por autocorrelação?",
+      "rationale": "Cruzamento ecológico de geração de hipóteses autorizado pelo contrato de compatibilidade 3.3/4.0 apenas no nível mensal municipal, com explicitação obrigatória de sazonalidade, autocorrelação lag-1 (fórmula de Bartlett/Quenouille para n_eff) e confundidores.",
+      "sources": [
+        "INEA/RJ — Estação VR - Belmonte (69), PM10 mensal 2020–2026.",
+        "DATASUS TabNet — SIH/SUS internações respiratórias J00–J99 de residentes em Volta Redonda (2020–2026)."
+      ],
+      "periodAnalyzed": "Meses pareados válidos entre 2020-01 e 2026-09 (cobertura ambiental ≥ 75%)",
+      "methodology": [
+        "Correlação de Spearman mensal nas defasagens t−0 a t−3 meses, descartando meses com cobertura ambiental < 75% ou suprimidos/ausentes (sem converter para zero).",
+        "Ajuste de múltiplas comparações de Bonferroni (α = 0,05 / 4 = 0,0125).",
+        "Diagnóstico de autocorrelação lag-1 nas duas séries e cálculo do tamanho amostral efetivo n_eff = n * (1 - r1_x*r1_y)/(1 + r1_x*r1_y) para quantificar inflação de significância."
+      ],
+      "parameters": {
+        "stationId": "69",
+        "stationName": "VR - Belmonte",
+        "pollutant": "PM10",
+        "minCoveragePct": 75,
+        "bonferroniAlpha": 0.0125,
+        "nEffLag0": 14.7
+      },
+      "results": [
+        {
+          "id": "E1",
+          "metric": "Lag 0 mês (pareamento contemporâneo)",
+          "value": "n=36, ρ=0.306, p ingênuo=0.0609",
+          "unit": "Spearman ρ",
+          "evidenceRef": "runIntegratedEnvironmentHealthAnalysis"
+        },
+        {
+          "id": "E2",
+          "metric": "Lag 1 mês (ambiente t−1 → saúde t)",
+          "value": "n=36, ρ=0.195, p ingênuo=0.2463",
+          "unit": "Spearman ρ",
+          "evidenceRef": "runIntegratedEnvironmentHealthAnalysis"
+        },
+        {
+          "id": "E3",
+          "metric": "Autocorrelação lag-1 e tamanho amostral efetivo (n_eff)",
+          "value": "Saúde r1=0.776; Ambiente r1=0.543; n_eff(lag 0)=14.7 de 36",
+          "unit": "r1 / meses efetivos",
+          "evidenceRef": "Bartlett/Quenouille n_eff"
+        },
+        {
+          "id": "E4",
+          "metric": "Critério exploratório Bonferroni (α ≤ 0,0125 em lags 0–3)",
+          "value": "Nenhuma defasagem atingiu p ≤ 0,0125",
+          "unit": "booleano exploratório",
+          "evidenceRef": "bonferroni(4)"
+        }
+      ],
+      "limitations": [
+        "Análise ecológica estritamente exploratória sobre contagens municipais de AIH e estação pontual do INEA. Não demonstra causalidade, não representa exposição individual e nunca substitui valores suprimidos ou ausentes por zero.",
+        "A autocorrelação lag-1 reduz o tamanho amostral efetivo de 36 para ~14.7 meses independentes equivalentes, tornando p-valores ingênuos excessivamente otimistas.",
+        "Série mensal não capta picos agudos de 24h–72h nem controla individualmente idade, tabagismo ou circulação viral."
+      ],
+      "counterevidence": [
+        "Autocorrelação lag-1 nas séries (saúde r1=0.776, ambiente r1=0.543) reduz n_eff para 14.7 e pode inflar a significância aparente de correlações brutas de Spearman."
+      ],
+      "alternativeExplanations": [
+        "Coincidência sazonal: meses secos de outono/inverno elevam simultaneamente material particulado e infecções virais respiratórias.",
+        "Autocorrelação temporal (lag-1) nas duas séries pode inflar correlações de Spearman não ajustadas por séries temporais.",
+        "Testar múltiplas defasagens (0 a 3 meses) aumenta a probabilidade de falsos positivos, exigindo ajuste de Bonferroni (α = 0,0125)."
+      ],
+      "supportedConclusions": [
+        {
+          "statement": "O cruzamento mensal exploratório entre PM10 (VR - Belmonte, ID 69) e AIH respiratórias (J00–J99) produziu n=36 meses válidos (n_eff≈14.7) em lag 0 (ρ=0.306) e n=36 em lag 1 (ρ=0.195), servindo exclusivamente como sinal exploratório para estudos de séries temporais ajustados por clima e vírus — jamais como prova causal.",
+          "evidenceRefs": [
+            "E1",
+            "E2",
+            "E3",
+            "E4"
+          ]
+        }
+      ],
+      "bibliographicReferences": [
+        "WHO (2021). WHO Global Air Quality Guidelines.",
+        "Bhaskaran K. et al. (2013). Time series regression studies in environmental epidemiology. International Journal of Epidemiology, 42(4), 1187–1195.",
+        "Pyper B. J. & Peterman R. M. (1998). Comparison of methods to account for autocorrelation in correlation analyses of fish data. Can. J. Fish. Aquat. Sci., 55(9), 2127–2140."
+      ],
+      "datasetVersions": [
+        {
+          "id": "inea-attention-episodes-2020-2026",
+          "path": "src/data/air/attention-episodes-2020-2026.ts",
+          "versionOrPeriod": "2020–2026",
+          "sha256": "747768c526f0e9e22ade67dd8848de2e84f9dc52e356037902c2468d59ab9d45"
+        },
+        {
+          "id": "volta-redonda-saude-coletiva",
+          "path": "public/data/saude/volta-redonda-saude-coletiva.json",
+          "versionOrPeriod": "2020-01..2026-09 (81m)",
+          "sha256": "de934b08df771b768727f47faf2022dc1f1ff042af73dbe435ba9fcc27e2a31f"
+        }
+      ],
+      "readingLevels": {
+        "public": "Este estudo exploratório verifica se meses com mais dias de poeira grossa (PM10) na estação VR - Belmonte coincidem com meses de mais internações respiratórias no SUS em Volta Redonda. Mesmo quando há coincidência numérica (lag 0: ρ=0.306, n=36 meses, n_eff≈14.7), isso não prova causa e efeito, pois o inverno seco aumenta ao mesmo tempo a poluição e viroses como gripe e bronquiolite.",
+        "technical": "Associação ecológica mensal exploratória Spearman (VR - Belmonte ID 69, lags 0–3, cobertura ≥ 75%, Bonferroni α=0,0125) com diagnóstico de autocorrelação lag-1 e tamanho amostral efetivo (n_eff≈14.7).",
+        "methodology": "Alinhamento mensal estrito com exclusão de lacunas ambientais (< 75%) e células suprimidas; avaliação de inflação de erro tipo I via n_eff de Bartlett/Quenouille.",
+        "evidence": "Métricas E1–E4 computadas pelo motor runIntegratedEnvironmentHealthAnalysis da SEMEAR 4.0."
+      }
+    }
+  ]
+}
