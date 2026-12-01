@@ -23,15 +23,15 @@ export function RadarConfidenceSnapshot({
 }: RadarConfidenceSnapshotProps) {
   const releaseMetadata = useRadarReleaseMetadata();
   const hasStationMetadata = stationMetadata.length > 0;
-  const totalStations = stationMetadata.length || summary.totalStations || 0;
+  const totalStations = stationMetadata.length || summary.totalStations;
   const activeStations = stationMetadata.filter((item) => item.active).length;
   const explicitWindowStations = stationMetadata.filter((item) => !item.operation_window.is_inferred).length;
   const inferredWindowStations = stationMetadata.filter((item) => item.operation_window.is_inferred).length;
-  const methodologyVersion = releaseMetadata.methodologyVersion || stationMetadata[0]?.provenance.methodology_version || "2026-06-16";
+  const methodologyVersion = releaseMetadata.methodologyVersion || stationMetadata[0]?.provenance.methodology_version || "não informada";
   const latestMeasuredAt = formatDate(summary.latest_measured_at);
   const latestIngestedAt = formatDate(summary.latest_ingested_at);
-  const sourceSystem = summary.source_system || "CKAN_XLSX";
-  const freshnessLabel = summary.data_freshness_label || "Última base pública disponível";
+  const sourceSystem = summary.source_system || "Origem não informada";
+  const freshnessLabel = summary.data_freshness_label || "Atualização não informada";
 
   return (
     <div className="rounded-[2rem] border border-slate-200 bg-[linear-gradient(180deg,#ffffff,#f8fafc)] p-5 shadow-[0_18px_40px_-34px_rgba(15,23,42,0.35)]">
@@ -91,8 +91,8 @@ export function RadarConfidenceSnapshot({
           <div className="text-[10px] font-black uppercase tracking-[0.16em] text-sky-700">Recorte observável</div>
           <div className="mt-2 text-sm font-black text-sky-950">
             {hasStationMetadata
-              ? `${activeStations || totalStations || "--"} estações ativas`
-              : totalStations
+              ? `${activeStations} estações ativas`
+              : Number.isFinite(totalStations)
                 ? `${totalStations} estações na base pública`
                 : "recorte de estações indisponível"}
           </div>

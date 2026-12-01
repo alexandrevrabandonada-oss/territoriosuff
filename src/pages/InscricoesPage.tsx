@@ -147,7 +147,7 @@ export function InscricoesPage() {
             </label>
             <input
               id="registration-name"
-              className="w-full rounded-lg border-2 border-border-subtle bg-white px-4 py-3 text-base text-text-primary transition-colors placeholder:text-text-secondary/60 focus:border-brand-primary focus:outline-none focus:ring-2 focus:ring-brand-primary/20"
+              className="w-full rounded-lg border-2 border-border-subtle bg-white px-4 py-3 text-base text-text-primary transition-colors placeholder:text-text-secondary focus:border-brand-primary focus:outline-none focus:ring-2 focus:ring-brand-primary/20"
               onChange={(e) => setForm((prev) => ({ ...prev, name: e.target.value }))}
               required
               type="text"
@@ -165,7 +165,7 @@ export function InscricoesPage() {
             </label>
             <input
               id="registration-email"
-              className="w-full rounded-lg border-2 border-border-subtle bg-white px-4 py-3 text-base text-text-primary transition-colors placeholder:text-text-secondary/60 focus:border-brand-primary focus:outline-none focus:ring-2 focus:ring-brand-primary/20"
+              className="w-full rounded-lg border-2 border-border-subtle bg-white px-4 py-3 text-base text-text-primary transition-colors placeholder:text-text-secondary focus:border-brand-primary focus:outline-none focus:ring-2 focus:ring-brand-primary/20"
               onChange={(e) => setForm((prev) => ({ ...prev, email: e.target.value }))}
               required
               type="email"
@@ -183,7 +183,7 @@ export function InscricoesPage() {
             </label>
             <input
               id="registration-whatsapp"
-              className="w-full rounded-lg border-2 border-border-subtle bg-white px-4 py-3 text-base text-text-primary transition-colors placeholder:text-text-secondary/60 focus:border-brand-primary focus:outline-none focus:ring-2 focus:ring-brand-primary/20"
+              className="w-full rounded-lg border-2 border-border-subtle bg-white px-4 py-3 text-base text-text-primary transition-colors placeholder:text-text-secondary focus:border-brand-primary focus:outline-none focus:ring-2 focus:ring-brand-primary/20"
               onChange={(e) => setForm((prev) => ({ ...prev, whatsapp: e.target.value }))}
               required
               type="tel"
@@ -201,7 +201,7 @@ export function InscricoesPage() {
             </label>
             <input
               id="registration-bairro"
-              className="w-full rounded-lg border-2 border-border-subtle bg-white px-4 py-3 text-base text-text-primary transition-colors placeholder:text-text-secondary/60 focus:border-brand-primary focus:outline-none focus:ring-2 focus:ring-brand-primary/20"
+              className="w-full rounded-lg border-2 border-border-subtle bg-white px-4 py-3 text-base text-text-primary transition-colors placeholder:text-text-secondary focus:border-brand-primary focus:outline-none focus:ring-2 focus:ring-brand-primary/20"
               onChange={(e) => setForm((prev) => ({ ...prev, bairro: e.target.value }))}
               required
               type="text"

@@ -71,20 +71,10 @@ const PUBLIC_SOURCES = [
     detail: "Base oficial declarada como extração semestral da plataforma Ambiente+, usada como referência pública atual."
   },
   {
-    label: "Literatura e relatórios históricos",
-    href: "/reports/estado-da-nacao-radar-inea-fontes-historicas-metodologia-20260610.md",
-    detail: "Registro de artigos, relatórios INEA citados e trilhas que podem orientar novas coletas sem publicar dado não auditado."
-  },
-  {
     label: "Dados abertos do portal",
     href: getAirPublicDataPath("manifest.json"),
     detail: "Manifesto local dos CSVs publicados pelo SEMEAR."
   },
-  {
-    label: "Relatório técnico desta rodada",
-    href: "/reports/estado-da-nacao-radar-inea-organizacao-pesquisa-historica-20260610.md",
-    detail: "Síntese de fontes, lacunas e roteiro seguro de scraping."
-  }
 ];
 
 export function RadarHistoricalResearchPanel() {

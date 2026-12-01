@@ -1,0 +1,17 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {publicMonthlyRows,monthlyPublication,consecutiveMonths,reportedCount,reportedCoverage} from '../src/lib/transparencyPublication.ts';
+const now=Date.parse('2026-11-25T22:00:00Z');
+const row=(month_key,extra={})=>({month_key,status:'published',public_version_confirmed:true,activities_review_confirmed:true,privacy_review_confirmed:true,published_at:'2026-11-01T00:00:00Z',...extra});
+test('canonical authorized reports only; draft July/August, absent September',()=>assert.deepEqual(publicMonthlyRows([row('2026-04'),row('2026-05'),row('2026-06'),row('2026-07',{status:'draft'}),row('2026-08',{status:'draft'})],now).map(r=>r.month_key),['2026-06','2026-05','2026-04']));
+test('every review gate is mandatory',()=>{for(const k of ['public_version_confirmed','activities_review_confirmed','privacy_review_confirmed'])for(const v of [false,null,undefined,'true'])assert.equal(publicMonthlyRows([row('2026-06',{[k]:v})],now).length,0)});
+test('archived report never selected',()=>assert.equal(publicMonthlyRows([row('2026-06',{status:'archived'})],now).length,0));
+test('future, missing or invalid publication date',()=>{for(const published_at of [null,undefined,'invalid','2026-12-01T00:00:00Z'])assert.equal(publicMonthlyRows([row('2026-06',{published_at})],now).length,0)});
+test('duplicate month fails closed, including conflicting draft',()=>assert.deepEqual(publicMonthlyRows([row('2026-06'),row('2026-06',{status:'draft'}),row('2026-05')],now).map(r=>r.month_key),['2026-05']));
+test('malformed month excluded',()=>{for(const m of [null,'2026-00','2026-13','2026-1','2026-01-01'])assert.equal(publicMonthlyRows([row(m)],now).length,0)});
+test('loading/error/empty are distinct, no synthetic fallback',()=>{assert.deepEqual(monthlyPublication({status:'loading'},now),{state:'loading',reports:[]});assert.deepEqual(monthlyPublication({status:'rejected'},now),{state:'unavailable',reports:[]});assert.deepEqual(monthlyPublication({status:'fulfilled',value:[]},now),{state:'empty',reports:[]})});
+test('invalid response does not masquerade as empty',()=>{assert.deepEqual(monthlyPublication({status:'fulfilled',value:[row('2026-06',{status:'draft'})]},now),{state:'unavailable',reports:[]});assert.deepEqual(monthlyPublication({status:'fulfilled',value:null},now),{state:'unavailable',reports:[]})});
+test('sort does not mutate caller',()=>{const rows=[row('2026-04'),row('2026-06')];publicMonthlyRows(rows,now);assert.equal(rows[0].month_key,'2026-04')});
+test('consecutive month including December/January, no comparison across gap',()=>{assert.equal(consecutiveMonths('2026-06','2026-05'),true);assert.equal(consecutiveMonths('2027-01','2026-12'),true);assert.equal(consecutiveMonths('2026-07','2026-05'),false);assert.equal(consecutiveMonths('2026-05','2026-05'),false)});
+test('zero is real, null/blank/negative/fraction/boolean not counts',()=>{assert.equal(reportedCount(0),0);assert.equal(reportedCount('0'),0);assert.equal(reportedCount('123'),123);for(const v of [null,undefined,'',' ',true,-1,2.5,NaN,Infinity])assert.equal(reportedCount(v),null)});
+test('coverage unknown versus actual zero and numeric strings',()=>{assert.equal(reportedCoverage('96.7','reported',null),96.7);assert.equal(reportedCoverage(0,'reported',4),0);assert.equal(reportedCoverage(0,'unconfirmed',0),null);assert.equal(reportedCoverage(100,'reported',0),null);for(const v of [null,'',NaN,101,-1,true])assert.equal(reportedCoverage(v,'reported',4),null)});

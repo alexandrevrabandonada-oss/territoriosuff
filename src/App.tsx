@@ -58,6 +58,7 @@ const IneaRadarPage = lazy(() => import("./pages/air/IneaRadarPage").then((m) =>
 const IneaStationPage = lazy(() => import("./pages/air/IneaStationPage").then((m) => ({ default: m.IneaStationPage })));
 const IneaAnalyticsPage = lazy(() => import("./pages/air/IneaAnalyticsPage").then((m) => ({ default: m.IneaAnalyticsPage })));
 const IneaMethodologyPage = lazy(() => import("./pages/air/IneaMethodologyPage").then((m) => ({ default: m.IneaMethodologyPage })));
+const ScientificInvestigationPage = lazy(() => import("./pages/ScientificInvestigationPage").then((m) => ({ default: m.ScientificInvestigationPage })));
 
 export default function App() {
   return (
@@ -83,6 +84,7 @@ export default function App() {
                   <Route path="/qualidade-ar/inea" element={<IneaRadarPage />} />
                   <Route path="/qualidade-ar/inea/analises" element={<IneaAnalyticsPage />} />
                   <Route path="/qualidade-ar/inea/metodologia" element={<IneaMethodologyPage />} />
+                  <Route path="/investigacao" element={<ScientificInvestigationPage />} />
                   <Route path="/qualidade-ar/inea/estacoes/:stationId" element={<IneaStationPage />} />
                   <Route path="/agenda" element={<AgendaPage />} />
                   <Route path="/agenda/:eventId" element={<AgendaDetailPage />} />

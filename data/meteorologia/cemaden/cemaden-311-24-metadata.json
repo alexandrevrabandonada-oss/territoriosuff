@@ -1,0 +1,9 @@
+{
+  "source": "https://resources.cemaden.gov.br/dados/311_24.json",
+  "retrieved_at_utc": "2026-11-26T23:45:40.1648109Z",
+  "http_status": 200,
+  "content_type": "application/json",
+  "bytes": 2239553,
+  "sha256": "9e4c04b9a9285772e9f4aa880bd19f381277db3a2dcf040c624afc0ca72b231c",
+  "prefix": "estacoes([{\"atualizado\":\"2026-11-26 23:44:41 UTC\",\"estacao\":[{\"acumulado\":0.0,\"cidade\":\"BARREIROS\",\"codestacao\":\"260140901A\",\"codibge\":2601409,\"idestacao\":2983,"
+}

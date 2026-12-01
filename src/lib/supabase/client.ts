@@ -19,3 +19,11 @@ export function assertSupabase() {
   }
   return supabase;
 }
+
+let anonymousReader: ReturnType<typeof createClient> | undefined;
+
+export function assertAnonymousSupabase() {
+  if (!url || !anon) throw new Error("Integração Supabase não configurada.");
+  anonymousReader ??= createClient(url, anon, { accessToken: async () => null });
+  return anonymousReader;
+}

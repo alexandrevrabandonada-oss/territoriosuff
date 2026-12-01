@@ -3,7 +3,10 @@ import { Link } from "react-router-dom";
 import { IconShell, SurfaceCard } from "../../components/BrandSystem";
 import { PortalEmptyState, PortalHero, PortalPageShell, PortalSectionHeader } from "../../components/portal";
 import { InstagramEmbed } from "../../components/InstagramEmbed";
+import { TurnstileWidget } from "../../components/security/TurnstileWidget";
 import { Conversation, listConversations, createEnvironmentalReport } from "../../lib/api";
+import { isTurnstileEnabled } from "../../lib/turnstileContract";
+import { useOnlineStatus } from "../../hooks/useOnlineStatus";
 
 export function ConversarListPage() {
     const [conversations, setConversations] = useState<Conversation[]>([]);
@@ -194,24 +197,14 @@ function EnvironmentalReportSection() {
     const [location, setLocation] = useState("");
     const [description, setDescription] = useState("");
     const [website, setWebsite] = useState("");
+    const [turnstileToken, setTurnstileToken] = useState<string | null>(null);
+    const [turnstileResetSignal, setTurnstileResetSignal] = useState(0);
+    const turnstileRequired = isTurnstileEnabled(import.meta.env.VITE_TURNSTILE_SITE_KEY as string | undefined);
     const [submitting, setSubmitting] = useState(false);
     const [success, setSuccess] = useState(false);
     const [error, setError] = useState<string | null>(null);
 
-    const [isOnline, setIsOnline] = useState(navigator.onLine);
-
-    useEffect(() => {
-        const handleOnline = () => setIsOnline(true);
-        const handleOffline = () => setIsOnline(false);
-
-        window.addEventListener("online", handleOnline);
-        window.addEventListener("offline", handleOffline);
-
-        return () => {
-            window.removeEventListener("online", handleOnline);
-            window.removeEventListener("offline", handleOffline);
-        };
-    }, []);
+    const isOnline = useOnlineStatus();
 
     const categories = [
         { id: "ar_fumaca", label: "Ar / Fumaça", icon: "💨", desc: "Queimadas, fumaça industrial, fuligem, poeira intensa" },
@@ -263,6 +256,11 @@ function EnvironmentalReportSection() {
             }
         }
 
+        if (turnstileRequired && !turnstileToken) {
+            setError("Conclua a verificação anti-abuso (Cloudflare Turnstile) antes de enviar o relato.");
+            return;
+        }
+
         setSubmitting(true);
         setError(null);
         setSuccess(false);
@@ -281,10 +279,15 @@ function EnvironmentalReportSection() {
                 category,
                 location: reportLocation,
                 description: reportDescription,
-                image_url: null
+                image_url: null,
+                website,
+                turnstile_token: turnstileToken,
+                turnstile_action: "environmental_report",
             });
 
             setSuccess(true);
+            setTurnstileToken(null);
+            setTurnstileResetSignal((n) => n + 1);
             setReporterName("");
             setReporterEmail("");
             setReporterPhone("");
@@ -402,7 +405,7 @@ function EnvironmentalReportSection() {
                                         <input
                                             id="reporter-name"
                                             type="text"
-                                            className="w-full rounded-xl border-2 border-border-subtle bg-white px-4 py-3 text-sm text-text-primary focus:border-brand-primary focus:outline-none focus:ring-2 focus:ring-brand-primary/20 transition-all placeholder:text-text-secondary/60"
+                                            className="w-full rounded-xl border-2 border-border-subtle bg-white px-4 py-3 text-sm text-text-primary focus:border-brand-primary focus:outline-none focus:ring-2 focus:ring-brand-primary/20 transition-all placeholder:text-text-secondary"
                                             placeholder="Seu nome"
                                             value={reporterName}
                                             onChange={(e) => setReporterName(e.target.value)}
@@ -417,7 +420,7 @@ function EnvironmentalReportSection() {
                                         <input
                                             id="reporter-email"
                                             type="email"
-                                            className="w-full rounded-xl border-2 border-border-subtle bg-white px-4 py-3 text-sm text-text-primary focus:border-brand-primary focus:outline-none focus:ring-2 focus:ring-brand-primary/20 transition-all placeholder:text-text-secondary/60"
+                                            className="w-full rounded-xl border-2 border-border-subtle bg-white px-4 py-3 text-sm text-text-primary focus:border-brand-primary focus:outline-none focus:ring-2 focus:ring-brand-primary/20 transition-all placeholder:text-text-secondary"
                                             placeholder="seuemail@exemplo.com"
                                             value={reporterEmail}
                                             onChange={(e) => setReporterEmail(e.target.value)}
@@ -431,7 +434,7 @@ function EnvironmentalReportSection() {
                                         <input
                                             id="reporter-phone"
                                             type="tel"
-                                            className="w-full rounded-xl border-2 border-border-subtle bg-white px-4 py-3 text-sm text-text-primary focus:border-brand-primary focus:outline-none focus:ring-2 focus:ring-brand-primary/20 transition-all placeholder:text-text-secondary/60"
+                                            className="w-full rounded-xl border-2 border-border-subtle bg-white px-4 py-3 text-sm text-text-primary focus:border-brand-primary focus:outline-none focus:ring-2 focus:ring-brand-primary/20 transition-all placeholder:text-text-secondary"
                                             placeholder="(21) 99999-9999"
                                             value={reporterPhone}
                                             onChange={(e) => setReporterPhone(e.target.value)}
@@ -492,7 +495,7 @@ function EnvironmentalReportSection() {
                                     <input
                                         id="report-location"
                                         type="text"
-                                        className="w-full rounded-xl border-2 border-border-subtle bg-white px-4 py-3 text-sm text-text-primary focus:border-brand-primary focus:outline-none focus:ring-2 focus:ring-brand-primary/20 transition-all placeholder:text-text-secondary/60"
+                                        className="w-full rounded-xl border-2 border-border-subtle bg-white px-4 py-3 text-sm text-text-primary focus:border-brand-primary focus:outline-none focus:ring-2 focus:ring-brand-primary/20 transition-all placeholder:text-text-secondary"
                                         placeholder="Ex: Bairro São Domingos, próximo ao mercado X, rua tal..."
                                         value={location}
                                         onChange={(e) => setLocation(e.target.value)}
@@ -511,7 +514,7 @@ function EnvironmentalReportSection() {
                                     <textarea
                                         id="report-description"
                                         rows={3}
-                                        className="w-full rounded-xl border-2 border-border-subtle bg-white px-4 py-3 text-sm text-text-primary focus:border-brand-primary focus:outline-none focus:ring-2 focus:ring-brand-primary/20 transition-all resize-none placeholder:text-text-secondary/60"
+                                        className="w-full rounded-xl border-2 border-border-subtle bg-white px-4 py-3 text-sm text-text-primary focus:border-brand-primary focus:outline-none focus:ring-2 focus:ring-brand-primary/20 transition-all resize-none placeholder:text-text-secondary"
                                         placeholder="Descreva detalhadamente o problema ambiental..."
                                         value={description}
                                         onChange={(e) => setDescription(e.target.value)}
@@ -528,9 +531,16 @@ function EnvironmentalReportSection() {
                                 Fotos podem conter rostos, placas, localização e outros dados pessoais. O envio de imagens será reativado somente com armazenamento privado, controle de acesso e política de retenção definida.
                             </div>
 
+                            <TurnstileWidget
+                                onTokenChange={setTurnstileToken}
+                                action="environmental_report"
+                                actionLabel="envio de relato ambiental"
+                                resetSignal={turnstileResetSignal}
+                            />
+
                             <button
                                 type="submit"
-                                disabled={submitting}
+                                disabled={submitting || (turnstileRequired && !turnstileToken)}
                                 className="ui-btn-primary w-full md:w-auto md:px-8 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
                             >
                                 {submitting ? (

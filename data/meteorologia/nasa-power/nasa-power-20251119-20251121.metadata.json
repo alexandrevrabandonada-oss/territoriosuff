@@ -1,0 +1,66 @@
+{
+  "url": "https://power.larc.nasa.gov/api/temporal/hourly/point?parameters=T2M,RH2M,WS10M,WD10M,PRECTOTCORR&community=RE&longitude=-44.10&latitude=-22.52&start=20251119&end=20251121&format=JSON&time-standard=UTC",
+  "retrievedAtUtc": "2026-11-26T23:24:36.719Z",
+  "sha256": "74451f3c3830f1901b9011aa11b75fae21c2f8431ae6c896efc7e205271edbec",
+  "bytes": 7390,
+  "requestedPoint": {
+    "latitude": -22.52,
+    "longitude": -44.1
+  },
+  "standard": "UTC",
+  "resolutionNote": "MERRA-2 meteorological reanalysis grid, approximate 0.5° latitude × 0.625° longitude; not a local instrument or neighborhood estimate.",
+  "interval": "hourly",
+  "startInclusive": "2025-11-19T00:00:00Z",
+  "endExclusive": "2025-11-22T00:00:00Z",
+  "fillValue": -999,
+  "counts": {
+    "T2M": {
+      "numeric": 72,
+      "missing": 0,
+      "unit": "C"
+    },
+    "RH2M": {
+      "numeric": 72,
+      "missing": 0,
+      "unit": "%"
+    },
+    "WS10M": {
+      "numeric": 72,
+      "missing": 0,
+      "unit": "m/s"
+    },
+    "WD10M": {
+      "numeric": 72,
+      "missing": 0,
+      "unit": "Degrees"
+    },
+    "PRECTOTCORR": {
+      "numeric": 72,
+      "missing": 0,
+      "unit": "mm/hour"
+    }
+  },
+  "providerHeader": {
+    "title": "NASA/POWER Source Native Resolution Hourly Data",
+    "api": {
+      "version": "v2.10.5",
+      "name": "POWER Hourly API"
+    },
+    "sources": [
+      "MERRA2",
+      "POWER"
+    ],
+    "fill_value": -999,
+    "time_standard": "UTC",
+    "start": "20251119",
+    "end": "20251121"
+  },
+  "geometry": {
+    "type": "Point",
+    "coordinates": [
+      -44.1,
+      -22.52,
+      824.03
+    ]
+  }
+}

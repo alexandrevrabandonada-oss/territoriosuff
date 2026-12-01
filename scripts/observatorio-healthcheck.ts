@@ -11,7 +11,7 @@ import {
 interface CheckResult {
   name: string;
   url: string;
-  type: 'page' | 'manifest' | 'csv' | 'api';
+  type: 'page' | 'manifest' | 'geo-manifest' | 'csv' | 'api';
   expectedStatus: number;
   actualStatus: number;
   ok: boolean;
@@ -22,7 +22,7 @@ interface CheckResult {
 async function performCheck(
   name: string,
   url: string,
-  type: 'page' | 'manifest' | 'csv' | 'api',
+  type: 'page' | 'manifest' | 'geo-manifest' | 'csv' | 'api',
   expectedContentType?: string
 ): Promise<CheckResult> {
   const startTime = Date.now();
@@ -30,8 +30,9 @@ async function performCheck(
     const res = await fetch(url, {
       method: 'GET',
       headers: {
-        'Accept': type === 'api' || type === 'manifest' ? 'application/json' : '*/*'
-      }
+        'Accept': type === 'api' || type === 'manifest' || type === 'geo-manifest' ? 'application/json' : '*/*'
+      },
+      signal: AbortSignal.timeout(15000)
     });
 
     const responseTimeMs = Date.now() - startTime;
@@ -68,6 +69,12 @@ async function performCheck(
           ok = false;
           notes = 'Failed to parse manifest body as JSON';
         }
+      } else if (type === 'geo-manifest') {
+        try {
+          const parsed = JSON.parse(bodyText);
+          if (parsed.municipality !== '3306305' || parsed.censusYear !== 2022 || !Number.isInteger(parsed.sectors) || parsed.sectors < 1 || !Number.isInteger(parsed.sectorsWithoutAgeRow)) throw new Error('schema');
+          notes = `Setores: ${parsed.sectors}; sem agregado etário: ${parsed.sectorsWithoutAgeRow}. Cobertura não é validade científica.`;
+        } catch { ok = false; notes = 'Manifesto territorial inválido ou schema alterado.'; }
       } else if (type === 'api') {
         try {
           JSON.parse(bodyText);
@@ -144,22 +151,17 @@ async function main() {
   );
   results.push(...criticalApiResults);
 
-  // 3.5. Social Layer Checks
-  const socialManifestResult = await performCheck('Social Dataset Manifest', `${targetHost}/data/social/manifest.json`, 'manifest', 'application/json');
-  results.push(socialManifestResult);
-
-  results.push(await performCheck('CSV: Setores Censitários de Vulnerabilidade', `${targetHost}/data/social/vr-vulnerabilidade-setores-2022.csv`, 'csv', 'text/csv'));
-  results.push(await performCheck('CSV: Equipamentos Sensíveis', `${targetHost}/data/social/equipamentos-sensiveis-vr.csv`, 'csv', 'text/csv'));
-  results.push(await performCheck('CSV: Dicionário de Dados Sociais', `${targetHost}/data/social/social-data-dictionary.csv`, 'csv', 'text/csv'));
+  // 3.5. IBGE territorial data
+  results.push(await performCheck('IBGE: Proveniência dos Setores', `${targetHost}/data/geografia/volta-redonda-setores-2022.manifest.json`, 'geo-manifest', 'application/json'));
+  results.push(await performCheck('IBGE: Perfil dos Bairros', `${targetHost}/data/geografia/volta-redonda-bairros-perfil-2022.json`, 'api', 'application/json'));
 
   // 4. CSV Dataset Checks (dynamically extracted from Manifest if manifest succeeded, else fallback)
   let datasetsToTest = AIR_PUBLIC_FILES
-    .filter((item) => item.format === 'CSV')
     .map((item) => ({ file: item.file, title: item.file }));
 
   if (manifestResult.ok) {
     try {
-      const res = await fetch(`${targetHost}${AIR_PUBLIC_DATA_BASE_PATH}/manifest.json`);
+      const res = await fetch(`${targetHost}${AIR_PUBLIC_DATA_BASE_PATH}/manifest.json`, { signal: AbortSignal.timeout(15000) });
       const manifest = (await res.json()) as AirPublicManifest;
       datasetsToTest = (manifest.datasets || []).map((d) => ({
         file: d.filename,
@@ -171,8 +173,11 @@ async function main() {
   }
 
   for (const ds of datasetsToTest) {
-    const csvUrl = `${targetHost}${AIR_PUBLIC_DATA_BASE_PATH}/${ds.file}`;
-    results.push(await performCheck(`CSV: ${ds.title}`, csvUrl, 'csv', 'text/csv'));
+    if (!/^[a-zA-Z0-9_./-]+$/.test(ds.file) || ds.file.split('/').includes('..')) { results.push({name: ds.title, url: targetHost, type: 'api', expectedStatus: 200, actualStatus: 0, ok: false, responseTimeMs: 0, notes: 'Caminho inválido no manifesto.'}); continue; }
+    const url = `${targetHost}${AIR_PUBLIC_DATA_BASE_PATH}/${ds.file}`;
+    if (ds.file.endsWith('.csv')) results.push(await performCheck(`CSV: ${ds.title}`, url, 'csv', 'text/csv'));
+    else if (ds.file.endsWith('.json')) results.push(await performCheck(`JSON: ${ds.title}`, url, 'api', 'application/json'));
+    else results.push({name: ds.title, url, type: 'api', expectedStatus: 200, actualStatus: 0, ok: false, responseTimeMs: 0, notes: 'Formato não reconhecido; revisão necessária.'});
   }
 
   // 5. Generate Markdown Report
@@ -198,7 +203,7 @@ Este relatório apresenta o status operacional automatizado das rotas públicas,
 *   **Total de Testes:** ${totalChecks}
 *   **Aprovados:** ${passedChecks} ✅
 *   **Falhas:** ${failedChecks}${failedChecks > 0 ? ' ❌' : ''}
-*   **Status de Saúde Geral:** ${isHealthy ? '**PASS (SAUDÁVEL)** 🟢' : '**FAIL (INCONSISTENTE)** 🔴'}
+*   **Status de Saúde Geral:** ${isHealthy ? '**PASS (OPERACIONAL)** 🟢' : '**FAIL (INCONSISTENTE)** 🔴'}
 
 ---
 
@@ -222,13 +227,13 @@ Este relatório apresenta o status operacional automatizado das rotas públicas,
 
   if (isHealthy) {
     mdReport += `> [!TIP]
-> **VEREDITO: SISTEMA 100% OPERACIONAL E SAUDÁVEL**
-> Todos os serviços de API, páginas estáticas, manifesto e downloads físicos estão integrados e respondendo corretamente com status 200 e content-type válidos. O portal de transparência está plenamente funcional.
+> **VEREDITO: VERIFICAÇÕES OPERACIONAIS APROVADAS**
+> Todos os serviços de API, páginas estáticas, manifesto e downloads físicos estão integrados e respondendo corretamente com status 200 e content-type válidos. Esta verificação não valida cientificamente os dados nem comprova todos os fluxos.
 `;
   } else {
     mdReport += `> [!CAUTION]
 > **VEREDITO: ANOMALIA DETECTADA**
-> Pelo menos um componente falhou no teste de integridade física. Verifique os logs e as conexões do banco Supabase ou o build da Vercel imediatamente.
+> Pelo menos um componente falhou no teste de integridade física. Investigue o recurso específico e sua resposta; disponibilidade operacional não determina qualidade científica.
 `;
   }
 
