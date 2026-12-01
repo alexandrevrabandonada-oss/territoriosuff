@@ -1,0 +1,62 @@
+{
+  "sources": {
+    "cnefe.zip": {
+      "sha256": "28aa351f06d085143080ae7ecbff11e5ec2cb417f30cb421fe8783bff68a4b58",
+      "bytes": 2869431,
+      "url": "https://ftp.ibge.gov.br/Cadastro_Nacional_de_Enderecos_para_Fins_Estatisticos/Censo_Demografico_2022/Arquivos_CNEFE/CSV/Municipio/33_RJ/3306305_VOLTA_REDONDA.zip"
+    },
+    "cnefe-dicionario.xls": {
+      "sha256": "7b3684a709cd28a5787c42ba771c94bc364d5869b50334152dd445048a7c1744",
+      "bytes": 13312,
+      "url": "https://ftp.ibge.gov.br/Cadastro_Nacional_de_Enderecos_para_Fins_Estatisticos/Censo_Demografico_2022/Arquivos_CNEFE/CSV/Dicionario_CNEFE_Censo_2022.xls"
+    },
+    "cnes-2026.zip": {
+      "sha256": "e78a0ff786630a8dbe3008d016712cb67abe5dd7fe6da3325a9eb72e299cfb7f",
+      "bytes": 530737192,
+      "url": "https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/saes/drac/CNES_Estabelecimento/csv/cnes_estabelecimentos_cadastrados_2026_csv.zip"
+    },
+    "alfabetizacao-setores.zip": {
+      "sha256": "3b2de94e0099d9b6aa32bf967b1e96321a0f6ee7df674bbac984c3b751c8a17b",
+      "bytes": 142133036,
+      "url": "https://ftp.ibge.gov.br/Censos/Censo_Demografico_2022/Agregados_por_Setores_Censitarios/Agregados_por_Setor_csv/Agregados_por_setores_alfabetizacao_BR.zip"
+    },
+    "alfabetizacao-bairros.zip": {
+      "sha256": "0bbdffdb0011182c4845173952548c29993a0832bac18fd1db7a559e0affcf2c",
+      "bytes": 7903938,
+      "url": "https://ftp.ibge.gov.br/Censos/Censo_Demografico_2022/Agregados_por_Setores_Censitarios/Agregados_por_Bairro_csv/Agregados_por_bairros_alfabetizacao_BR.zip"
+    },
+    "atlas-integrado": {
+      "sha256": "7a4873c865b61b94ee80e4f82035d783727da89a2d2bc3e6d31947cc42a714c8",
+      "sourceManifest": "src/data/volta-redonda-atlas-integrado-2022.json#sources"
+    },
+    "dicionario-censo": {
+      "sha256": "c2630e685e1156e4bd3a62c79c62b93a83d8a41bfa0da75f6e21b9404619c3f0",
+      "catalog": "https://ftp.ibge.gov.br/Censos/Censo_Demografico_2022/Agregados_por_Setores_Censitarios/"
+    },
+    "malha-setorial-original": {
+      "sha256": "59e79f1e87b6f21c798baabdfb09a9b0beb2f812e26d0eda9fddc6144e375f8d",
+      "url": "https://ftp.ibge.gov.br/Censos/Censo_Demografico_2022/Agregados_por_Setores_Censitarios/malha_com_atributos/setores/shp/UF/RJ/RJ_setores_CD2022.zip"
+    }
+  },
+  "healthPeriod": "202609",
+  "cnefeYear": 2022,
+  "cnefeRowsBySpecies": {
+    "4": 243,
+    "5": 267
+  },
+  "healthCounts": {
+    "municipal": 1223,
+    "coordenada_cadastral_no_setor": 99,
+    "sem_equivalencia_exata": 102,
+    "fora_do_recorte": 4,
+    "exato_historico": 1
+  },
+  "publicFacilities": 103,
+  "outputSha256": "d64ddb98c3429bf955e644c867a407bd596a211e774eadab32cf4199afac75aa",
+  "metrics": {
+    "water": "V00111 / soma dos domicílios com forma principal publicada de abastecimento",
+    "sewer": "V00309 / total publicado das categorias de esgotamento domiciliar",
+    "paved": "v05206 / moradores no universo do entorno; percentual oficial quando o extrato não traz denominador",
+    "literacy": "V00900 / (V00900 + V00901), moradores com 15 anos ou mais"
+  }
+}

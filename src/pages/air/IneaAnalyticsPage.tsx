@@ -1,12 +1,15 @@
-import { useEffect, useState } from "react";
+import { lazy, Suspense, useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { IconShell, SurfaceCard } from "../../components/BrandSystem";
 import { DataFreshnessNotice } from "../../components/air/DataFreshnessNotice";
 import { PublicInterpretationBox } from "../../components/air/PublicInterpretationBox";
-import { WindRosePanel } from "../../components/air/WindRosePanel";
-import { WeatherPollutionCorrelation } from "../../components/air/WeatherPollutionCorrelation";
-import { RainWashEffectPanel } from "../../components/air/RainWashEffectPanel";
 import { PublicInterestProtocol } from "../../components/air/PublicInterestProtocol";
+
+const EnvironmentalExploratoryPanel = lazy(() =>
+  import("../../components/air/EnvironmentalExploratoryPanel").then((m) => ({
+    default: m.EnvironmentalExploratoryPanel,
+  }))
+);
 import { RADAR_CONTROLLER_NOTE, RADAR_NO_DATA_NOT_CLEAN_AIR } from "../../data/air/radar-copy";
 import { ATTENTION_EPISODES } from "../../data/air/attention-episodes-2020-2026";
 import { PARTICULATE_TIMELINE } from "../../data/air/particulate-timeline-2020-2026";
@@ -134,14 +137,15 @@ function IneaAnalyticsFallback({ failedBlocks }: { failedBlocks: string[] }) {
                 <Link to="/qualidade-ar/inea" className="rounded-2xl bg-slate-950 px-5 py-3 text-xs font-black uppercase tracking-[0.12em] text-white transition-colors hover:bg-emerald-700">
                   Voltar ao Radar
                 </Link>
-                <Link to="/qualidade-ar/inea/metodologia" className="rounded-2xl border border-slate-200 bg-white px-5 py-3 text-xs font-black uppercase tracking-[0.12em] text-slate-700 transition-colors hover:bg-slate-50">
-                  Ver metodologia
+                <Link to="/qualidade-ar/inea/metodologia#baixar-dados" className="rounded-2xl border border-slate-200 bg-white px-5 py-3 text-xs font-black uppercase tracking-[0.12em] text-slate-700 transition-colors hover:bg-slate-50">
+                  Metodologia e arquivos históricos
                 </Link>
               </div>
             </div>
           </SurfaceCard>
         </div>
 
+        <AnalyticsSources />
         <PublicInterestProtocol className="mt-6" />
       </section>
 
@@ -188,7 +192,23 @@ function IneaAnalyticsFallback({ failedBlocks }: { failedBlocks: string[] }) {
           </div>
         </SurfaceCard>
       </section>
+
+      <div className="mx-auto mt-8 max-w-7xl px-4 md:px-6">
+        <Suspense fallback={<p className="text-sm text-slate-600">Carregando análises exploratórias 3.1…</p>}>
+          <EnvironmentalExploratoryPanel context="analytics" />
+        </Suspense>
+      </div>
     </div>
+  );
+}
+
+function AnalyticsSources() {
+  return (
+        <nav aria-label="Fontes para conferir as análises" className="mt-3 flex flex-wrap gap-x-4 text-sm font-semibold text-slate-800">
+          <Link className="motion-focus inline-flex min-h-11 items-center underline" to="/qualidade-ar/inea/metodologia#disponibilidade">Cobertura e lacunas das séries</Link>
+          <Link className="motion-focus inline-flex min-h-11 items-center underline" to="/acervo">Acervo científico</Link>
+          <Link className="motion-focus inline-flex min-h-11 items-center underline" to="/relatorios">Relatórios do SEMEAR</Link>
+        </nav>
   );
 }
 
@@ -341,7 +361,7 @@ export function IneaAnalyticsPage() {
               <RadarEvidenceBadge
                 level="interpretive"
                 label="Meteorologia mista"
-                detail="vento observado; demais condições atmosféricas devem ser lidas como camada auxiliar"
+                detail="meteorologia modelada está disponível no Radar com fonte e limitações"
               />
               <span className="inline-flex items-center rounded-full border border-slate-200 bg-white px-3 py-1 text-[10px] font-black uppercase tracking-[0.16em] text-slate-700">
                 ciclo {releaseMetadata.cycleVersion}
@@ -353,10 +373,10 @@ export function IneaAnalyticsPage() {
           </div>
           <div className="flex flex-wrap items-center gap-2">
             <Link 
-              to="/qualidade-ar/inea/analises"
+              to="/qualidade-ar/inea/metodologia#baixar-dados"
               className="inline-flex items-center gap-2 px-4 py-2 border border-slate-200 bg-white text-slate-700 rounded-xl text-xs font-bold hover:bg-slate-50 transition-all shadow-sm"
             >
-              Ver síntese histórica
+                  Metodologia e arquivos históricos
             </Link>
             <Link 
               to="/qualidade-ar/inea"
@@ -367,6 +387,7 @@ export function IneaAnalyticsPage() {
           </div>
         </div>
 
+        <AnalyticsSources />
         <PublicInterestProtocol className="mt-6" />
       </div>
 
@@ -808,28 +829,11 @@ export function IneaAnalyticsPage() {
         </div>
       </SurfaceCard>
 
-      {/* Camada Meteorológica e Dispersão — v0 */}
-      <div className="space-y-6">
-        <div className="space-y-1">
-          <h2 className="text-xl font-bold text-slate-800">Camada Meteorológica & Dispersão</h2>
-          <p className="text-xs text-slate-500 font-medium">
-            Correlações físicas da velocidade e direção do vento, calmaria e chuva com a concentração de poluentes.
-          </p>
-          <div className="pt-2 flex flex-wrap gap-2">
-            <RadarEvidenceBadge level="strong" label="Vento observado" detail="direção e velocidade do vento formam a parte mais forte desta camada" />
-            <RadarEvidenceBadge level="interpretive" label="Condições estimadas" detail="chuva e demais condições devem ser lidas como apoio interpretativo" />
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-          <WindRosePanel />
-          <WeatherPollutionCorrelation />
-        </div>
-
-        <RainWashEffectPanel />
-      </div>
-
       {/* Public Interpretation Box */}
+      <Suspense fallback={<p className="text-sm text-slate-600">Carregando análises exploratórias 3.1…</p>}>
+        <EnvironmentalExploratoryPanel context="analytics" />
+      </Suspense>
+
       <PublicInterpretationBox />
 
     </div>

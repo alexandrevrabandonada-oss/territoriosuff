@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "snapshotGeneratedAt": "2026-11-30T15:36:27.074Z",
+  "sources": [
+    {
+      "sourceId": "ibge-municipio-3306305",
+      "lastAttemptAt": "2026-11-30T15:36:25.034Z",
+      "lastSuccessfulAcquisitionAt": "2026-11-30T15:36:25.302Z",
+      "observationWindow": null,
+      "coverage": null,
+      "operationalStatus": "available",
+      "reason": "validated",
+      "freshness": "unknown",
+      "licenseStatus": "pending",
+      "redistribution": "not_established",
+      "revisionHistory": []
+    },
+    {
+      "sourceId": "inea-stations-public",
+      "lastAttemptAt": "2026-11-30T15:36:25.309Z",
+      "lastSuccessfulAcquisitionAt": "2026-11-30T15:36:25.862Z",
+      "observationWindow": null,
+      "coverage": null,
+      "operationalStatus": "available",
+      "reason": "validated",
+      "freshness": "unknown",
+      "licenseStatus": "pending",
+      "redistribution": "not_established",
+      "revisionHistory": []
+    },
+    {
+      "sourceId": "nasa-power-geosit-202611",
+      "lastAttemptAt": "2026-11-30T15:36:25.866Z",
+      "lastSuccessfulAcquisitionAt": "2026-11-30T15:36:27.007Z",
+      "observationWindow": null,
+      "coverage": null,
+      "operationalStatus": "available",
+      "reason": "validated",
+      "freshness": "fixed_historical_window",
+      "licenseStatus": "pending",
+      "redistribution": "not_established",
+      "revisionHistory": []
+    }
+  ]
+}

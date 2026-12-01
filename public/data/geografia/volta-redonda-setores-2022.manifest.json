@@ -1,0 +1,110 @@
+{
+  "municipality": "3306305",
+  "censusYear": 2022,
+  "sourceCrs": "EPSG:4674",
+  "coordinates": "original longitude/latitude in decimal degrees",
+  "sourceCoverageValid": true,
+  "simplified": true,
+  "fields": {
+    "population": "v0001",
+    "dwellings": "v0002",
+    "occupiedPrivateDwellings": "v0007"
+  },
+  "inputs": {
+    "setores-rj.zip": {
+      "bytes": 34703558,
+      "sha256": "59e79f1e87b6f21c798baabdfb09a9b0beb2f812e26d0eda9fddc6144e375f8d",
+      "url": "https://ftp.ibge.gov.br/Censos/Censo_Demografico_2022/Agregados_por_Setores_Censitarios/malha_com_atributos/setores/shp/UF/RJ/RJ_setores_CD2022.zip"
+    },
+    "setores-basico.zip": {
+      "bytes": 15418417,
+      "sha256": "ec04624286233d699ebe69c7b9625744a1cfdfc8352126f30245bdef5e9bdc63",
+      "url": "https://ftp.ibge.gov.br/Censos/Censo_Demografico_2022/Agregados_por_Setores_Censitarios/Agregados_por_Setor_csv/Agregados_por_setores_basico_BR_20260520.zip"
+    },
+    "demografia.zip": {
+      "bytes": 1315108,
+      "sha256": "b2b405df497ee73edff15db569dc077861e4a46e9cee1e49acb70e23d03d81e1",
+      "url": "https://ftp.ibge.gov.br/Censos/Censo_Demografico_2022/Agregados_por_Setores_Censitarios/Agregados_por_Bairro_csv/Agregados_por_bairros_demografia_BR.zip"
+    },
+    "basico.zip": {
+      "bytes": 724481,
+      "sha256": "c84bea0184477b8eb750948e50f87a7a57d2af4cfb71b1b061729e2f0a6b9a52",
+      "url": "https://ftp.ibge.gov.br/Censos/Censo_Demografico_2022/Agregados_por_Setores_Censitarios/Agregados_por_Bairro_csv/Agregados_por_bairros_basico_BR_20260520.zip"
+    },
+    "bairros-rj.zip": {
+      "bytes": 3270332,
+      "sha256": "d0842cc0ef47baf517de7141e753d729c944a3db93df44d48e2551f9db2f2d39",
+      "url": "https://ftp.ibge.gov.br/Censos/Censo_Demografico_2022/Agregados_por_Setores_Censitarios/malha_com_atributos/bairros/shp/UF/RJ/RJ_bairros_CD2022.zip"
+    },
+    "dicionario.xlsx": {
+      "bytes": 124013,
+      "sha256": "c2630e685e1156e4bd3a62c79c62b93a83d8a41bfa0da75f6e21b9404619c3f0",
+      "url": "https://ftp.ibge.gov.br/Censos/Censo_Demografico_2022/Agregados_por_Setores_Censitarios/"
+    },
+    "dicionario-malha.xlsx": {
+      "bytes": 18860,
+      "sha256": "0dffb669ee90e1ffb86a7c8666cc066d5121d44b494013cc1149e50cc75073b1",
+      "url": "https://ftp.ibge.gov.br/Censos/Censo_Demografico_2022/Agregados_por_Setores_Censitarios/malha_com_atributos/"
+    },
+    "RJ_setores_CD2022.shp": {
+      "bytes": 53313248,
+      "sha256": "fd81dc5df6e8463dc68e47035a3f380e9485c9c260812a41e02080e31cdd01dc"
+    },
+    "RJ_setores_CD2022.shx": {
+      "bytes": 333700,
+      "sha256": "06b60f909d85f1d5d298fe1b9bca341a1d299a9407532a3ab2dd58937446853d"
+    },
+    "RJ_setores_CD2022.dbf": {
+      "bytes": 95744386,
+      "sha256": "386dafe4c4420088092259a881ea4beb97a79afa335bbf93ee551b7036913e26"
+    },
+    "RJ_setores_CD2022.cpg": {
+      "bytes": 5,
+      "sha256": "3ad3031f5503a4404af825262ee8232cc04d4ea6683d42c5dd0a2f2a27ac9824"
+    },
+    "RJ_setores_CD2022.prj": {
+      "bytes": 151,
+      "sha256": "b7fe68a2eb827ea974a1a995a73676e095a366b383a10a66c7498300d1c58153"
+    },
+    "Agregados_por_setores_basico_BR.csv": {
+      "bytes": 140970380,
+      "sha256": "917e7e4b1065fa5183ec2fd5521aea6df6e48ef9ff4ea7163ce71813ed3ff583"
+    },
+    "setores-demografia.zip": {
+      "bytes": 22554090,
+      "sha256": "f8486233ce2f6559de76299390577c58d05f35cad07c46098e6e565949c8b269",
+      "url": "https://ftp.ibge.gov.br/Censos/Censo_Demografico_2022/Agregados_por_Setores_Censitarios/Agregados_por_Setor_csv/Agregados_por_setores_demografia_BR.zip"
+    },
+    "Agregados_por_bairros_basico_BR.csv": {
+      "bytes": 4820698,
+      "sha256": "1a5c06cb09b3fb6c704ffb1e63d99f614383ba674b5d9729485168c4377b2fcc"
+    },
+    "Agregados_por_bairros_demografia_BR.csv": {
+      "bytes": 4031741,
+      "sha256": "2df6da257558971778f85d0ba0c81f9e22fc18d0038fdf91cb61dcb16ad9a4b5"
+    }
+  },
+  "population": 261563,
+  "sectors": 739,
+  "withoutNeighborhood": 31,
+  "neighborhoodFeatures": 58,
+  "neighborhoodCodes": 58,
+  "output": {
+    "bytes": 1674743,
+    "sha256": "678b5ff7be61d9d7baf1b6e104f35e5f1dd355cbb8323afee26f05005a111bc1"
+  },
+  "neighborhoodProfile": {
+    "bytes": 6784,
+    "sha256": "4fe2b593e3a4e01cb17d61baa7a155d9a44471d800db5c37da652aa482e37d97"
+  },
+  "sectorAgeRows": 709,
+  "sectorsWithoutAgeRow": 30,
+  "ageFields": {
+    "ageUniverse": "V01006",
+    "children0to4": "V01031",
+    "age60Plus": [
+      "V01040",
+      "V01041"
+    ]
+  }
+}

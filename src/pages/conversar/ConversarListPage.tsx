@@ -4,6 +4,7 @@ import { IconShell, SurfaceCard } from "../../components/BrandSystem";
 import { PortalEmptyState, PortalHero, PortalPageShell, PortalSectionHeader } from "../../components/portal";
 import { InstagramEmbed } from "../../components/InstagramEmbed";
 import { Conversation, listConversations, createEnvironmentalReport } from "../../lib/api";
+import { useOnlineStatus } from "../../hooks/useOnlineStatus";
 
 export function ConversarListPage() {
     const [conversations, setConversations] = useState<Conversation[]>([]);
@@ -198,20 +199,7 @@ function EnvironmentalReportSection() {
     const [success, setSuccess] = useState(false);
     const [error, setError] = useState<string | null>(null);
 
-    const [isOnline, setIsOnline] = useState(navigator.onLine);
-
-    useEffect(() => {
-        const handleOnline = () => setIsOnline(true);
-        const handleOffline = () => setIsOnline(false);
-
-        window.addEventListener("online", handleOnline);
-        window.addEventListener("offline", handleOffline);
-
-        return () => {
-            window.removeEventListener("online", handleOnline);
-            window.removeEventListener("offline", handleOffline);
-        };
-    }, []);
+    const isOnline = useOnlineStatus();
 
     const categories = [
         { id: "ar_fumaca", label: "Ar / Fumaça", icon: "💨", desc: "Queimadas, fumaça industrial, fuligem, poeira intensa" },
@@ -402,7 +390,7 @@ function EnvironmentalReportSection() {
                                         <input
                                             id="reporter-name"
                                             type="text"
-                                            className="w-full rounded-xl border-2 border-border-subtle bg-white px-4 py-3 text-sm text-text-primary focus:border-brand-primary focus:outline-none focus:ring-2 focus:ring-brand-primary/20 transition-all placeholder:text-text-secondary/60"
+                                            className="w-full rounded-xl border-2 border-border-subtle bg-white px-4 py-3 text-sm text-text-primary focus:border-brand-primary focus:outline-none focus:ring-2 focus:ring-brand-primary/20 transition-all placeholder:text-text-secondary"
                                             placeholder="Seu nome"
                                             value={reporterName}
                                             onChange={(e) => setReporterName(e.target.value)}
@@ -417,7 +405,7 @@ function EnvironmentalReportSection() {
                                         <input
                                             id="reporter-email"
                                             type="email"
-                                            className="w-full rounded-xl border-2 border-border-subtle bg-white px-4 py-3 text-sm text-text-primary focus:border-brand-primary focus:outline-none focus:ring-2 focus:ring-brand-primary/20 transition-all placeholder:text-text-secondary/60"
+                                            className="w-full rounded-xl border-2 border-border-subtle bg-white px-4 py-3 text-sm text-text-primary focus:border-brand-primary focus:outline-none focus:ring-2 focus:ring-brand-primary/20 transition-all placeholder:text-text-secondary"
                                             placeholder="seuemail@exemplo.com"
                                             value={reporterEmail}
                                             onChange={(e) => setReporterEmail(e.target.value)}
@@ -431,7 +419,7 @@ function EnvironmentalReportSection() {
                                         <input
                                             id="reporter-phone"
                                             type="tel"
-                                            className="w-full rounded-xl border-2 border-border-subtle bg-white px-4 py-3 text-sm text-text-primary focus:border-brand-primary focus:outline-none focus:ring-2 focus:ring-brand-primary/20 transition-all placeholder:text-text-secondary/60"
+                                            className="w-full rounded-xl border-2 border-border-subtle bg-white px-4 py-3 text-sm text-text-primary focus:border-brand-primary focus:outline-none focus:ring-2 focus:ring-brand-primary/20 transition-all placeholder:text-text-secondary"
                                             placeholder="(21) 99999-9999"
                                             value={reporterPhone}
                                             onChange={(e) => setReporterPhone(e.target.value)}
@@ -492,7 +480,7 @@ function EnvironmentalReportSection() {
                                     <input
                                         id="report-location"
                                         type="text"
-                                        className="w-full rounded-xl border-2 border-border-subtle bg-white px-4 py-3 text-sm text-text-primary focus:border-brand-primary focus:outline-none focus:ring-2 focus:ring-brand-primary/20 transition-all placeholder:text-text-secondary/60"
+                                        className="w-full rounded-xl border-2 border-border-subtle bg-white px-4 py-3 text-sm text-text-primary focus:border-brand-primary focus:outline-none focus:ring-2 focus:ring-brand-primary/20 transition-all placeholder:text-text-secondary"
                                         placeholder="Ex: Bairro São Domingos, próximo ao mercado X, rua tal..."
                                         value={location}
                                         onChange={(e) => setLocation(e.target.value)}
@@ -511,7 +499,7 @@ function EnvironmentalReportSection() {
                                     <textarea
                                         id="report-description"
                                         rows={3}
-                                        className="w-full rounded-xl border-2 border-border-subtle bg-white px-4 py-3 text-sm text-text-primary focus:border-brand-primary focus:outline-none focus:ring-2 focus:ring-brand-primary/20 transition-all resize-none placeholder:text-text-secondary/60"
+                                        className="w-full rounded-xl border-2 border-border-subtle bg-white px-4 py-3 text-sm text-text-primary focus:border-brand-primary focus:outline-none focus:ring-2 focus:ring-brand-primary/20 transition-all resize-none placeholder:text-text-secondary"
                                         placeholder="Descreva detalhadamente o problema ambiental..."
                                         value={description}
                                         onChange={(e) => setDescription(e.target.value)}

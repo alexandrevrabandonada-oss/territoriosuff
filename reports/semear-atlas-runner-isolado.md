@@ -1,0 +1,16 @@
+# Homologação isolada do Atlas
+
+Preparação local; nenhuma execução remota está autorizada por este roteiro. Usar uma cópia limpa do commit que contém esta configuração e o checkpoint `06c617eb42d3997c9ed8d7c300c3a5087920ecb6`. Conferir o SHA após a transferência. Não substituir pelo código da main remota.
+
+No checkout local há três workflows: `ci.yml` dispara em push para main e em pull request, instala dependências, testa e compila com duas variáveis públicas Supabase; `aurassure-summaries-qc.yml` dispara em push/PR com filtros de caminhos; `observatorio-healthcheck.yml` tem agenda e execução manual e consulta o domínio oficial. Não há passo explícito de deploy nesses três arquivos. Integrações externas por GitHub, Cloudflare ou Vercel não foram comprovadas por essa leitura; push ou PR não são autorizados por este roteiro.
+
+Em um runner descartável autorizado, com Node 22, dependências e Chromium já disponíveis, rede de saída bloqueada e loopback permitido:
+
+1. Use ambiente limpo, sem credenciais, tokens, `.env` ou variáveis Supabase/Sentry. Instale dependências apenas por procedimento previamente autorizado no runner; não inclua segredos no pacote transferido.
+2. Execute Vite na cópia limpa com `node node_modules/vite/bin/vite.js --host 127.0.0.1 --port PORTA_LIVRE --strictPort`. Aguarde prontidão com prazo finito; confirme HTTP 200 e o HTML da aplicação antes dos testes. Preserve o PID e encerre somente esse processo ao final.
+3. Defina `PLAYWRIGHT_BASE_URL=http://127.0.0.1:PORTA_LIVRE` e rode `node node_modules/@playwright/test/cli.js test --config playwright.atlas-isolated.config.ts`. A configuração não inicia servidor. Os testes bloqueiam requisições de outras origens e métodos diferentes de GET/HEAD. O bloqueio no navegador complementa, mas não substitui, o bloqueio de saída do runner.
+4. Registre a versão do Chromium, SHA testado, resultados e eventuais traces sanitizados. A suíte funcional cobre nomes dos 58 bairros, filtros, comparação, denominadores, tabela, 31 setores sem bairro, conteúdo do CSV, zero versus valor indisponível, teclado, foco e axe. A base atual representa supressão e ausência como `null` sem preservar a causa individual: o teste não afirma distingui-las.
+5. Para PWA, forneça dois diretórios de builds reais e isolados via `SEMEAR_PWA_BUILD_A` e `SEMEAR_PWA_BUILD_B`, com `sw.js` distintos e `/mapa/index.html` em ambos. Execute `node node_modules/@playwright/test/cli.js test --config playwright.atlas-pwa.config.ts`. Um servidor de teste serve os dois diretórios alternadamente na mesma origem loopback; o teste exige controle pelo SW A, atualização real para B, recarga offline do Atlas e retorno online. Não altere os arquivos de build durante o teste. O bloqueio de saída deve ser aplicado pelo runner antes de executar, inclusive para requisições do Service Worker.
+6. Falha, ausência dos builds ou teste não executado mantém a homologação pendente. Não declarar conformidade integral de acessibilidade apenas por axe. Testes exigem ambiente autorizado com loopback funcional; não usar as falhas anteriores como aprovação.
+
+Esta preparação não prova que o ambiente atual permita loopback nem que Chromium passou. NASA POWER permanece pendente de resposta original verificável.

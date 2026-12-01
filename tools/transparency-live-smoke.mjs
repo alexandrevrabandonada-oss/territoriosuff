@@ -15,7 +15,7 @@ assertAll(content, [
   "Escutas, território e devolutiva pública",
   "Onde as escutas e atividades têm acontecido",
   "Transparência aqui significa mostrar o território, não só publicar números",
-  "Escutas e ações ao longo dos meses",
+  "Registros declarados e ações ao longo dos meses",
   "Prioridades mais citadas",
   "Sinais qualitativos",
   "Prestação de contas financeira disponível no portal da FEC",
@@ -25,7 +25,7 @@ assertAll(content, [
   "liveTransparency.activities.length",
   "liveTransparency.territoryCounts.length",
   'to="/conversar"',
-  "LIVE_TRANSPARENCIA_REPORTS",
+  "listPublicTransparencyReports",
   "monthlyTransparency.latest"
 ], label);
 

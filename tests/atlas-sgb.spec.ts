@@ -1,0 +1,32 @@
+import { expect, test } from "@playwright/test";
+import { captureBlobDownloads, latestBlobDownload } from "./helpers/blob-download";
+
+test("Atlas separates the SGB mapped area from unclassified territory", async ({ page, baseURL }, info) => {
+  await captureBlobDownloads(page);
+  const origin = new URL(baseURL!).origin;
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.route("**/*", route => new URL(route.request().url()).origin === origin ? route.continue() : route.abort());
+  await page.goto("/mapa");
+  await page.getByLabel("Filtrar bairro").fill("acude");
+  await page.getByLabel("Camada temática do mapa").selectOption("flood");
+  await expect(page.getByText(/Cinza indica bairro sem área classificada/)).toBeVisible();
+  await page.getByText("Suscetibilidade do terreno · SGB 2017", { exact: true }).click();
+  const first = page.getByRole("region", { name: "Suscetibilidade da área A" });
+  await expect(first).toContainText("Açude");
+  await expect(first).toContainText("Sem classe na carta100%");
+  await expect(first).not.toContainText("Baixa");
+  await page.getByLabel("Processo na carta de suscetibilidade").selectOption("mass");
+  await expect(first).toContainText("Alta11,13%");
+  await page.getByRole("button", { name: "Exportar áreas filtradas (CSV SGB)" }).click();
+  const download = await latestBlobDownload(page);
+  expect(download.filename).toBe("volta-redonda-sgb-neighborhood-mass-2017.csv");
+  expect(download.mimeType).toBe("text/csv;charset=utf-8");
+  expect(download.href).toMatch(/^blob:/);
+  const csv = download.text;
+  expect(csv).toContain('"area_m2","classificada_m2","sem_classe_m2"');
+  expect(csv).toContain('"3306305002","Açude","movimento_de_massa","2017","31983"');
+  expect(csv.trim().split(/\r?\n/)).toHaveLength(2);
+  expect(csv).not.toContain("populacao_exposta");
+  await first.screenshot({ path: info.outputPath("sgb-acude-390.png") });
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+});
