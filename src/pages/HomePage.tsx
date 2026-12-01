@@ -7,7 +7,6 @@ import type {
 } from "../lib/api";
 import { PortalHero, PortalPageShell, PortalSectionHeader } from "../components/portal";
 import { AirQuickView } from "../components/AirQuickView";
-import { formatAurassureLocalTime, stationCollectionLabel, useAurassureStationStatus } from "../hooks/useAurassureStationStatus";
 
 const REPORT_KIND_LABEL: Record<ReportDocument["kind"], string> = {
   relatorio: "Relatório",
@@ -17,7 +16,8 @@ const REPORT_KIND_LABEL: Record<ReportDocument["kind"], string> = {
 };
 
 const navCards = [
-  { to: "/dados", label: "Dados", copy: "Três estações UFF/Aurassure e suas leituras preliminares.", tone: "blue", icon: "chart" },
+  { to: "/mapa", label: "Mapa e Atlas dos Bairros", copy: "Compare bairros de Volta Redonda (Censo 2022), saneamento e estações.", tone: "green", icon: "chart" },
+  { to: "/dados", label: "Dados", copy: "Três estações UFF/Aurassure, cobertura real e séries em revisão.", tone: "blue", icon: "chart" },
   { to: "/acervo", label: "Acervo", copy: "Documentos, publicações e materiais técnicos.", tone: "green", icon: "archive" },
   { to: "/relatorios", label: "Relatórios", copy: "Relatórios, notas técnicas, boletins e anexos oficiais.", tone: "blue", icon: "file" },
   { to: "/agenda", label: "Agenda", copy: "Eventos, reuniões e atividades do projeto.", tone: "green", icon: "calendar" },
@@ -67,7 +67,6 @@ function formatDate(value?: string | null) {
 }
 
 export function HomePage() {
-  const { stations: aurassureStations, loading: stationStatusLoading, savedAt: stationStatusSavedAt } = useAurassureStationStatus();
   const [events, setEvents] = useState<Event[]>([]);
   const [pastEvents, setPastEvents] = useState<Event[]>([]);
   const [reports, setReports] = useState<ReportDocument[]>([]);
@@ -141,7 +140,7 @@ export function HomePage() {
           <div className="space-y-5">
             <p className="home-intro">
               Plataforma pública da UFF para pesquisa, análise e divulgação de dados ambientais com transparência,
-              rigor técnico e compromisso social. As três estações UFF/Aurassure fornecem leituras preliminares de partículas, com limitações de precisão.
+              rigor técnico e compromisso social. As três estações UFF/Aurassure já enviam dados ao sistema; a publicação das concentrações depende de validação técnica.
             </p>
 
             <form
@@ -180,6 +179,7 @@ export function HomePage() {
                   <Link to="/qualidade-ar/inea">Radar do Ar</Link>
                 </>
               )}
+              <Link to="/mapa">Comparar bairros</Link>
               <Link to="/conversar">Atividades recentes</Link>
             </div>
 
@@ -234,38 +234,6 @@ export function HomePage() {
               </svg>
             </div>
 
-            <section className="home-now" aria-label="Situação das três estações UFF/Aurassure" aria-live="polite">
-              <div className="home-now-head">
-                <h2>Rede UFF/Aurassure</h2>
-                <span><i />{stationStatusSavedAt ? "Consulta salva" : aurassureStations.length ? "Cobertura consultável" : stationStatusLoading ? "Consultando rede" : "Rede indisponível"}</span>
-              </div>
-              <div className="home-now-list">
-                {[
-                  { id: 46560, name: "UFF", neighborhood: "Vila Santa Cecília" },
-                  { id: 46561, name: "IFRJ", neighborhood: "Nossa Senhora das Graças" },
-                  { id: 46562, name: "CRIAAD", neighborhood: "Vila Mury" }
-                ].map((station) => {
-                  const status = aurassureStations.find((item) => item.station_id === station.id);
-                  const coverage = status ? Number(status.coverage_24h_percent) : null;
-                  return (
-                    <div className="home-now-row" key={station.id}>
-                      <span className="home-now-icon"><Icon name="chart" /></span>
-                      <div>
-                        <strong>{station.name} · {station.neighborhood}</strong>
-                        <small>{status
-                          ? stationCollectionLabel(status) + " · última medição " + formatAurassureLocalTime(status.last_measured_at)
-                          : stationStatusLoading ? "Consultando dados operacionais…" : "Status indisponível no momento"}</small>
-                      </div>
-                      <em>{coverage !== null && Number.isFinite(coverage) ? coverage.toLocaleString("pt-BR", { maximumFractionDigits: 1 }) + "%" : "—"}</em>
-                    </div>
-                  );
-                })}
-              </div>
-              <p className="mt-3 text-xs leading-relaxed text-slate-300">
-                {stationStatusSavedAt ? `Consulta salva em ${formatAurassureLocalTime(stationStatusSavedAt)}; os dados podem estar desatualizados. ` : ""}Percentuais: presença de médias de 15 minutos nas últimas 24 horas. Concentrações são preliminares.
-              </p>
-              <Link to="/dados" className="home-now-link">Ver as três estações integradas <span>+</span></Link>
-            </section>
           </div>
         }
       />

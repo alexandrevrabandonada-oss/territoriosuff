@@ -3,6 +3,7 @@ import uPlot from "uplot";
 import "uplot/dist/uPlot.min.css";
 import { useRadarReleaseMetadata } from "../../data/air/useRadarReleaseMetadata";
 import { RadarEvidenceStateBlock } from "../../pages/air/radar/RadarEvidenceStateBlock";
+import { AccessibleSeriesTable } from "../AccessibleSeriesTable";
 
 type AqiChartPoint = {
   ts: string;
@@ -205,6 +206,7 @@ export function AqiChart({ data }: AqiChartProps) {
           className="pointer-events-none absolute z-10 hidden max-w-[200px] rounded-xl border border-slate-200/50 bg-white/95 px-3 py-2 text-xs leading-relaxed text-slate-800 shadow-xl backdrop-blur-md whitespace-pre-line"
         />
       </div>
+      <AccessibleSeriesTable timestamps={Array.from(alignedData[0], value => new Date(Number(value) * 1000).toISOString())} series={[{ label: "IQA", unit: "índice", values: Array.from(alignedData[1]) }]} />
 
       <RadarEvidenceStateBlock
         state="partial"

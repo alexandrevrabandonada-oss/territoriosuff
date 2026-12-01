@@ -42,6 +42,19 @@ export default tseslint.config(
     }
   },
   {
+    files: ["**/*.cjs"],
+    languageOptions: {
+      sourceType: "commonjs",
+      globals: {
+        ...globals.node
+      }
+    },
+    rules: {
+      "@typescript-eslint/no-require-imports": "off",
+      "no-redeclare": "off"
+    }
+  },
+  {
     files: ["tools/**/*.mjs"],
     rules: {
       "preserve-caught-error": "off"

@@ -5,21 +5,23 @@ export type SiteRouteMetadata = {
   path: string;
   title: string;
   description: string;
+  indexing?: "index" | "noindex";
 };
 
 export const STATIC_ROUTE_METADATA: SiteRouteMetadata[] = [
   { path: "/", title: "SEMEAR UFF | Transparência pública ambiental", description: "Portal público da UFF para dados ambientais, qualidade do ar, memória territorial, participação social e transparência em Volta Redonda." },
   { path: "/alertas", title: "Central de Alertas | SEMEAR", description: "Configure alertas públicos de qualidade do ar com limites, horários de silêncio e critérios transparentes de notificação." },
   { path: "/dados", title: "Leituras SEMEAR UFF e Aurassure | SEMEAR", description: "Veja a disponibilidade real, a cobertura de coleta e os horários de UFF, IFRJ e CRIAAD. Concentrações de poluentes continuam sob validação técnica." },
-  { path: "/dados/piloto", title: "Painel piloto anterior | SEMEAR", description: "Arquivo da interface de monitoramento piloto anterior, não correspondente às três estações UFF/Aurassure atualmente integradas." },
+  { path: "/dados/piloto", title: "Painel piloto anterior | SEMEAR", description: "Arquivo da interface de monitoramento piloto anterior, não correspondente às três estações UFF/Aurassure atualmente integradas.", indexing: "noindex" },
   { path: "/qualidade-ar", title: "Portal de Qualidade do Ar | SEMEAR", description: "Acesse o Radar INEA e a rede complementar UFF/Aurassure, com três estações integradas e concentrações ainda sob validação técnica." },
   { path: "/qualidade-ar/uff", title: "Rede UFF / Aurassure | SEMEAR", description: "Conheça as três estações UFF integradas à plataforma Aurassure e consulte apenas séries de qualidade do ar revisadas e aprovadas para publicação." },
   { path: "/qualidade-ar/inea", title: "Radar INEA | SEMEAR", description: "Explore mapa, histórico, cobertura, território e metodologia da base pública de qualidade do ar do INEA em Volta Redonda." },
   { path: "/qualidade-ar/inea/analises", title: "Análises INEA | SEMEAR", description: "Sínteses históricas auditáveis sobre cobertura, classificação, estações, lacunas e poluentes da base pública do INEA." },
   { path: "/qualidade-ar/inea/metodologia", title: "Metodologia e dados abertos INEA | SEMEAR", description: "Conheça fontes, cálculos, critérios de validade, limitações, versões e downloads abertos usados no Radar INEA." },
+  { path: "/investigacao", title: "Caderno de investigação científica | SEMEAR", description: "Organize perguntas, evidências, proveniência e limitações em rascunhos locais de investigação.", indexing: "noindex" },
   { path: "/agenda", title: "Agenda pública | SEMEAR", description: "Acompanhe atividades, encontros, escutas e eventos públicos do Projeto UFF SEMEAR no território." },
   { path: "/conversar", title: "Conversas e atividades | SEMEAR", description: "Consulte memórias de campo, rodas de conversa e atividades, ou envie um relato ambiental ao SEMEAR." },
-  { path: "/mapa", title: "Mapa de monitoramento | SEMEAR", description: "Localize estações e consulte a cobertura territorial das leituras ambientais disponíveis no portal SEMEAR." },
+  { path: "/mapa", title: "Mapa de referências Aurassure | SEMEAR", description: "Consulte a situação preliminar das três estações Aurassure e os endereços institucionais de referência. Os pontos do mapa não representam a localização confirmada dos sensores." },
   { path: "/inscricoes", title: "Inscrições | SEMEAR", description: "Consulte e acompanhe inscrições vinculadas às atividades públicas promovidas pelo Projeto UFF SEMEAR." },
   { path: "/sobre", title: "Sobre o Projeto UFF SEMEAR", description: "Conheça objetivos, princípios, equipe, atuação territorial e compromissos públicos do Projeto UFF SEMEAR." },
   { path: "/transparencia", title: "Transparência e devolutiva pública | SEMEAR", description: "Acompanhe presença territorial, atividades, escutas, prioridades e devolutivas públicas organizadas pelo SEMEAR." },

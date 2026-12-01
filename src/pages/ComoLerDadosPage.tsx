@@ -174,6 +174,61 @@ export function ComoLerDadosPage() {
         </div>
       </SurfaceCard>
 
+      <section aria-labelledby="origem-das-series">
+        <SurfaceCard className="portal-list-panel p-5 md:p-7">
+          <h2 id="origem-das-series" className="text-xl font-black text-text-primary">Origem e cobertura das séries</h2>
+          <dl className="mt-4 grid gap-4 md:grid-cols-3">
+            <div>
+              <dt className="font-bold text-text-primary">Histórico oficial do INEA</dt>
+              <dd className="mt-1 text-sm leading-relaxed text-text-secondary">
+                A planilha pública de IQA consultada tem registros de Volta Redonda até fevereiro de 2025.
+                Consulte o período e a fonte de cada série no Radar INEA.
+              </dd>
+            </div>
+            <div>
+              <dt className="font-bold text-text-primary">Cópia WebLakes sob revisão</dt>
+              <dd className="mt-1 text-sm leading-relaxed text-text-secondary">
+                De março de 2025 a maio de 2026, entre 87,48% e 95,32% das horas esperadas tinham uma leitura utilizável,
+                conforme a estação e o poluente (MP10 ou MP2,5). A maior lacuna foi de 326 horas no Retiro.
+                A conferência com as linhas de origem preservadas no cache não equivale a homologação oficial.
+              </dd>
+            </div>
+            <div>
+              <dt className="font-bold text-text-primary">Medições preliminares Aurassure</dt>
+              <dd className="mt-1 text-sm leading-relaxed text-text-secondary">
+                As estações do piloto têm cobertura própria. Consulte a última coleta e as limitações de cada estação no
+                {" "}<Link className="font-bold underline" to="/dados/piloto">painel do piloto</Link>.
+              </dd>
+            </div>
+          </dl>
+          <p className="mt-4 text-sm leading-relaxed text-text-secondary">
+            Uma hora sem leitura utilizável indica uma lacuna de informação. Ela não informa quanto havia de poluição
+            naquele momento nem permite identificar suas fontes.
+          </p>
+        </SurfaceCard>
+      </section>
+
+      <section aria-labelledby="contexto-da-medicao">
+        <SurfaceCard className="portal-list-panel p-5 md:p-7">
+          <h2 id="contexto-da-medicao" className="text-xl font-black text-text-primary">Investigue uma janela de medição</h2>
+          <ol className="mt-3 list-decimal space-y-3 pl-5 text-sm leading-relaxed text-text-secondary">
+            <li>Anote a estação, o poluente e o intervalo com fuso horário. Confira a cobertura antes de comparar períodos.</li>
+            <li>
+              Consulte os <a className="font-bold underline" href="https://portal.inmet.gov.br/dadoshistoricos">dados históricos do INMET</a>
+              {" "}para vento e chuva. Registre a estação meteorológica usada e confira distância, período e horários coincidentes.
+            </li>
+            <li>
+              Use os <a className="font-bold underline" href="https://www.ibge.gov.br/cidades-e-estados/rj/volta-redonda.html">indicadores do IBGE para Volta Redonda</a>
+              {" "}como contexto municipal e consulte os <Link className="font-bold underline" to="/acervo">estudos do Acervo</Link> para a escala de cada pesquisa.
+              Registre a área estudada e o ano de referência antes de associar o estudo a uma estação.
+            </li>
+          </ol>
+          <p className="mt-4 text-sm leading-relaxed text-text-secondary">
+            Coincidências com chuva, vento ou atividades no território ajudam a formular perguntas. Atribuir uma fonte ou estimar exposição exige evidência adicional.
+          </p>
+        </SurfaceCard>
+      </section>
+
       <section className="grid gap-6 lg:grid-cols-[1.05fr_0.95fr]">
         <SurfaceCard className="portal-list-panel p-6 md:p-7">
           <PortalSectionHeader

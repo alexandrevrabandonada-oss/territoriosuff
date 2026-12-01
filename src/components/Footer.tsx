@@ -7,7 +7,7 @@ export function Footer() {
         <div className="site-footer-brand">
           <img src="/brand/uff-logo.svg" alt="Universidade Federal Fluminense" width="64" height="64" loading="lazy" />
           <span aria-hidden="true" />
-          <img src="/brand/semear-logo.svg" alt="Projeto UFF SEMEAR" width="72" height="72" loading="lazy" />
+          <img src="/brand/semear-logo-oficial-256.png" alt="Projeto UFF SEMEAR" width="72" height="72" loading="lazy" />
         </div>
 
         <p>Plataforma pública-universitária de referência para monitoramento ambiental e climático.</p>

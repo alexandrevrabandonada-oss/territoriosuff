@@ -1,0 +1,23 @@
+const fs=require('fs'), path=require('path'), crypto=require('crypto');
+const base=path.resolve(process.argv[2]), target=path.resolve(process.argv[3]), dist=path.resolve(process.argv[4]);
+if(fs.existsSync(target)) throw Error('staging already exists');
+const sha256=p=>crypto.createHash('sha256').update(fs.readFileSync(p)).digest('hex');
+const homeSource=path.join(dist,'index.html'), sourceHash=sha256(homeSource);
+function inventory(dir){const result={};function walk(current){for(const item of fs.readdirSync(current,{withFileTypes:true})){const file=path.join(current,item.name);if(item.isDirectory())walk(file);else if(item.isFile())result[path.relative(dir,file)]=sha256(file);else throw Error('unexpected non-file '+file)}}walk(dir);return result}
+const before=inventory(base);
+fs.cpSync(base,target,{recursive:true,errorOnExist:true});
+fs.copyFileSync(homeSource,path.join(target,'index.html'));
+if(sha256(homeSource)!==sourceHash||sha256(path.join(target,'index.html'))!==sourceHash)throw Error('home changed during copy');
+const sw=path.join(target,'sw.js');let text=fs.readFileSync(sw,'utf8');
+const revision=crypto.createHash('md5').update(fs.readFileSync(path.join(target,'index.html'))).digest('hex');
+let count=0;text=text.replace(/(\{"revision":")[^"]+(","url":"index\.html"\})/g,(_,a,b)=>{count++;return a+revision+b});
+if(count!==1)throw Error(`expected one index revision, got ${count}`);
+let slashCount=0;text=text.replace(/(\{"revision":")[^"]+(","url":"\/"\})/g,(_,a,b)=>{slashCount++;return a+`home-${revision}`+b});
+if(slashCount!==1)throw Error(`expected one slash revision, got ${slashCount}`);
+fs.writeFileSync(sw,text);
+const after=inventory(base),copied=inventory(target);
+if(JSON.stringify(before)!==JSON.stringify(after))throw Error('base changed during assembly');
+if(Object.keys(before).length!==Object.keys(copied).length||Object.keys(before).some(p=>!['index.html','sw.js'].includes(p)&&before[p]!==copied[p]))throw Error('unexpected copied-file mismatch');
+const result=require('child_process').spawnSync(process.execPath,[path.join(__dirname,'semear-release-guard.cjs'),target,dist,base],{stdio:'inherit'});
+if(result.status!==0)throw Error('release guard failed; staging must not be frozen');
+console.log(`index revision ${revision}`);
