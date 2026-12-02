@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { IconShell, SurfaceCard } from "../../components/BrandSystem";
 import { MethodologyNotice } from "../../components/air/MethodologyNotice";
+import { IndicatorProvenancePanel } from "../../components/scientific/IndicatorProvenancePanel";
 import { useRadarReleaseMetadata } from "../../data/air/useRadarReleaseMetadata";
 
 export function RadarLandingPage() {
@@ -92,14 +93,20 @@ export function RadarLandingPage() {
         </SurfaceCard>
       </section>
 
+      {/* Scientific provenance & nature of indicators */}
+      <IndicatorProvenancePanel
+        indicatorIds={["inea-iqar-historico", "uff-aurassure-operacao", "meteorologia-inmet-cemaden-nasa"]}
+        title="Entenda os indicadores de ar e meteorologia"
+        subtitle="Compare a origem, a frequência de atualização e os limites entre medições de estação (INEA/UFF) e reanálise meteorológica modelada."
+      />
+
       {/* Daily bulletin archive for the complementary Aurassure sensors */}
       <SurfaceCard className="portal-list-panel border border-border-subtle p-6 md:p-8">
         <p className="text-xs font-black uppercase tracking-[0.12em] text-brand-primary">Boletins dos sensores · 29 e 30/10/2026</p>
-        <h2 className="mt-2 text-xl font-black text-text-primary">Monitoramento cidadão: consolidação de três sensores Aurassure</h2>
+        <h2 className="mt-2 text-xl font-black text-text-primary">Boletins históricos em revisão metodológica</h2>
         <p className="mt-3 text-sm leading-relaxed text-text-secondary">
-          Dados de PM2.5 e NO₂ de Vila Santa Cecília, Nossa Senhora das Graças e Vila Mury.
-          Compare médias, máximos de 15 minutos, disponibilidade e limitações metodológicas.
-          Estas leituras complementares não substituem os índices oficiais do INEA.
+          As versões anteriores estão em revisão quanto às unidades, à qualidade das medições e ao escopo de divulgação.
+          Os avisos preservam o histórico da retificação; não representam uma conclusão sobre a origem dos sinais.
         </p>
         <div className="mt-5 flex flex-wrap gap-3">
           <Link
@@ -112,14 +119,20 @@ export function RadarLandingPage() {
             href="/boletins/2026-10-30-aurassure.html"
             className="inline-flex min-h-[44px] items-center justify-center rounded-xl bg-brand-primary px-5 py-2 text-xs font-black uppercase tracking-[0.12em] text-white hover:bg-brand-primary-dark"
           >
-            Boletim 30/10
+            Aviso de revisão · 30/10
           </a>
           <a
             href="/boletins/2026-10-29-aurassure.html"
             className="inline-flex min-h-[44px] items-center justify-center rounded-xl border border-border-subtle bg-white px-5 py-2 text-xs font-black uppercase tracking-[0.12em] text-text-primary hover:bg-slate-50"
           >
-            Boletim 29/10
+            Aviso de revisão · 29/10
           </a>
+          <Link
+            to="/investigacao"
+            className="inline-flex min-h-[44px] items-center justify-center rounded-xl border border-border-subtle bg-white px-5 py-2 text-xs font-black uppercase tracking-[0.12em] text-text-primary hover:bg-slate-50"
+          >
+            Abrir caderno de investigação local
+          </Link>
         </div>
       </SurfaceCard>
     </section>

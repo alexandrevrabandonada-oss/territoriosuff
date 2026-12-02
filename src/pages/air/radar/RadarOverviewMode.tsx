@@ -7,7 +7,7 @@ import { summarizeStationGovernance } from "./RadarGovernanceModel";
 import { RadarEvidenceStateBlock } from "./RadarEvidenceStateBlock";
 import { RadarEvidenceBadge } from "./RadarEvidenceBadge";
 import { RadarNextReadingCard } from "./RadarNextReadingCard";
-import type { BreakdownItem, LatestResult, SummaryStats, RadarComparisonTab, RadarMode, StationMetadataItem } from "./RadarTypes";
+import type { BreakdownItem, LatestResult, RadarComparisonTab, RadarMode, StationMetadataItem } from "./RadarTypes";
 import { getIneaClassificationStyle } from "./RadarTypes";
 import { RadarModeFooter } from "./RadarModeFooter";
 
@@ -19,12 +19,10 @@ interface RankingRow extends BreakdownItem {
 interface RadarOverviewModeProps {
   latestData: LatestResult[];
   sortedRankings: RankingRow[];
-  displaySummary: SummaryStats;
   stationMetadata: StationMetadataItem[];
   onOpenLai: () => void;
   onNavigate: (mode: RadarMode, tab?: RadarComparisonTab) => void;
   onTop: () => void;
-  onScrollToRecommendations: () => void;
 }
 
 function buildHistoricalSynthesis() {
@@ -80,8 +78,7 @@ export function RadarOverviewMode({
   stationMetadata,
   onOpenLai,
   onNavigate,
-  onTop,
-  onScrollToRecommendations
+  onTop
 }: RadarOverviewModeProps) {
   const governance = summarizeStationGovernance(stationMetadata);
   const topPollutantShort = historicalSynthesis.topHistoricalPollutant;
@@ -317,7 +314,7 @@ export function RadarOverviewMode({
             >
               <div>
                 <div className="text-[10px] font-black uppercase tracking-[0.16em] text-rose-700">Justiça ambiental</div>
-                <div className="mt-1 text-sm font-black text-rose-950">Ver territórios prioritários</div>
+                <div className="mt-1 text-sm font-black text-rose-950">Consultar o Atlas territorial</div>
               </div>
               <span className="text-rose-700">→</span>
             </button>
@@ -368,7 +365,7 @@ export function RadarOverviewMode({
                 <div className="text-[10px] font-black uppercase tracking-[0.16em] text-emerald-700">Qual próximo passo</div>
                 <div className="mt-2 text-base font-black text-emerald-950">Comparar com território e séries</div>
                 <p className="mt-1 text-[11px] font-semibold leading-relaxed text-emerald-800/80">
-                  Não pare na última leitura: valide padrão histórico, cobertura e exposição social.
+                  Não pare na última leitura: valide o padrão histórico, confira a cobertura e consulte o contexto territorial.
                 </p>
               </div>
             </div>
@@ -528,7 +525,7 @@ export function RadarOverviewMode({
               onClick={() => onNavigate("TERRITORY")}
               className="inline-flex min-h-11 w-full cursor-pointer items-center justify-center rounded-xl bg-emerald-700 text-xs font-black uppercase text-white shadow-md shadow-emerald-800/20 transition-all hover:scale-[1.02] hover:bg-emerald-800"
             >
-              Ver Bairros Prioritários →
+              Consultar Bairros e Setores →
             </button>
           </div>
 
@@ -576,64 +573,6 @@ export function RadarOverviewMode({
             >
               Ver análise técnica completa
             </Link>
-          </div>
-        </div>
-      </section>
-
-      <section className="space-y-6 border-t border-slate-200/60 pt-4">
-        <div className="space-y-2">
-          <h3 className="flex items-center gap-2 text-base font-black tracking-tight text-slate-800">
-            <span>💡 Três Formas de Usar Este Observatório</span>
-          </h3>
-          <p className="max-w-2xl text-xs font-semibold text-slate-500">
-            Seja você morador, pesquisador ou gestor público, veja como direcionar o uso desses dados abertos.
-          </p>
-        </div>
-
-        <div className="grid gap-6 md:grid-cols-3">
-          <div className="card-leitura flex flex-col justify-between space-y-3 rounded-2xl p-5 transition-all duration-300 hover:scale-[1.01] hover:shadow-md">
-            <div className="space-y-2">
-              <h3 className="flex items-center gap-1.5 text-sm font-black text-slate-800"><span>👥</span> Como cidadão</h3>
-              <p className="text-xs font-semibold leading-relaxed text-slate-500">
-                Explore o mapa interativo para conferir os indicadores de poluição no seu bairro. Compartilhe as análises com vizinhos para fomentar a conscientização local e cobrar melhorias.
-              </p>
-            </div>
-            <button
-              onClick={() => onNavigate("MAP")}
-              className="inline-flex min-h-[32px] w-full cursor-pointer items-center justify-center rounded-xl bg-slate-100 text-[10px] font-black uppercase text-slate-700 transition-all hover:bg-slate-200/80"
-            >
-              Ir para o Mapa
-            </button>
-          </div>
-
-          <div className="card-leitura flex flex-col justify-between space-y-3 rounded-2xl p-5 transition-all duration-300 hover:scale-[1.01] hover:shadow-md">
-            <div className="space-y-2">
-              <h3 className="flex items-center gap-1.5 text-sm font-black text-slate-800"><span>📝</span> Como pesquisador/jornalista</h3>
-              <p className="text-xs font-semibold leading-relaxed text-slate-500">
-                Baixe as planilhas históricas consolidadas em formato aberto (CSV). Consulte as notas metodológicas, atente-se às limitações instrumentais e cite as fontes de forma honesta.
-              </p>
-            </div>
-            <button
-              onClick={() => onNavigate("METHODOLOGY")}
-              className="inline-flex min-h-[32px] w-full cursor-pointer items-center justify-center rounded-xl bg-slate-100 text-[10px] font-black uppercase text-slate-700 transition-all hover:bg-slate-200/80"
-            >
-              Acessar Dados Abertos
-            </button>
-          </div>
-
-          <div className="card-leitura flex flex-col justify-between space-y-3 rounded-2xl p-5 transition-all duration-300 hover:scale-[1.01] hover:shadow-md">
-            <div className="space-y-2">
-              <h3 className="flex items-center gap-1.5 text-sm font-black text-slate-800"><span>🏛️</span> Como poder público</h3>
-              <p className="text-xs font-semibold leading-relaxed text-slate-500">
-                Use os mapeamentos de vulnerabilidade social para priorizar o atendimento de saúde nas UBS. Planeje cortinas de vegetação urbana e audite o funcionamento operacional dos sensores.
-              </p>
-            </div>
-            <button
-              onClick={onScrollToRecommendations}
-              className="inline-flex min-h-[32px] w-full cursor-pointer items-center justify-center rounded-xl bg-slate-100 text-[10px] font-black uppercase text-slate-700 transition-all hover:bg-slate-200/80"
-            >
-              Ver Recomendações
-            </button>
           </div>
         </div>
       </section>

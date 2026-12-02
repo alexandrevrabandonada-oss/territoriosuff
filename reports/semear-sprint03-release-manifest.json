@@ -1,0 +1,1261 @@
+{
+  "schema": "semear.release-manifest.v1",
+  "candidate": "official-candidate-sprint03-d85774f",
+  "sourceCommit": "3ab16d484b34d68947a6b33e68818184e058197a",
+  "baselineDeployment": "d0c002a7-2f7c-4d03-ba2b-d822475bc8ca",
+  "baselineArtifact": "official-candidate-1b33eb2",
+  "fileCount": 241,
+  "totalBytes": 33370107,
+  "comparison": {
+    "baselineFileCount": 242,
+    "commonFileCount": 148,
+    "commonChangedFileCount": 41,
+    "baselineOnlyFileCount": 94,
+    "candidateOnlyFileCount": 93,
+    "baselineOnlySample": [
+      "assets/AcervoItemPage-BTpIXytd.js",
+      "assets/AcervoListPage-DR9xrGU4.js",
+      "assets/AcervoPage-5tS7SMEt.js",
+      "assets/AcervoTimelinePage-DYUH4Dzt.js",
+      "assets/AdminAcervoEditPage-BnwwRakC.js",
+      "assets/AdminAcervoListPage-DNSnqdd-.js",
+      "assets/AdminActivitiesEditPage-D00Dp89U.js",
+      "assets/AdminActivitiesListPage-BMFuaNEj.js"
+    ],
+    "candidateOnlySample": [
+      "assets/AcervoItemPage-AXG1wkX3.js",
+      "assets/AcervoListPage-LVe0xwWc.js",
+      "assets/AcervoPage-BgiwHsqF.js",
+      "assets/AcervoTimelinePage-B9qbU-rn.js",
+      "assets/AdminAcervoEditPage-HliOLjhK.js",
+      "assets/AdminAcervoListPage-CPGvqXn5.js",
+      "assets/AdminActivitiesEditPage-DsnRXWme.js",
+      "assets/AdminActivitiesListPage-BrcX8K4f.js"
+    ]
+  },
+  "checks": {
+    "expectedSupabaseProject": true,
+    "onePublicPublishableClientKey": true,
+    "noPrivateSupabaseKeyPrefix": true,
+    "noTestInvalidHost": true,
+    "noSqlInStaticPackage": true,
+    "noEnvFiles": true,
+    "mapCanonicalOfficial": true,
+    "pilotNoindexAndAbsentFromSitemap": true,
+    "adminShellNoindexAndClientRendered": true,
+    "noStaleReportsShell": true,
+    "reportsRewriteToNewBuild": true,
+    "workerNoindexAndSelectiveHsts": true,
+    "cspReportOnlyPreserved": true,
+    "workerUnchangedFromProductionBaseline": true,
+    "oldBaselineOnlyIsSupersededAssetsPlusLegacyReportsShell": true,
+    "newOnlyFilesAreNewHashedAssets": true
+  },
+  "files": [
+    {
+      "path": ".well-known/README.md",
+      "bytes": 1299,
+      "sha256": "bc933c3ce68a6fa95ff37df92ea268faeb2c8f6d99f984b81210762c41a7aed2"
+    },
+    {
+      "path": ".well-known/assetlinks.json.example",
+      "bytes": 287,
+      "sha256": "2fd7e5be2b09006c8758467cd8c28c5c0865860933dd8dc1d8f822abc76be772"
+    },
+    {
+      "path": "404.html",
+      "bytes": 912,
+      "sha256": "a4d89c382636b8fe4c163207e0be8b654cad90fa56735d100d0a97602f0c3c30"
+    },
+    {
+      "path": "_headers",
+      "bytes": 801,
+      "sha256": "6aac8069af87c612d48815e5c1eff12b10880f74b9c37041fa809830f3601d36"
+    },
+    {
+      "path": "_redirects",
+      "bytes": 2560,
+      "sha256": "5d6988ef88789f90d18e024b516c0133b419b13068327153edc6c7c9fbb8e7df"
+    },
+    {
+      "path": "_routes.json",
+      "bytes": 1053,
+      "sha256": "c45d4e923e9c97e9df26198c1cca19f1c1df915c26297efc94f79d3be009c1fa"
+    },
+    {
+      "path": "_seo/acervo--linha.html",
+      "bytes": 3024,
+      "sha256": "974ee33a47ce06712ab237fc0c31332623a3c2ceca22092cd2cbf1a37edc36ea"
+    },
+    {
+      "path": "_seo/acervo.html",
+      "bytes": 2997,
+      "sha256": "ac428bebf0227fd4f0fae6fc2a9da31eb9bdce37b1b86992f804126a949b7fb0"
+    },
+    {
+      "path": "_seo/agenda.html",
+      "bytes": 2973,
+      "sha256": "f2d44a69760b56365432c082f3dcacc1af0abea23788199fb4a489e0af15be59"
+    },
+    {
+      "path": "_seo/alertas.html",
+      "bytes": 3071,
+      "sha256": "e3f96ef59caa831f60a8e7e534e9f4c04db4f27d87fcc5f51c97513ebbafd1e4"
+    },
+    {
+      "path": "_seo/apresentacao.html",
+      "bytes": 3084,
+      "sha256": "0f68d1469e6c3abe39855664401d9b0365de4660f95054d3f76a56d1e951c39e"
+    },
+    {
+      "path": "_seo/blog.html",
+      "bytes": 3017,
+      "sha256": "1ae81267b948f517d91f4fa693bb1df045eab2b7a3f9be91c61d36aab0e7ab5e"
+    },
+    {
+      "path": "_seo/buscar.html",
+      "bytes": 2958,
+      "sha256": "52103eb0ace7baf9102171ccf5c53244cf6322c600123b9198116e3c60590b55"
+    },
+    {
+      "path": "_seo/como-ler-dados.html",
+      "bytes": 3049,
+      "sha256": "a10328c22e91450d5f0b7627b46e0a6a3fb79292b1449d4aef689acc297072ab"
+    },
+    {
+      "path": "_seo/como-participar.html",
+      "bytes": 3051,
+      "sha256": "beda52d01a79dfe010f8aa6229ce8e7e9f653e5276504ca4e5e75403c5a1544f"
+    },
+    {
+      "path": "_seo/conversar.html",
+      "bytes": 3006,
+      "sha256": "0fd32f47f8e5a03da5ddc08df645e1e557e6bd1e78a721c5f8dde31451e53e96"
+    },
+    {
+      "path": "_seo/dados--piloto.html",
+      "bytes": 3113,
+      "sha256": "94b66674fa58e426c30d3ac09c5289761c9af9d7dbcded21a525e9015625ca88"
+    },
+    {
+      "path": "_seo/dados.html",
+      "bytes": 45618,
+      "sha256": "eedf46a029d5f05066b230fc0b13945f36dac54b3ee22919d260dd0bc9bde2d3"
+    },
+    {
+      "path": "_seo/dossies.html",
+      "bytes": 2987,
+      "sha256": "e23a5cfdc5f3232d75eeaa457612ce236f0dc6402181734ae4178ce8cfa7dd4e"
+    },
+    {
+      "path": "_seo/governanca.html",
+      "bytes": 3056,
+      "sha256": "814c7066953fa8bfed3e818e6ff2894dc6e732659c31ccbfef1039198b67601d"
+    },
+    {
+      "path": "_seo/imprensa.html",
+      "bytes": 3052,
+      "sha256": "1ab0e2e90bcdcdfd36c2c16ceb666b224985bfab150b39ac6f582d217d560c28"
+    },
+    {
+      "path": "_seo/inscricoes.html",
+      "bytes": 2993,
+      "sha256": "c9b3f2700f8cf596c5d5db0772a6e108b2128eef55dc8e807e503acf9811fba0"
+    },
+    {
+      "path": "_seo/mapa.html",
+      "bytes": 42698,
+      "sha256": "2b30cd79f2d1c5fb007a0e3f43b21bb1a87c01b1937b9c9b02af31bc26763dee"
+    },
+    {
+      "path": "_seo/offline.html",
+      "bytes": 2963,
+      "sha256": "eabf598f81fcae5fd161b366291345990e7c9eff701cca8ea7e6ce1c79eb6235"
+    },
+    {
+      "path": "_seo/privacidade-lgpd.html",
+      "bytes": 3035,
+      "sha256": "73f986fcae9704354abfec22caab905a7740fb5a76fcce8b65c4a355eadafd22"
+    },
+    {
+      "path": "_seo/programa-uff-territorio.html",
+      "bytes": 3118,
+      "sha256": "4c4332a88be1c0725c614f61a57b57ffa14cfb9692e0dd5a05e1643ac74c6649"
+    },
+    {
+      "path": "_seo/qualidade-ar--inea--analises.html",
+      "bytes": 3091,
+      "sha256": "4fa03875c937039ffd8f8b2fc7bc68d1bc381d016fa177edb128f66bfbf3985a"
+    },
+    {
+      "path": "_seo/qualidade-ar--inea--metodologia.html",
+      "bytes": 3124,
+      "sha256": "9982913644ff46e177bd237c34fbaf7bfd97978ff1e0b55daa2468f3e0629fee"
+    },
+    {
+      "path": "_seo/qualidade-ar--inea.html",
+      "bytes": 3058,
+      "sha256": "a65cea88b59bb9eb0a4ba64603cfdbc3ef5f8a7e529f8ec1a7b2c076e13e09e7"
+    },
+    {
+      "path": "_seo/qualidade-ar--uff.html",
+      "bytes": 3173,
+      "sha256": "0d79fcf90fb75d054ab255ca9e2893bf508a8a8cd0877d68b4e543a4ae84172a"
+    },
+    {
+      "path": "_seo/qualidade-ar.html",
+      "bytes": 3135,
+      "sha256": "2bc55a80b8edfa477965f146241fbb7b856c59189994c93decddc4f6c86d57db"
+    },
+    {
+      "path": "_seo/relatorios.html",
+      "bytes": 40203,
+      "sha256": "41916b27108811bdcbcd7c8d1c66ab5d9d82335cf7a5ffbd447e23a7ceaec7d9"
+    },
+    {
+      "path": "_seo/sobre.html",
+      "bytes": 3013,
+      "sha256": "45d05e83cda0ca92aaa66815c61490a9c521124c22b83e9222a1d6e759b27f0c"
+    },
+    {
+      "path": "_seo/status.html",
+      "bytes": 3054,
+      "sha256": "d8176eb2479a984ad253c29952e496c9259b4b975919441700bc6ae33dcb8586"
+    },
+    {
+      "path": "_seo/transparencia.html",
+      "bytes": 94105,
+      "sha256": "11f0a32244068be122112911095169e3cf9f255452ab3c01bf798abd2dd71af6"
+    },
+    {
+      "path": "_worker.js",
+      "bytes": 44011,
+      "sha256": "028dd9f3c109cfdfcfc1c3c186adee91158458557d50a2f20b84debde6b22da7"
+    },
+    {
+      "path": "app-shell.html",
+      "bytes": 46295,
+      "sha256": "1ca45ffb49145f27528e80962a8c84497ae172093fcfe41b450d73daf59b3bb5"
+    },
+    {
+      "path": "assets/AcervoItemPage-AXG1wkX3.js",
+      "bytes": 23781,
+      "sha256": "bca42fb1fff79de7406ded076d383baf00a7af9596692fc0e0bb691f65b7c167"
+    },
+    {
+      "path": "assets/AcervoListPage-LVe0xwWc.js",
+      "bytes": 16459,
+      "sha256": "e3f01570e6f459ce935cf094a8ac0b7d8ae9a21f8e250df0f1d0e54b434079db"
+    },
+    {
+      "path": "assets/AcervoPage-BgiwHsqF.js",
+      "bytes": 5711,
+      "sha256": "e8686a50f4041ea735f58cd2633eab804ce3306f5b80393052ee08ceed35740f"
+    },
+    {
+      "path": "assets/AcervoTimelinePage-B9qbU-rn.js",
+      "bytes": 7071,
+      "sha256": "ab72b74f90e9b815d65755c5cfe2638deeb14c67fd68fbdca984625b4984d89c"
+    },
+    {
+      "path": "assets/AdminAcervoEditPage-HliOLjhK.js",
+      "bytes": 46981,
+      "sha256": "b026cc9e6f1be4309d338470632aac9fe9fa39810064c229ece239cbd261d42b"
+    },
+    {
+      "path": "assets/AdminAcervoListPage-CPGvqXn5.js",
+      "bytes": 13478,
+      "sha256": "ac674e81961d3a971aa76276f07ee36db0a0f70b43e2fe6834e8af2a1d350c3c"
+    },
+    {
+      "path": "assets/AdminActivitiesEditPage-DsnRXWme.js",
+      "bytes": 7342,
+      "sha256": "241239cbca9267375f70cf474ddf399a3d518b0199feec0cff83b67202c0dbc9"
+    },
+    {
+      "path": "assets/AdminActivitiesListPage-BrcX8K4f.js",
+      "bytes": 5140,
+      "sha256": "bd945e1e48e43fb0fc00253675a3f30d191c45be7634bdbb9df5a974544b0938"
+    },
+    {
+      "path": "assets/AdminAgendaEditPage-CFfmFQPf.js",
+      "bytes": 10843,
+      "sha256": "9861271571149daaed4464496914c095c2b0b02a438001709f21bed969140eaf"
+    },
+    {
+      "path": "assets/AdminAgendaInscriptionsPage-jNR0G-r3.js",
+      "bytes": 7898,
+      "sha256": "e7d484d7af65e95782ef0e78887f1537633328c15c3f0ef73a02512286a35922"
+    },
+    {
+      "path": "assets/AdminAgendaListPage-BiNro6ey.js",
+      "bytes": 6500,
+      "sha256": "ec3e14d2d44a7a0a846ffa0f386adf05a181a2ab97d9daa7c37eb386ce3fb1be"
+    },
+    {
+      "path": "assets/AdminBlogEditPage-Ctuutp4O.js",
+      "bytes": 22151,
+      "sha256": "8633aac0c37d54b0f1f0c3a3e857a5d9953c6eda50709129783e530c62e37cfe"
+    },
+    {
+      "path": "assets/AdminBlogListPage-DJ71iBHz.js",
+      "bytes": 7314,
+      "sha256": "17505bc7bcd2ac2adc1d701844712b0d4b1484cd20581e38af3a484355d036dd"
+    },
+    {
+      "path": "assets/AdminDashboardPage-qUkQnTQz.js",
+      "bytes": 27050,
+      "sha256": "5d9f5ced49c7d3d1f62c8f01863b57b888a1a18b91ba4bb0b2cfef24f081162f"
+    },
+    {
+      "path": "assets/AdminIneaPage-CW0O2isu.js",
+      "bytes": 15399,
+      "sha256": "5fa9fe7dd54b992131fc67ace10d6da648006961e215e9877d582dbe6f095d3b"
+    },
+    {
+      "path": "assets/AdminLayout-D7jfGxFG.js",
+      "bytes": 7898,
+      "sha256": "aa6f07ed054c07b830f1b7054c3104d8cc540b913f12725428287c0ab06a9d37"
+    },
+    {
+      "path": "assets/AdminLoginPage-B9S2z77j.js",
+      "bytes": 6904,
+      "sha256": "c38560c1a71a9a2032c76593f3e9778e1f0808d1cee347851d23410ab466c6d2"
+    },
+    {
+      "path": "assets/AdminPaperWizardPage-DcJFJ8Wg.js",
+      "bytes": 16103,
+      "sha256": "5aadf2d646f63a4ee8464ad3ee92d8a88a23a01488922f78de492ef6581b22f5"
+    },
+    {
+      "path": "assets/AdminPressPreservationPage-DzQgHsFJ.js",
+      "bytes": 33969,
+      "sha256": "a54f5f82be5e0ce8bebd4a805e3ed92911078d8af11d51a806d188f161b4f5bd"
+    },
+    {
+      "path": "assets/AdminReportLocationMap-DqilESbQ.js",
+      "bytes": 602,
+      "sha256": "5e13c1506fefaad64daff90ef8a20fa39bd0172c7efc61e81df3407c49607a39"
+    },
+    {
+      "path": "assets/AdminReportsEditPage-BgR6GO7P.js",
+      "bytes": 19574,
+      "sha256": "1109f1ed8b301036801ab1ccdde8ea387772b75caec986e3fde479e9dda8613a"
+    },
+    {
+      "path": "assets/AdminReportsInboxPage-DlQleCLs.js",
+      "bytes": 20601,
+      "sha256": "ccb8e531c8ebe5217599b777e0ab3f027037d869a8bb191946feb56ad42ad23c"
+    },
+    {
+      "path": "assets/AdminReportsListPage-CyvgEGZm.js",
+      "bytes": 9708,
+      "sha256": "3c54e03037de01f097f64264db403c8a45a17de9c23304b7f0ae04047bd917b3"
+    },
+    {
+      "path": "assets/AdminResetPasswordPage-yCU5lvfB.js",
+      "bytes": 4659,
+      "sha256": "cd441f88da581788aa0a277d80f50c2c6a97a8533597ae3a8537453b799659e7"
+    },
+    {
+      "path": "assets/AdminRoutes-COqf85fn.js",
+      "bytes": 8196,
+      "sha256": "adccbc50a53135e68451d90666f8359f7e9f9552f6dbc28e6db93939cb0df427"
+    },
+    {
+      "path": "assets/AdminTransparencyLiveEditPage-DuigYcue.js",
+      "bytes": 22043,
+      "sha256": "0604e2fdf639f67a57bfc28dcad4b35f3daf1991c04cf3fc7bcdacf9c278e283"
+    },
+    {
+      "path": "assets/AdminTransparencyLiveListPage-teK23cUv.js",
+      "bytes": 13149,
+      "sha256": "9dfb5a64cde6af5d5a7401168a2cbf9c889a0bfbe8898fc82eb6abc2fb139468"
+    },
+    {
+      "path": "assets/AdminUploadsPage-Ch7OKy8H.js",
+      "bytes": 53728,
+      "sha256": "beea41ca3691047f35fa76049772ebb8792041ceb12cd56018ce0da91b3c3c0a"
+    },
+    {
+      "path": "assets/AgendaDetailPage-BNtlkgIf.js",
+      "bytes": 7582,
+      "sha256": "dd499ebb8258a5d143dc8eb3546c7334e1adf4cbe1a5a48da1819439c2f94ac9"
+    },
+    {
+      "path": "assets/AgendaPage-D6kLVs3v.js",
+      "bytes": 21815,
+      "sha256": "23baac3f8befedb71edff6deb5f8a0f88061479da085bba4f4777291ab96154e"
+    },
+    {
+      "path": "assets/AirAtlasMap-D-kUHVn-.js",
+      "bytes": 25059,
+      "sha256": "9e2757c38f135fec32f2391c108ff230f16d6ed653205a00984b36fa74d651f6"
+    },
+    {
+      "path": "assets/AlertasPage-DSLA8IqM.js",
+      "bytes": 12929,
+      "sha256": "d23a019ea164987447a13bd499685ddc80ed9a09f6f28524b26e76382a4e8a0c"
+    },
+    {
+      "path": "assets/ApresentacaoPage-DEdq9qkQ.js",
+      "bytes": 4822,
+      "sha256": "41f3de426a77ed11514af40299ad187df9600f17ce738a723b5eafcff4939dbe"
+    },
+    {
+      "path": "assets/AqiChart-Fm1ofYgi.js",
+      "bytes": 3934,
+      "sha256": "104ade42df90bda5026670a19d2cdaaaa7ba2b5109ae070e8af794b5c05d82fe"
+    },
+    {
+      "path": "assets/AttentionEpisodesPanel-Cvm5lVSZ.js",
+      "bytes": 24769,
+      "sha256": "69a0ab548b21ff6ea4625262e3c909aa55bc5c6f9e1684440f966446dfedf222"
+    },
+    {
+      "path": "assets/AurassureUffPage-uGDmYmPV.js",
+      "bytes": 17165,
+      "sha256": "f44367a4940e8c0890566cd9a979f2cbb56c83fc94f0eff92503e723e0d1c809"
+    },
+    {
+      "path": "assets/BlogListPage-BxGJIrtb.js",
+      "bytes": 2520,
+      "sha256": "cbfcc2459896702457bde194c2d7101292f4dd35ce5b4bf49abfbebe5866bcdb"
+    },
+    {
+      "path": "assets/BlogPostPage-D0EBYqP3.js",
+      "bytes": 4006,
+      "sha256": "8120838265b9c4084681d48c58e89452a226c5b2fb4510327148549f8ab233ff"
+    },
+    {
+      "path": "assets/CollectionDetailPage-BLcVX9kV.js",
+      "bytes": 5902,
+      "sha256": "25831aaeb4751c7ab62e69877dcbbca6e62d67abca42668a3fd91058c86624f6"
+    },
+    {
+      "path": "assets/CollectionsListPage-DjgUGfgV.js",
+      "bytes": 2467,
+      "sha256": "6321f7901598970c136d007df0b3e3407669d3ded9bcce6c78f013af2cb8e7d4"
+    },
+    {
+      "path": "assets/ComoLerDadosPage-DRGN6W9j.js",
+      "bytes": 13943,
+      "sha256": "f438f010dc88d7cd84ae4fd821c56ab64a6f0b3bbbd0272592ecfaa2a872ec81"
+    },
+    {
+      "path": "assets/ComoParticiparPage-r2dTViKj.js",
+      "bytes": 4931,
+      "sha256": "abf2dd99c6149767a59b38595e750abd6e225a810dc69809c42d32dc64b1c741"
+    },
+    {
+      "path": "assets/ComparisonChart-oRcHbvj1.js",
+      "bytes": 2523,
+      "sha256": "f4fb8955726f15e1086225d0bd3298ea5491838a3210860087f1073cec418ed1"
+    },
+    {
+      "path": "assets/ConversarDetailPage-Bz2S4jpH.js",
+      "bytes": 7533,
+      "sha256": "30ce555c6cc588bab05e0b2fdcc7aab41221ab1539cd9df8674a925c01d64602"
+    },
+    {
+      "path": "assets/ConversarListPage-D0SojUC9.js",
+      "bytes": 19270,
+      "sha256": "a529ad172492724a53bafc8c9c09289990f01aabf60f03c4386dd82796d8fbea"
+    },
+    {
+      "path": "assets/DadosPage-B0_E0iRQ.js",
+      "bytes": 49557,
+      "sha256": "1006d2e4d82202de429526bc6e692b535428287a3f2909bd7380959c14482948"
+    },
+    {
+      "path": "assets/DataAvailabilityMatrix-DlTychdc.js",
+      "bytes": 9568,
+      "sha256": "02452091e4ec09912fe81d56f71542c59bf1786b052ebae495332e0dd4796ac8"
+    },
+    {
+      "path": "assets/DataFreshnessNotice-Cdmyw_u3.js",
+      "bytes": 2312,
+      "sha256": "690e29f0d08c77b59ae7be5f5f4cdd57aaa18ee17d418e6d4ef24dbf9339fa0c"
+    },
+    {
+      "path": "assets/GovernancaPage-DF0cvhYj.js",
+      "bytes": 7797,
+      "sha256": "469a2f08b31486343cd7befa8c2e6382f4fe3b2f826bd604de424b2fea7eadf6"
+    },
+    {
+      "path": "assets/ImprensaPage-CEbtYGo5.js",
+      "bytes": 6462,
+      "sha256": "0331da8e499f8a2e78b818759b366352ca014a6c0b13c317a2c915839aa62d34"
+    },
+    {
+      "path": "assets/IneaAnalyticsPage-C2DOAC2F.js",
+      "bytes": 60383,
+      "sha256": "81d308dccb3fff1569471018643c9904f54d6eb60155210289ee502d787d2d3b"
+    },
+    {
+      "path": "assets/IneaHistoricalTimeline-CME2V45f.js",
+      "bytes": 5041,
+      "sha256": "0622706a39181681b9867a555b44b5cdffb5fa13352dc3ddf3615b226a81eb59"
+    },
+    {
+      "path": "assets/IneaMethodologyPage-B9a_4Ij5.js",
+      "bytes": 50295,
+      "sha256": "e3a78c171f11fb29903fd09cde9e0b8cbc2b7db43b31f1467c3bfb9932a185da"
+    },
+    {
+      "path": "assets/IneaRadarPage-DCN_k5Gd.js",
+      "bytes": 93839,
+      "sha256": "ac7c122c6e3a12495c9cda444eabfff7731913d09f3a788b8e9f49edb31c454d"
+    },
+    {
+      "path": "assets/IneaStationPage-T6Y_yt4v.js",
+      "bytes": 19842,
+      "sha256": "68b4d8370ae2b9ea405221da73d70faddd7f8b63b14dd395c1ceaaef1503d5c1"
+    },
+    {
+      "path": "assets/InscricoesPage-DuugxvQz.js",
+      "bytes": 10033,
+      "sha256": "3572060d98059a712877d034a869f6f7f9c6932d739ed3a802140ba9142df4ed"
+    },
+    {
+      "path": "assets/InstagramEmbed-CPzN-x_6.js",
+      "bytes": 2109,
+      "sha256": "27aad720f7f89122a13479f3c4f2b1fa15e98143e9c49f62f0487ea2075f8d3e"
+    },
+    {
+      "path": "assets/MapaLandingPage-sby1XXST.js",
+      "bytes": 11212,
+      "sha256": "58a9f46923cec4fb1d26233dd631b5d97a2398f91cd76ac8d7840f302bcef2d4"
+    },
+    {
+      "path": "assets/MapaPage-C-z4gnff.js",
+      "bytes": 2910,
+      "sha256": "28491af5e2ca06175300afcbd55b13b8e086d4a02ce882c632d78b10b383f728"
+    },
+    {
+      "path": "assets/MeasurementsChart-DWo2-NAp.js",
+      "bytes": 3644,
+      "sha256": "c584ec309447720f5b9ad0b507302fd33ae81b21ecb54530891af392bb9f6fac"
+    },
+    {
+      "path": "assets/MethodologyNotice-tZ3sCeS9.js",
+      "bytes": 2445,
+      "sha256": "081fa8beb86dbd106e077e869ff53c58d04bcc0cdba188969941c157e1db7188"
+    },
+    {
+      "path": "assets/NotFoundPage-D08qFXkI.js",
+      "bytes": 1423,
+      "sha256": "5d3446e5d168f090afa45d611b076d09fe8de7fc707937570ace699cbdf92e84"
+    },
+    {
+      "path": "assets/OfflinePage-Dqy78mvu.js",
+      "bytes": 1040,
+      "sha256": "d70acd2898abc308f4cef4ea43c8aef76888323cf6bbf69d32f10801f3dd3229"
+    },
+    {
+      "path": "assets/ParticulateTimeline2020_2026-ChcSpqGe.js",
+      "bytes": 21418,
+      "sha256": "1f1fde53c72037f080b3082679d08f5ebf2be15465955d1b6cb1edeed5b29702"
+    },
+    {
+      "path": "assets/PortalEmptyState-BYyC4GfH.js",
+      "bytes": 825,
+      "sha256": "419887db71664fe7b4e8ea1598e1ead4524624c1cd96e9e65a0e9e8caeb04cb7"
+    },
+    {
+      "path": "assets/PrivacidadeLgpdPage-BbNL7sHt.js",
+      "bytes": 3514,
+      "sha256": "6e0c1b6977ddcec4d3c4def8fe41baa810ff635884d1d1a5989285ea52f41b7a"
+    },
+    {
+      "path": "assets/ProgramaUffTerritorioPage-CoeCB_KW.js",
+      "bytes": 51875,
+      "sha256": "361c96331c4471e767154cfcc52f1b823a8e6b314edbcbf9942249793cfef8dd"
+    },
+    {
+      "path": "assets/PublicInterestProtocol-21s5kKio.js",
+      "bytes": 2886,
+      "sha256": "fb6592eb122bcaeb239294e1e071c2b27475c76cacd82c228f072ea08b5d1c41"
+    },
+    {
+      "path": "assets/RadarEvidenceStateBlock-D513CHOR.js",
+      "bytes": 819,
+      "sha256": "a04fdbeb69829b8dcc1808fe65eb0db0e825377a0b84018968b4fff786479e9e"
+    },
+    {
+      "path": "assets/RadarLandingPage-BpJqNPiU.js",
+      "bytes": 6558,
+      "sha256": "8a8d700c3d9bd8d2b772cc58763bb918a1723c437f1ab5e64a09239e6996e08e"
+    },
+    {
+      "path": "assets/RadarMapMode-br_G-FB4.js",
+      "bytes": 4606,
+      "sha256": "9d7073a0ff8e87900fea80ca8db54b0e9f42dc7719468dd96a3ee78288b8e8e5"
+    },
+    {
+      "path": "assets/RadarMethodologyMode-FSI7Ab3Q.js",
+      "bytes": 18452,
+      "sha256": "0e9977db2a1489ebf15822ee4db648409f647b9b9834c62f3019b23d7a544d93"
+    },
+    {
+      "path": "assets/RadarPanelConfidenceNote-M8H3uPbP.js",
+      "bytes": 1730,
+      "sha256": "f671e18e1211ebe14c65779860c8a52a0fcaa4c1e3c32cee5c15ea4da536c205"
+    },
+    {
+      "path": "assets/RadarTerritoryMode-wrrYoSPu.js",
+      "bytes": 11417,
+      "sha256": "6f38cab86a5fcd2284f9c597aba2a742a42b5672c112d43d283be58f9ef575df"
+    },
+    {
+      "path": "assets/RadarTimeMode-CpKi7Q_G.js",
+      "bytes": 20403,
+      "sha256": "4e3dcc07fc0d45c40e951b5305dde1b65fe77aa2c4cc1dca525fa0c93726ea00"
+    },
+    {
+      "path": "assets/RadarVisualNotice-C6sH0ThA.js",
+      "bytes": 164655,
+      "sha256": "1432f13108ac68b1d703b7a13722695a86b2aec56af889040537b11aadf57ed1"
+    },
+    {
+      "path": "assets/ReportDetailPage-BGi3DHI2.js",
+      "bytes": 6875,
+      "sha256": "4ea963425ebd83e9723d278b05cb1dac822ce930bf5efde85998c2a2f8dcbc6b"
+    },
+    {
+      "path": "assets/SafeMarkdown-CJNJyopc.js",
+      "bytes": 582,
+      "sha256": "47272e4971a94f4801ee1b90572d2c0db1d90c1bb3e2b1cda718e71357160d78"
+    },
+    {
+      "path": "assets/SearchPage-COANURIr.js",
+      "bytes": 12833,
+      "sha256": "2f531d16c14a4cdedcfdeed26ec86bd85e36b1e643b9df6b318c360c69499215"
+    },
+    {
+      "path": "assets/SkeletonCard-D6BjBiCa.js",
+      "bytes": 1561,
+      "sha256": "a565eaac4c0ec5f4868b9bec31dda0bb04af4c123733f9b56a57c7156d7675eb"
+    },
+    {
+      "path": "assets/SobrePage-B9ueAavJ.js",
+      "bytes": 10640,
+      "sha256": "cc0102dedee2d83fb047f0d4e2ad7840d8ab0a5c10f6646ea689731e91799c75"
+    },
+    {
+      "path": "assets/SocialExposureMap-D_uPgD51.js",
+      "bytes": 22894,
+      "sha256": "cfe2eeac2f4be4e0d6a5cfcb85e987e7a73254368b71901897b26cbbf538a22a"
+    },
+    {
+      "path": "assets/StatusPage-CnU1sPkD.js",
+      "bytes": 31694,
+      "sha256": "3bbe2cc282c13472ca079c1524d2c04e3ceadd9095c396f8867d692583d8d47f"
+    },
+    {
+      "path": "assets/TextToSpeechButton-D19HjANo.js",
+      "bytes": 1435,
+      "sha256": "133597ffc320d79cc72e169978e8687a5a396774ac47db4b156c834ded1835f0"
+    },
+    {
+      "path": "assets/ThresholdComparisonPanel-DKLJi1i9.js",
+      "bytes": 29084,
+      "sha256": "934617cddfaccfd265328dc8dbb48c8ef805923ffd7a963cd9965e041e2a452c"
+    },
+    {
+      "path": "assets/TransparenciaPage-BzWyENhc.js",
+      "bytes": 41143,
+      "sha256": "fa08f67713e3a6c85648cb6cd7d5d8e7617c360f61c293f36612336a798e01b4"
+    },
+    {
+      "path": "assets/TransparencyTerritoryMap-CwFX-2Lj.js",
+      "bytes": 888,
+      "sha256": "88adaea630ac54ab9dfff817ef496a479938b69b09cec42962df1934bbeb631d"
+    },
+    {
+      "path": "assets/YearExplorer-CQ3DKjK0.js",
+      "bytes": 24291,
+      "sha256": "1efd350456a3ac933f0978e831bc3c42511d451b099357df2f8e57bc64009c3d"
+    },
+    {
+      "path": "assets/acervo-1xTUi8pV.js",
+      "bytes": 561,
+      "sha256": "923cb72b6cdb4fdc8229fabb64a6f1fc85468cc7de2df78c1a042af77dd84064"
+    },
+    {
+      "path": "assets/airQuality-og9YCyjy.js",
+      "bytes": 1864,
+      "sha256": "bf312f78dc1d3353bde4c3325fc150140d2fcbd8728ea3aefdb642c90bfe69e9"
+    },
+    {
+      "path": "assets/availability-matrix-BU71Qxnp.js",
+      "bytes": 150909,
+      "sha256": "2321c02aeca45f1aa8f6e781b901d84356dc1ef2b3da2fe37e4bb196d030e1f0"
+    },
+    {
+      "path": "assets/census-sectors-DLJU2xmf.js",
+      "bytes": 10239,
+      "sha256": "5a20b15396f17e6e1f0bd9d9f620edf789e108b75bf085c473a1560743a0cf60"
+    },
+    {
+      "path": "assets/content-ASdcOsUV.js",
+      "bytes": 19489,
+      "sha256": "89331cb9f9a26de95ad25043dcc64a8c08f7f5862b8a680728c3fb2d0cf36c0a"
+    },
+    {
+      "path": "assets/core-CkZMyMUk.js",
+      "bytes": 1193,
+      "sha256": "11825514e827b95761d4c2b16a2a4fd33ac5c9c3e08d8d4afdebadae1219af9c"
+    },
+    {
+      "path": "assets/data-dictionary-BatVt5VH.js",
+      "bytes": 13490,
+      "sha256": "f92bacfb252efb36dd3cc60920ed6ab33ba398eaba9984cc84b728805a9b1665"
+    },
+    {
+      "path": "assets/extractPdfText-D2LPKFYC.js",
+      "bytes": 712,
+      "sha256": "761b6006c64a9cbe33e57a98798fed3e7ad0841c27e47680f0c8b977de6a27e3"
+    },
+    {
+      "path": "assets/index-Coqd0227.js",
+      "bytes": 83848,
+      "sha256": "8d8ec090a6d03eeade169360abb15db633a80b733e4a5479457b4b29612dd53f"
+    },
+    {
+      "path": "assets/institucional-BiutqYR6.js",
+      "bytes": 558,
+      "sha256": "6de3e7216934231fccac64186a0ae24aeed6f1b04fe859533c3c2728922953c1"
+    },
+    {
+      "path": "assets/media-CTRpScBv.js",
+      "bytes": 4247,
+      "sha256": "04cddac9980db260a49ffac1bc17aa7ab46418c4ce888076777e5a5bc8deb649"
+    },
+    {
+      "path": "assets/monitoring-C1QrW2Wo.js",
+      "bytes": 6664,
+      "sha256": "35fc0f08fa34144c2f13158bcc460fca3f45c3a794d749bdadfbc65b8fd03771"
+    },
+    {
+      "path": "assets/radarApi-BblSvPre.js",
+      "bytes": 142,
+      "sha256": "518115b18ee0ef3c578a22414d4a0d3012a200bf064cc2255d185759cf79664d"
+    },
+    {
+      "path": "assets/runtime-CplhQUwi.js",
+      "bytes": 517,
+      "sha256": "22cb5d77f915fee0cf8d97663dc5a8e33de9fec32c6d138f63b839ad832fcd46"
+    },
+    {
+      "path": "assets/sensitive-facilities-Bp4A9XQd.js",
+      "bytes": 3686,
+      "sha256": "2e363dce491d1e3b7e1976b723c8f14a8f5efe1ea3311a53c76e846e7f69e411"
+    },
+    {
+      "path": "assets/style-D4QoQtYQ.css",
+      "bytes": 416841,
+      "sha256": "b319e94c858af41113a097eefef641565ac9e86df67da647f752b725efa07473"
+    },
+    {
+      "path": "assets/summary-2013-WMHXZLn3.js",
+      "bytes": 20484,
+      "sha256": "313195c4747df579a1dcc1a27e7a9e818509d0ca0f97dc9aaa4ae22278773337"
+    },
+    {
+      "path": "assets/summary-2014-i_o2zHSj.js",
+      "bytes": 20434,
+      "sha256": "47361dc1f53d31ec9bd6e921089db5519af91bca4dc5b78c2a57b6f0951c5448"
+    },
+    {
+      "path": "assets/summary-2015-BUYQu787.js",
+      "bytes": 20893,
+      "sha256": "e66efcdebe569c5f35ed81cca7b7de92ce0142fa2a955190bc21fa8fff3495fd"
+    },
+    {
+      "path": "assets/summary-2016-BPhnK_9d.js",
+      "bytes": 20537,
+      "sha256": "dfde9bc7331a8aaca3839525f77fe271aa6fdc23d0daa469b29172db776c5623"
+    },
+    {
+      "path": "assets/summary-2017-86kDUKfY.js",
+      "bytes": 20700,
+      "sha256": "6b6fbfe44740548114a348e112697976a62d2aa013bf0a177579245b3be2097c"
+    },
+    {
+      "path": "assets/summary-2018-BecUVuxN.js",
+      "bytes": 20811,
+      "sha256": "f216b9ec2630791f9d5c0ea3249681e89c5361e79f6f1c976f8d4572a7b2b677"
+    },
+    {
+      "path": "assets/summary-2019-DcjUahKa.js",
+      "bytes": 19814,
+      "sha256": "02a0bcd04940187c56ccc9a9cca351c7789de4ebe9aee84a1b2fc4f4cb300660"
+    },
+    {
+      "path": "assets/summary-2020-3qfr-xnU.js",
+      "bytes": 37511,
+      "sha256": "71cc4c5d97b737d2c03c9eb69fa5e78b57c5e0af86838685ab31a9cb4eb92448"
+    },
+    {
+      "path": "assets/summary-2021-spfKLc8g.js",
+      "bytes": 39203,
+      "sha256": "385376f80613fcfadff2b2f3525c79d4f43f245bfecc74a3881f11a20b7414c3"
+    },
+    {
+      "path": "assets/summary-2022-_ma9_cRQ.js",
+      "bytes": 15237,
+      "sha256": "e387d363c6c5f29fa5d0fbd51a6b03f4a0a9922074ed7367880b3eeca289badc"
+    },
+    {
+      "path": "assets/summary-2023-CkgKZV4w.js",
+      "bytes": 15322,
+      "sha256": "f75d926037031245f86da218786d80238a83fa23260537c2de0ecbde2f14bb5a"
+    },
+    {
+      "path": "assets/summary-2024-B3-rHcck.js",
+      "bytes": 23660,
+      "sha256": "f53b44c87a927a8fe2b9975f832e800d84558f39e309ff4c2c795362948e6be8"
+    },
+    {
+      "path": "assets/summary-2025-DQUGGGjp.js",
+      "bytes": 39296,
+      "sha256": "abbc6b7d8cbc83568af5f881aa526cd677e4a72a6b191db05f1b83fe28273b6b"
+    },
+    {
+      "path": "assets/summary-2026-C3fVbDqq.js",
+      "bytes": 16480,
+      "sha256": "c887e4a5104072ef8bfe0edc7fbc5d298567182f36c34db797f463a25e378583"
+    },
+    {
+      "path": "assets/summaryLoader-BVqQbb1U.js",
+      "bytes": 1249,
+      "sha256": "0b35dea17a9b557f5c77abb4386e7e974e7431676662968e34252577c46410ad"
+    },
+    {
+      "path": "assets/transparency-CbGYcMq9.js",
+      "bytes": 1140,
+      "sha256": "0404eca78fce3393521be968a5b0a6425cdf01c4957bdce0c8c83faf2ae7045e"
+    },
+    {
+      "path": "assets/transparencyLiveParser-DInw-5kC.js",
+      "bytes": 3766,
+      "sha256": "7f3448af0f02bc9c68e225543cf0e07335c6cea51adb415e47bda711cd0d989c"
+    },
+    {
+      "path": "assets/usePageMetadata-TxAlQemN.js",
+      "bytes": 1032,
+      "sha256": "8bcb70ca8694fb4d4122bf66589e4ad0e3951626fcae943199e6dd3d42ad5f81"
+    },
+    {
+      "path": "assets/useRadarReleaseMetadata-BI7_t-C2.js",
+      "bytes": 6108,
+      "sha256": "2ec5677a203f0b09ff8bd5a53ca7ac321b3ebd42ec158741ad2ced6ccf827092"
+    },
+    {
+      "path": "assets/vendor-maps-CGulv5Lw.js",
+      "bytes": 161062,
+      "sha256": "9637878152afac11198ced0dc23dfb46175c19b0c73ef758ddecc4ad505a893e"
+    },
+    {
+      "path": "assets/vendor-pdf-CkIk37Ba.js",
+      "bytes": 427580,
+      "sha256": "64aa6eba2bf0bb24bbc2b4551d4ee8fd8e15e09bc25d030f447a15251ff1ad60"
+    },
+    {
+      "path": "assets/vendor-react-CaP_QVcB.js",
+      "bytes": 141887,
+      "sha256": "b77b8a6c843e6473f9c17d5d92b9251ff07000e0ea153de34b7ea5cbaf36a4b5"
+    },
+    {
+      "path": "assets/vendor-router-4IEs2wHL.js",
+      "bytes": 37998,
+      "sha256": "426efe2abeb1aa0f1032ced96d6062dc9dc3e04588109b7bb258b532069c1477"
+    },
+    {
+      "path": "assets/vendor-supabase-3YfAq9Bl.js",
+      "bytes": 170741,
+      "sha256": "91a93f066cc5d3a56851f988d550c3701ba7fcd1a8bd2ecd9574b5e8164de7b1"
+    },
+    {
+      "path": "assets/vendor-uplot-CziCK5UB.js",
+      "bytes": 52273,
+      "sha256": "247cb4eac4a1834e9e4a9643f2637ec99641647bf00fe0f81afd38c4ec652bac"
+    },
+    {
+      "path": "assets/webVitals-rZJB_wZr.js",
+      "bytes": 5678,
+      "sha256": "9d29749e4a83d2bf1ea853a9d9cf387823f12402445aabc85ae60994a57ea490"
+    },
+    {
+      "path": "assets/weblakesDictionary-B6H3ofu_.js",
+      "bytes": 912,
+      "sha256": "1c22217a31abd4ed1ca24955d695cb6c31c6e1d39bbad29c8dcb85da141f6f57"
+    },
+    {
+      "path": "boletins/2026-10-29-aurassure.html",
+      "bytes": 7967,
+      "sha256": "364dd044089c4ac23cdc037b48dc799c9aef8eb978c86f71b853deabb9069947"
+    },
+    {
+      "path": "boletins/2026-10-30-aurassure.html",
+      "bytes": 8671,
+      "sha256": "b32d4846961087a846d622881024a82d93013a0ed214ea5721f3376fd8593d64"
+    },
+    {
+      "path": "brand/semear-logo-full.jpeg",
+      "bytes": 601717,
+      "sha256": "6d072f5c391d36b99ba66c4a6ec503ca4815d04eb64b26745fe6ed122d80338b"
+    },
+    {
+      "path": "brand/semear-logo-oficial-256.png",
+      "bytes": 96007,
+      "sha256": "2eb8aaae0d3d57057b7bff3dbdebb30f49faa1db326dd516284d60fa2529ed21"
+    },
+    {
+      "path": "brand/semear-logo-oficial.png",
+      "bytes": 1547878,
+      "sha256": "463c38a298fee076bbd3c336bdda4c608f8bf2f3742a36eee0167c2fba2bebde"
+    },
+    {
+      "path": "brand/semear-logo.svg",
+      "bytes": 664,
+      "sha256": "6493708d7507b3a002253680eb0284df25e7eeac642cbdcb4788dcab1c472a7d"
+    },
+    {
+      "path": "brand/semear-preview-logo.jpg",
+      "bytes": 128500,
+      "sha256": "198ca9bee41ce745d5e4ae33ae3dfcce3d685e73e5501190df994bcfb951b4ff"
+    },
+    {
+      "path": "brand/uff-logo-vertical-blue.png",
+      "bytes": 20589,
+      "sha256": "6e950261a5123d235e93f061d89aca08c6333ab0f23c4e569f6c4fc68f368631"
+    },
+    {
+      "path": "brand/uff-logo.svg",
+      "bytes": 744,
+      "sha256": "2d3408f2432e0875b2535916506ee6bd8b833c05f622f78b04cb34b99b0f0434"
+    },
+    {
+      "path": "dados/index.html",
+      "bytes": 45618,
+      "sha256": "eedf46a029d5f05066b230fc0b13945f36dac54b3ee22919d260dd0bc9bde2d3"
+    },
+    {
+      "path": "data/air/attention-episodes-2020-2026.csv",
+      "bytes": 63774,
+      "sha256": "846c3c844ba7333be3c577eaa96d7a5cdb571aa38a4c370e4ff79f3fd26dbce6"
+    },
+    {
+      "path": "data/air/co-2024-station-summary.csv",
+      "bytes": 791,
+      "sha256": "d30be4ad419c0f7f20a5dfb6f5cdd6fa641a06e620abef0f7ac2f57c99437fe6"
+    },
+    {
+      "path": "data/air/co-timeline-2013-2026.csv",
+      "bytes": 1462,
+      "sha256": "08f5079f15bef0cbb55930c9cbc53f1119ce4fa6998e96c8e63661c9dd3cd92a"
+    },
+    {
+      "path": "data/air/data-dictionary.csv",
+      "bytes": 10141,
+      "sha256": "8159780d1d29b38eb4a5f4ab9d31c0915ef99cf939b5288945d1b60e70fe61a3"
+    },
+    {
+      "path": "data/air/manifest.json",
+      "bytes": 14545,
+      "sha256": "85dac41c05fcd6027134781f8f8b908ad24f4ace0aafdf5ca174982f4d795830"
+    },
+    {
+      "path": "data/air/particulate-timeline-2020-2026.csv",
+      "bytes": 2673,
+      "sha256": "0be6a966e6bd4d52b8162878c0107ced9b91509fc7f00b945408cf80defac63a"
+    },
+    {
+      "path": "data/air/pm10-2020-station-summary.csv",
+      "bytes": 794,
+      "sha256": "2e8c3e293f68f58c10dd40de29e657accb4fd2a2bb0df96e12e2ceccaecef25b"
+    },
+    {
+      "path": "data/air/pm10-2021-station-summary.csv",
+      "bytes": 813,
+      "sha256": "c79f541b8bd1ae0e9f5ec3b6e2a4a99ea567817769d0e9129a45bd8f94b6c514"
+    },
+    {
+      "path": "data/air/pm10-2024-station-summary.csv",
+      "bytes": 800,
+      "sha256": "f05ce19aa49c14f4ec618cc5c8635f79391b2128afe24821bb465f8644a76094"
+    },
+    {
+      "path": "data/air/pm10-2025-station-summary.csv",
+      "bytes": 790,
+      "sha256": "631f06bf58529e694784cae146e80749e9ac17852feda904fbcd78a32c5fcf52"
+    },
+    {
+      "path": "data/air/pm10-2026-partial-station-summary.csv",
+      "bytes": 818,
+      "sha256": "e58bde5ce1865f45b3a645942c709d3a232f5873ff56afbaf6736fc88437c821"
+    },
+    {
+      "path": "data/air/pm10-timeline-2013-2026.csv",
+      "bytes": 2991,
+      "sha256": "aebc771c9d2fcf14939daeefcd7828f8001ba757616ab2ef081408f88b0bb22f"
+    },
+    {
+      "path": "data/air/pm25-2021-station-summary.csv",
+      "bytes": 808,
+      "sha256": "52ac1a45d9efa672711fb80d6d57ca9431ef189f91e2e7b93950d11f103bb8f1"
+    },
+    {
+      "path": "data/air/pm25-2022-station-summary.csv",
+      "bytes": 797,
+      "sha256": "8b4599523c4ce6a63e60bb30eb97bcf23dd44ea97a6d369d5863eb04c1f4245a"
+    },
+    {
+      "path": "data/air/pm25-2023-station-summary.csv",
+      "bytes": 797,
+      "sha256": "3703106208322d4e894fe78958bf2ab524ffc4b73bbf9d788c08e95a343b6241"
+    },
+    {
+      "path": "data/air/pm25-2024-station-summary.csv",
+      "bytes": 801,
+      "sha256": "90fd1601e0afcf59dbd7e59ab6d619ae63649ba2532a1b6a50d45c6fc8434227"
+    },
+    {
+      "path": "data/air/pm25-2025-station-summary.csv",
+      "bytes": 788,
+      "sha256": "495b9d273519c66af3b9047787a1b3fd911e2deb8fc5a835cf77d8aae17ce62f"
+    },
+    {
+      "path": "data/air/pm25-2026-partial-station-summary.csv",
+      "bytes": 813,
+      "sha256": "e8681c410cbb5776f53adf1fb5ca5a63ca08323d90169fd81ae091e433ff28b3"
+    },
+    {
+      "path": "data/air/radar-release-metadata.json",
+      "bytes": 688,
+      "sha256": "f6c65f2209055db944cf5eb1cd55a07cd016138d090ebe4eb5facfc0564c3f74"
+    },
+    {
+      "path": "data/air/radar-revision-history-2026-06.json",
+      "bytes": 3011,
+      "sha256": "0e62de67660039ec40094b5620e80f811c36b2e4ab8762a3ba2c9e2910ac7ce9"
+    },
+    {
+      "path": "data/air/so2-2024-station-summary.csv",
+      "bytes": 791,
+      "sha256": "41e3e6390bb6cf0e6f9a16f6389b32e79a99310a2fa65992c27e769fecf25c48"
+    },
+    {
+      "path": "data/air/so2-timeline-2013-2026.csv",
+      "bytes": 1585,
+      "sha256": "06e7c40fec922eeeffb3c46370d96cd7bf462270d817224f32ce0b3115e55ef5"
+    },
+    {
+      "path": "data/air/weather/weather-dictionary.csv",
+      "bytes": 2553,
+      "sha256": "64bc71f7513c557cd4488df8d0188539ce98efd7b4922d5d9345c8a485f8b791"
+    },
+    {
+      "path": "data/air/weather/weather-vr-2013-2026.csv",
+      "bytes": 25585472,
+      "sha256": "a31cc0438761e2252b628d3543afc665aae235073cb0cae37f1d3748cc75c438"
+    },
+    {
+      "path": "data/social/equipamentos-sensiveis-vr.csv",
+      "bytes": 1798,
+      "sha256": "c4144dd0601004bfef97745c2a765816b1d58945fcf587a657866a1f5e2ae4f0"
+    },
+    {
+      "path": "data/social/manifest.json",
+      "bytes": 2419,
+      "sha256": "ab0809ee1038a6a5f0f5937cf5b906f78d8bcf9e94e8a2c5fcfca982d60a8578"
+    },
+    {
+      "path": "data/social/social-data-dictionary.csv",
+      "bytes": 4134,
+      "sha256": "31ccc9bfb59e2ac78b7b96f893d0d9bea6e4eed35c4d4e29fd8b12d955bba30d"
+    },
+    {
+      "path": "data/social/vr-vulnerabilidade-setores-2022.csv",
+      "bytes": 4477,
+      "sha256": "bb6c92dcb7eb80fbae2727284407dfb165b3690ae5c77d6af783065f87e7d4c1"
+    },
+    {
+      "path": "environmental_reports_gateway.mjs",
+      "bytes": 8488,
+      "sha256": "36d0bfd05566cab857095401d0ad1ac461a313b3fbe6657c7daa6a97c914d72a"
+    },
+    {
+      "path": "icons/icon-192.png",
+      "bytes": 45274,
+      "sha256": "8117212baef4b3cd9033187e51ed50922f794ae53913273d20a9ca0c18fc2d8f"
+    },
+    {
+      "path": "icons/icon-512.png",
+      "bytes": 373651,
+      "sha256": "bd89adee8a4ee307d6db4fd391bd3811771c6df8346c748b0e5c996f3f1e2045"
+    },
+    {
+      "path": "icons/semear-oficial-192.png",
+      "bytes": 54464,
+      "sha256": "7b8b2382438c471c8c98dc1316bf202a955a34859192fc17c7d5f79dce3f683f"
+    },
+    {
+      "path": "icons/semear-oficial-512.png",
+      "bytes": 284477,
+      "sha256": "946980385a07231b7851a13ae693d9509a7876929b65eb3636c23a1ed72faaad"
+    },
+    {
+      "path": "icons/semear-oficial-maskable-512.png",
+      "bytes": 116330,
+      "sha256": "8cc244d64e7a246793ffe63fd855b435e4eecdb8aeffd59779b3b85a6b64c3e2"
+    },
+    {
+      "path": "index.html",
+      "bytes": 71623,
+      "sha256": "ada7a1ec4006ae900712627b5c153b478bd3d3e5b7b149f773147307d9b06649"
+    },
+    {
+      "path": "manifest.json",
+      "bytes": 31114,
+      "sha256": "0e4c524a82294b970fd0ddb5ecf36e8f5c1179f88f6a6ed97d8d2420b518a65b"
+    },
+    {
+      "path": "manifest.webmanifest",
+      "bytes": 630,
+      "sha256": "5840d031a232d98bb192b7a2d11fa3a9c1f2f04abb7cd0ee99b7d4d00e5ae5bc"
+    },
+    {
+      "path": "mapa/index.html",
+      "bytes": 42698,
+      "sha256": "2b30cd79f2d1c5fb007a0e3f43b21bb1a87c01b1937b9c9b02af31bc26763dee"
+    },
+    {
+      "path": "registerSW.js",
+      "bytes": 134,
+      "sha256": "9742073ef7fc795e7673d98f272992843298426a0ffd8cb3507784df5143608b"
+    },
+    {
+      "path": "relatorios/index.html",
+      "bytes": 40203,
+      "sha256": "41916b27108811bdcbcd7c8d1c66ab5d9d82335cf7a5ffbd447e23a7ceaec7d9"
+    },
+    {
+      "path": "reports/estado-da-nacao-inea-cache-audit-2024-novos-parametros.md",
+      "bytes": 16904,
+      "sha256": "33182fae7bec477ca2dabe1ce77af59e275fb4b194feb69f04d6a5afdb78af2b"
+    },
+    {
+      "path": "reports/estado-da-nacao-inea-co-2024-unidade-janela8h.md",
+      "bytes": 4221,
+      "sha256": "ac7680e03bb41d7dbd8c871be5d06453a0e46e2ba6632c4abfa611a1abd5d367"
+    },
+    {
+      "path": "reports/estado-da-nacao-inea-no2-retiro-2024-auditoria-critica.md",
+      "bytes": 5049,
+      "sha256": "167cb6e1d26375a218b3595650767a154ace178dbd8a554345d75073fb4bb009"
+    },
+    {
+      "path": "reports/estado-da-nacao-inea-no2-retiro-auditoria-longitudinal.md",
+      "bytes": 3971,
+      "sha256": "65881ecbbeb2ecb9c827fd6e77851eec95d53b65f1cb5250f2deb5533e1b1c48"
+    },
+    {
+      "path": "reports/estado-da-nacao-inea-o3-2024-indisponivel.md",
+      "bytes": 2222,
+      "sha256": "7c3dd1803ec61e12c874af4c397beffe5c7b9e1da4552a3ae0cd5d3724d0d6da"
+    },
+    {
+      "path": "reports/estado-da-nacao-inea-pts-retiro-2024-auditoria-critica.md",
+      "bytes": 5116,
+      "sha256": "d3163d75d31a5fb37fb3db2b0bfe27138cb090c766d2cc56e1b8ff315a15c354"
+    },
+    {
+      "path": "reports/estado-da-nacao-inea-pts-retiro-auditoria-longitudinal.md",
+      "bytes": 3757,
+      "sha256": "b4816fee188fbc5a4b048ecfd8748cc8f56556a8549585325163a70f74141fe7"
+    },
+    {
+      "path": "reports/estado-da-nacao-inea-recompute-2024-co.md",
+      "bytes": 5854,
+      "sha256": "fdc049807e89739e11f85a75ef27eb3bfbbed71942bc1e0cd1ccb4aac80e38ff"
+    },
+    {
+      "path": "reports/estado-da-nacao-inea-recompute-2024-no2.md",
+      "bytes": 5406,
+      "sha256": "e9f7a9d9a72a091f28ffff1ca1e22e8f42fcdf2f99842db2055861122b6eb824"
+    },
+    {
+      "path": "reports/estado-da-nacao-inea-recompute-2024-o3.md",
+      "bytes": 1649,
+      "sha256": "2aece5ac4bf8b8cbd7995f062f3144a515708cbb796d83f9388b757dc6716161"
+    },
+    {
+      "path": "reports/estado-da-nacao-inea-recompute-2024-pts.md",
+      "bytes": 5344,
+      "sha256": "66a65dc247c25b4c6b471c3131684e90ad750de911dae638fa394c61daf8c261"
+    },
+    {
+      "path": "reports/estado-da-nacao-inea-recompute-2024-so2.md",
+      "bytes": 5290,
+      "sha256": "142c04f29719b1558905838ec77abaf273f6c944f6129ae90e3bb1a104b580a3"
+    },
+    {
+      "path": "reports/estado-da-nacao-inea-so2-2024-publicacao-cautelosa.md",
+      "bytes": 3684,
+      "sha256": "3af6fa21f45cc8a21d9b04b994d14ec8241fb376dd3ff9389e96521e87d56948"
+    },
+    {
+      "path": "reports/estado-da-nacao-inea-so2-co-2020-2026.md",
+      "bytes": 5296,
+      "sha256": "bb33cdd31a27b3fac0a9a54b2207b17455489767b7d8bc272385b8d9704a2b55"
+    },
+    {
+      "path": "reports/estado-da-nacao-observatorio-auditoria-novos-parametros-2024.md",
+      "bytes": 3326,
+      "sha256": "0976e720d7ac7627b69bcbd3b9587fa94bb7f88750793d5f42813dde6ea42141"
+    },
+    {
+      "path": "reports/estado-da-nacao-observatorio-lote-c-novos-parametros-2024.md",
+      "bytes": 5235,
+      "sha256": "e9501494263e3b82b4484629efafea6482323f1ac55f4f0a39147e3f0857bbea"
+    },
+    {
+      "path": "reports/estado-da-nacao-observatorio-lote-c-qa-final.md",
+      "bytes": 5312,
+      "sha256": "ecfa991e3c93075e962e273fa5a810f1d811a6ee430aac4a0bea1a044e41899a"
+    },
+    {
+      "path": "reports/estado-da-nacao-observatorio-so2-co-2024-publicacao.md",
+      "bytes": 3627,
+      "sha256": "487cb8b60036b295db214dd4aa6c18c9fd1c3e2f02e742cde2a9cbfcd4b47602"
+    },
+    {
+      "path": "reports/estado-da-nacao-observatorio-so2-co-2024-smoke-final.md",
+      "bytes": 2985,
+      "sha256": "d74f2592ed86fdc07c8649f2fa332db45afa134158348d61f7a67677f59976f9"
+    },
+    {
+      "path": "robots.txt",
+      "bytes": 74,
+      "sha256": "1be308fe16eeab1934f1a15a494e0e5a2dcae64c11aafc6838d5edfd62bfd3fd"
+    },
+    {
+      "path": "sitemap.xml",
+      "bytes": 1907,
+      "sha256": "340f7758d82774742b668513eb8a54611a56c5b85e658288051b017600593e5f"
+    },
+    {
+      "path": "sw.js",
+      "bytes": 32991,
+      "sha256": "a7b144b712bcfd7bf9e614fff6b5dcbe500d45676e898204ab26df33a97370e5"
+    },
+    {
+      "path": "transparencia/index.html",
+      "bytes": 94105,
+      "sha256": "11f0a32244068be122112911095169e3cf9f255452ab3c01bf798abd2dd71af6"
+    }
+  ]
+}

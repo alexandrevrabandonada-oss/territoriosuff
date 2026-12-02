@@ -1,6 +1,5 @@
 import * as fs from 'node:fs';
 import * as path from 'node:path';
-import { execSync } from 'node:child_process';
 import { DATA_DICTIONARY } from '../src/data/air/data-dictionary.ts';
 import { ATTENTION_EPISODES } from '../src/data/air/attention-episodes-2020-2026.ts';
 import { AIR_PUBLIC_DATA_BASE_PATH } from '../src/data/air/public-downloads.ts';
@@ -109,12 +108,6 @@ function generateStationSummaryCsv(year: number, pollutantId: string, pollutantN
 async function main() {
   console.log("Generating CSV exports for public quality-ar open data portal...");
   
-  try {
-    console.log("Running weather data generator...");
-    execSync("npx tsx scripts/generate-weather-data.ts", { stdio: "inherit" });
-  } catch (err) {
-    console.error("Failed to run weather generator:", err);
-  }
 
   const publicDir = path.join(process.cwd(), 'public', 'data', 'air');
   if (!fs.existsSync(publicDir)) {
@@ -365,12 +358,6 @@ async function main() {
   const coTimelineLines = fs.readFileSync(path.join(publicDir, 'co-timeline-2013-2026.csv'), 'utf8').trim().split('\n').length - 1;
   const particulateTimelineLines = fs.readFileSync(path.join(publicDir, 'particulate-timeline-2020-2026.csv'), 'utf8').trim().split('\n').length - 1;
   
-  const weatherTimelineLines = fs.existsSync(path.join(process.cwd(), 'public', 'data', 'air', 'weather', 'weather-vr-2013-2026.csv'))
-    ? fs.readFileSync(path.join(process.cwd(), 'public', 'data', 'air', 'weather', 'weather-vr-2013-2026.csv'), 'utf8').trim().split('\n').length - 1
-    : 117576;
-  const weatherDictLines = fs.existsSync(path.join(process.cwd(), 'public', 'data', 'air', 'weather', 'weather-dictionary.csv'))
-    ? fs.readFileSync(path.join(process.cwd(), 'public', 'data', 'air', 'weather', 'weather-dictionary.csv'), 'utf8').trim().split('\n').length - 1
-    : 8;
 
   const manifestData = {
     version: "1.6.2",
@@ -542,26 +529,6 @@ async function main() {
         source_system: "WEBLAKES_CONCENTRATION_WITH_WIND",
         methodological_label: "Dado horário público WebLakes — comparação experimental — sem QA/QC oficial explícito.",
         public_url: publicDataUrl("particulate-timeline-2020-2026.csv")
-      },
-      {
-        "filename": "weather/weather-vr-2013-2026.csv",
-        "title": "Dataset Meteorológico Horário Completo (2013-2026)",
-        "description": "Dados horários consolidados de temperatura, umidade, vento (velocidade e direção real da estação Retiro), pressão, chuva e radiação solar.",
-        "rows_count": weatherTimelineLines,
-        "updated_at": generatedAt,
-        "source_system": "INMET_A609_AND_INEA_WEBLAKES",
-        "methodological_label": "Camada meteorológica experimental para Volta Redonda. Ventos reais; outras variáveis simuladas por médias locais.",
-        "public_url": publicDataUrl("weather/weather-vr-2013-2026.csv")
-      },
-      {
-        "filename": "weather/weather-dictionary.csv",
-        "title": "Dicionário de Dados Meteorológicos",
-        "description": "Metadados descrevendo os campos das planilhas meteorológicas exportadas pelo Observatório.",
-        "rows_count": weatherDictLines,
-        "updated_at": generatedAt,
-        "source_system": "SEMEAR (Metadados)",
-        "methodological_label": "Metadados descritivos da camada meteorológica experimental.",
-        "public_url": publicDataUrl("weather/weather-dictionary.csv")
       },
       {
         filename: "pm10-timeline-2013-2026.csv",

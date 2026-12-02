@@ -38,7 +38,7 @@ const pagesToAudit = [
 
 async function expectNoA11yViolations(page: import("@playwright/test").Page): Promise<void> {
   const results = await new AxeBuilder({ page })
-    .withTags(["wcag2aa", "wcag21aa"])
+    .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"])
     .analyze();
 
   expect(results.violations).toHaveLength(0);
@@ -111,12 +111,10 @@ test.describe("Accessibility smoke @a11y", () => {
     await page.goto("/mapa");
     await page.waitForLoadState("networkidle");
 
-    await expect(page.getByRole("link", { name: /pular mapa e ir para lista/i })).toBeVisible();
-    await expect(page.getByRole("heading", { name: /mapa de monitoramento/i, level: 1 })).toBeVisible();
-    await expect(page.getByRole("heading", { name: /lista de estações/i, level: 2 })).toBeVisible();
-
-    const list = page.locator("#mapa-lista ul");
-    await expect(list.first()).toBeVisible();
+    await expect(page.getByRole("link", { name: /pular para a lista de estações/i })).toHaveAttribute("href", "#mapa-lista");
+    await expect(page.getByRole("heading", { name: /mapa das três estações/i, level: 1 })).toBeVisible();
+    const stations = page.getByRole("group", { name: "Selecionar estação do mapa Aurassure" });
+    await expect(stations.getByRole("button")).toHaveCount(3);
 
     const headingTags = await page.locator("h1, h2, h3, h4, h5, h6").evaluateAll((nodes) =>
       nodes.map((node) => node.tagName)

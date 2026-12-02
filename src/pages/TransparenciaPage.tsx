@@ -2,18 +2,17 @@ import { Suspense, lazy, useEffect, useMemo, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 
 import { EmptyState } from "../components/EmptyState";
-import { ErrorState } from "../components/ErrorState";
 import { SkeletonCard } from "../components/SkeletonCard";
 import { SurfaceCard } from "../components/BrandSystem";
 import { PortalHero, PortalPageShell, PortalSectionHeader } from "../components/portal";
 import {
   listConversations,
-  listLiveTransparencyReports,
+  listPublicTransparencyReports,
   type Conversation,
   type LiveTransparencyCountItem,
-  type LiveTransparencyMonthlyReport
+  type PublicTransparencyReport
 } from "../lib/api";
-import { LIVE_TRANSPARENCIA_REPORTS } from "../content/transparencyLive";
+import { consecutiveMonths } from "../lib/transparencyPublication";
 
 const FEC_TRANSPARENCIA_URL = "https://conveniar.somosfec.org.br/PortalTransparencia/Default.aspx?txtNomeProjeto=&txtNomePessoaResponsavel=Carlos+Eduardo&txtNomePessoaFinanciador=&txtDataAssinatura=2025&ddlCodStatusConvenio=10&ddlFiltroTipoProjeto=0&ddlFiltroCategoriaProjeto=0&ddlFiltroInstrumentoJuridico=0&ddlFiltroEmendaParlamentar=Sim&pagina=projetos#projetos";
 
@@ -67,6 +66,16 @@ function formatPercent(value: number) {
   }).format(value);
 }
 
+function coverageLabel(value: number | null) {
+  return value === null ? "Não calculável" : `${formatPercent(value)}%`;
+}
+
+function measurementLabel(report: PublicTransparencyReport) {
+  if (report.measurement_kind?.includes("round")) return "Relatos de roda";
+  if (report.measurement_kind?.includes("individual")) return "Escutas individuais";
+  return "Escutas declaradas no fechamento";
+}
+
 function formatShortMonth(value: string) {
   const parts = value.split("-");
   if (parts.length !== 2) return value;
@@ -74,7 +83,7 @@ function formatShortMonth(value: string) {
   return date.toLocaleDateString("pt-BR", { month: "short", year: "2-digit" });
 }
 
-function formatPublishedPeriod(reports: LiveTransparencyMonthlyReport[]) {
+function formatPublishedPeriod(reports: PublicTransparencyReport[]) {
   if (reports.length === 0) return "Sem fechamento";
   if (reports.length === 1) return reports[0].month_label;
 
@@ -86,27 +95,10 @@ function formatPublishedPeriod(reports: LiveTransparencyMonthlyReport[]) {
   const firstMonth = first.month_label.replace(/\s+de\s+\d{4}$/i, "");
 
   if (firstYear && firstYear === lastYear) {
-    return `${firstMonth} a ${last.month_label} (meses publicados)`;
+    return `${firstMonth} e ${last.month_label}`;
   }
 
   return `${first.month_label} a ${last.month_label}`;
-}
-
-function mergeMonthlyReports(
-  primaryReports: LiveTransparencyMonthlyReport[],
-  fallbackReports: LiveTransparencyMonthlyReport[]
-) {
-  const byMonth = new Map<string, LiveTransparencyMonthlyReport>();
-
-  fallbackReports.forEach((report) => {
-    byMonth.set(report.month_key, report);
-  });
-
-  primaryReports.forEach((report) => {
-    byMonth.set(report.month_key, report);
-  });
-
-  return Array.from(byMonth.values()).sort((a, b) => b.month_key.localeCompare(a.month_key));
 }
 
 function getLocationLabel(item: Conversation) {
@@ -131,7 +123,7 @@ function getTerritoryCoordinates(name: string): [number, number] | null {
   return TERRITORY_COORDINATES[normalized] || null;
 }
 
-function getCoverageTone(status: LiveTransparencyMonthlyReport["territorial_status"]) {
+function getCoverageTone(status: PublicTransparencyReport["territorial_status"]) {
   if (status === "adequada") {
     return {
       bar: "bg-emerald-500",
@@ -200,12 +192,12 @@ function MetricCard({
 function MonthlyVolumeChart({
   reports
 }: {
-  reports: LiveTransparencyMonthlyReport[];
+  reports: PublicTransparencyReport[];
 }) {
   const reversed = [...reports].reverse();
   const maxValue = Math.max(
     1,
-    ...reversed.flatMap((report) => [report.hearings_count, report.actions_count * 10])
+    ...reversed.flatMap((report) => [report.hearings_count ?? 0, (report.actions_count ?? 0) * 10])
   );
 
   return (
@@ -213,34 +205,35 @@ function MonthlyVolumeChart({
       <div className="flex items-center justify-between gap-4">
         <div>
           <p className="text-xs font-black uppercase tracking-[0.18em] text-slate-600">Volume mensal</p>
-          <h3 className="mt-2 text-2xl font-black tracking-tight text-slate-950">Registros e ações ao longo dos meses</h3>
+          <h3 className="mt-2 text-2xl font-black tracking-tight text-slate-950">Registros declarados e ações ao longo dos meses</h3>
         </div>
         <div className="flex flex-wrap gap-3 text-[11px] font-black uppercase tracking-widest text-slate-500">
-          <span className="inline-flex items-center gap-2"><span className="h-3 w-3 rounded-full bg-emerald-500" /> Registros</span>
+          <span className="inline-flex items-center gap-2"><span className="h-3 w-3 rounded-full bg-emerald-500" /> Registros declarados</span>
           <span className="inline-flex items-center gap-2"><span className="h-3 w-3 rounded-full bg-slate-900" /> Ações x10</span>
         </div>
       </div>
       <div className="grid min-h-[280px] grid-cols-2 gap-3 rounded-[1.5rem] border border-slate-200 bg-white p-5 shadow-sm md:grid-cols-4 xl:grid-cols-6">
         {reversed.map((report) => {
-          const hearingHeight = `${Math.max(14, (report.hearings_count / maxValue) * 190)}px`;
-          const actionHeight = `${Math.max(14, ((report.actions_count * 10) / maxValue) * 190)}px`;
+          const hearingHeight = `${((report.hearings_count ?? 0) / maxValue) * 190}px`;
+          const actionHeight = `${(((report.actions_count ?? 0) * 10) / maxValue) * 190}px`;
 
           return (
             <div key={report.id} className="flex min-h-[220px] flex-col justify-end rounded-[1.25rem] border border-slate-100 bg-slate-50/80 p-3">
               <div className="flex items-end justify-center gap-2">
                 <div className="flex w-10 flex-col items-center">
-                  <div className="mb-2 text-[11px] font-black text-slate-500">{report.hearings_count}</div>
+                  <div className="mb-2 text-[11px] font-black text-slate-500">{report.hearings_count ?? "Não informado"}</div>
                   <div className="w-full rounded-t-xl bg-emerald-500" style={{ height: hearingHeight }} />
                 </div>
                 <div className="flex w-10 flex-col items-center">
-                  <div className="mb-2 text-[11px] font-black text-slate-500">{report.actions_count}</div>
+                  <div className="mb-2 text-[11px] font-black text-slate-500">{report.actions_count ?? "Não informado"}</div>
                   <div className="w-full rounded-t-xl bg-slate-900" style={{ height: actionHeight }} />
                 </div>
               </div>
               <div className="mt-4 text-center">
                 <p className="text-[10px] font-black uppercase tracking-[0.18em] text-slate-600">{formatShortMonth(report.month_key)}</p>
+                <p className="text-xs">{measurementLabel(report)}</p>
                 <p className="mt-2 text-xs font-semibold text-slate-600">
-                  {report.individual_hearings_count === 0 ? "Sem escutas individuais" : report.individual_hearings_count === 1 ? "Base: 1 escuta individual" : report.territorial_status === "critica"
+                  {report.territorial_status === "critica"
                     ? "Cobertura crítica"
                     : report.territorial_status === "adequada"
                       ? "Cobertura adequada"
@@ -259,11 +252,11 @@ function CoverageMeter({
   report,
   coverageDelta
 }: {
-  report: LiveTransparencyMonthlyReport;
+  report: PublicTransparencyReport;
   coverageDelta: number | null;
 }) {
   const tone = getCoverageTone(report.territorial_status);
-  const clampedValue = Math.max(0, Math.min(100, report.territorial_coverage_pct));
+  const clampedValue = report.territorial_coverage_pct;
   const deltaLabel =
     coverageDelta === null
       ? "Sem base comparativa anterior."
@@ -276,8 +269,8 @@ function CoverageMeter({
       <PortalSectionHeader
         tone="dark"
         eyebrow="Qualidade da leitura"
-        title="Território informado nas escutas individuais"
-        subtitle="O percentual mede preenchimento do território de referência nas escutas individuais, não representatividade da população."
+        title="Quanto desse ciclo já virou leitura territorial utilizável"
+        subtitle="Indicador territorial informado no fechamento. Os registros declarados não representam pessoas únicas nem medem representatividade."
       />
       <div className="mt-6 grid gap-5 xl:grid-cols-[minmax(0,1fr)_220px]">
         <div>
@@ -287,9 +280,9 @@ function CoverageMeter({
             </span>
             <span className="text-sm font-semibold text-white/65">{deltaLabel}</span>
           </div>
-          <div className="mt-5 h-5 overflow-hidden rounded-full bg-white/10">
+          {clampedValue !== null && <div className="mt-5 h-5 overflow-hidden rounded-full bg-white/10">
             <div className={`h-full rounded-full ${tone.bar}`} style={{ width: `${clampedValue}%` }} />
-          </div>
+          </div>}
           <div className="mt-3 flex items-center justify-between gap-3 text-xs font-semibold text-white/55">
             <span>0%</span>
             <span>território ainda ausente</span>
@@ -299,9 +292,9 @@ function CoverageMeter({
         </div>
         <div className="rounded-[1.5rem] border border-white/10 bg-white/5 p-5 text-white">
           <p className="text-xs font-black uppercase tracking-[0.18em] text-emerald-300">Cobertura atual</p>
-          <p className="mt-3 text-4xl font-black tracking-tight">{formatPercent(report.territorial_coverage_pct)}%</p>
+          <p className="mt-3 text-4xl font-black tracking-tight">{coverageLabel(report.territorial_coverage_pct)}</p>
           <p className="mt-3 text-sm leading-relaxed text-white/75">
-            {report.individual_hearings_count !== undefined ? `Base: ${report.individual_hearings_count} escuta(s) individual(is); relatos de roda não entram neste cálculo.` : "Percentual informado no fechamento mensal; não indica representatividade por bairro."}
+            Percentual do fechamento mensal que já tem base territorial suficiente para leitura por bairro ou território.
           </p>
         </div>
       </div>
@@ -398,7 +391,7 @@ function TerritoryMap({
           Posicionamento aproximado por bairro ou território quando essa informação aparece nas publicações do portal.
         </p>
         <div className="mt-4 flex flex-wrap gap-3 text-[11px] font-black uppercase tracking-wide text-slate-500">
-          <span className="inline-flex items-center gap-2"><span className="h-3 w-3 rounded-full bg-emerald-500" /> Mais menções, maior círculo</span>
+          <span className="inline-flex items-center gap-2"><span className="h-3 w-3 rounded-full bg-emerald-500" /> Mais registros, maior círculo</span>
           <span className="inline-flex items-center gap-2"><span className="h-3 w-3 rounded-full border-2 border-slate-900 bg-emerald-500/60" /> Posição aproximada por território</span>
         </div>
       </div>
@@ -422,7 +415,7 @@ function MonthlyPulsePanel({
   hearingsDelta,
   actionsDelta
 }: {
-  latest: LiveTransparencyMonthlyReport;
+  latest: PublicTransparencyReport;
   hearingsDelta: number | null;
   actionsDelta: number | null;
 }) {
@@ -438,10 +431,11 @@ function MonthlyPulsePanel({
         <p className="mt-3 max-w-md text-sm leading-relaxed text-white/72">Fechamento mais recente dentro da série de devolutivas mensais já publicadas.</p>
       </div>
       <div className="rounded-[1.5rem] border border-slate-200 bg-white p-5 shadow-sm">
-        <p className="text-[11px] font-black uppercase tracking-[0.18em] text-slate-500">Registros consolidados no mês</p>
-        <p className="mt-3 text-3xl font-black tracking-tight text-slate-950">{latest.hearings_count}</p>
+        <p className="text-[11px] font-black uppercase tracking-[0.18em] text-slate-500">{measurementLabel(latest)}</p>
+        <p className="mt-3 text-3xl font-black tracking-tight text-slate-950">{latest.hearings_count ?? "Não informado"}</p>
+        <p className="mt-2 text-sm text-slate-600">Escutas individuais: {latest.individual_listenings_count ?? "Não informado"}. Relatos de roda: {latest.round_reports_count ?? "Não informado"}.</p>
         <p className="mt-2 text-sm leading-relaxed text-slate-600">
-          {latest.individual_hearings_count !== undefined ? `${latest.individual_hearings_count} escutas individuais e ${latest.group_reports_count ?? 0} relatos de roda.` : hearingsDelta === null ? "Sem comparação com mês anterior." : `${hearingsDelta > 0 ? "+" : ""}${hearingsDelta} em relação ao fechamento anterior.`}
+          {hearingsDelta === null ? "Sem comparação com mês anterior." : `${hearingsDelta > 0 ? "+" : ""}${hearingsDelta} em relação ao fechamento anterior.`}
         </p>
       </div>
       <div className="rounded-[1.5rem] border border-slate-200 bg-white p-5 shadow-sm">
@@ -455,7 +449,7 @@ function MonthlyPulsePanel({
         <p className="text-[11px] font-black uppercase tracking-[0.18em] text-emerald-300">Sinal de interpretação</p>
         <p className="mt-3 text-2xl font-black tracking-tight">{firstSignal?.label ?? "Sem sinal consolidado"}</p>
         <p className="mt-2 text-sm leading-relaxed text-white/72">
-          {actionsDelta === null
+          {latest.actions_count === null ? "Contagem de ações não informada." : actionsDelta === null
             ? `${latest.actions_count} ação(ões) registradas neste fechamento.`
             : `${latest.actions_count} ação(ões) no mês, com variação de ${actionsDelta > 0 ? "+" : ""}${actionsDelta} frente ao ciclo anterior.`}
         </p>
@@ -503,10 +497,10 @@ function ListeningJourneyStrip({
   narrativeItems,
   nextSteps
 }: {
-  totalItems: number;
-  locatedItems: number;
-  narrativeItems: number;
-  nextSteps: number;
+  totalItems: number | null;
+  locatedItems: number | null;
+  narrativeItems: number | null;
+  nextSteps: number | null;
 }) {
   const stages = [
     {
@@ -545,7 +539,7 @@ function ListeningJourneyStrip({
               {index + 1}
             </span>
             <p className="mt-4 text-[11px] font-black uppercase tracking-[0.18em] text-slate-500">{stage.label}</p>
-            <p className="mt-2 text-3xl font-black tracking-tight text-slate-950">{stage.value}</p>
+            <p className="mt-2 text-3xl font-black tracking-tight text-slate-950">{stage.value ?? "Não informado"}</p>
             <p className="mt-2 text-sm leading-relaxed text-slate-600">{stage.helper}</p>
           </div>
         ))}
@@ -559,7 +553,7 @@ function TerritorySpotlight({
   latest
 }: {
   territories: TerritoryCount[];
-  latest: LiveTransparencyMonthlyReport | null;
+  latest: PublicTransparencyReport | null;
 }) {
   const featured = territories.slice(0, 3);
   const latestSet = new Set(
@@ -572,7 +566,7 @@ function TerritorySpotlight({
         tone="dark"
         eyebrow="Territórios em foco"
         title="Onde a leitura pública pede mais atenção"
-        subtitle="Menções em publicações e listas territoriais dos fechamentos; não são contagens de pessoas ou de ações."
+        subtitle="Este bloco combina recorrência territorial e presença no fechamento mais recente para orientar a leitura de prioridade."
       />
       <div className="mt-5 grid gap-4 lg:grid-cols-3">
         {featured.length === 0 ? (
@@ -591,7 +585,7 @@ function TerritorySpotlight({
                     <h3 className="mt-2 text-2xl font-black tracking-tight text-white">{territory.name}</h3>
                   </div>
                   <span className="rounded-full bg-emerald-100 px-3 py-1 text-[11px] font-black uppercase tracking-wide text-emerald-800">
-                    {territory.count} menções
+                    {territory.count} registros
                   </span>
                 </div>
                 <p className="mt-4 text-sm leading-relaxed text-white/72">
@@ -625,19 +619,18 @@ function TerritorySpotlight({
 function PublishedMonthsStrip({
   reports
 }: {
-  reports: LiveTransparencyMonthlyReport[];
+  reports: PublicTransparencyReport[];
 }) {
   return (
     <SurfaceCard className="border-slate-200 bg-white p-6 md:p-7">
       <PortalSectionHeader
         eyebrow="Fechamentos publicados"
         title="Meses já disponíveis para leitura pública"
-        subtitle="Sínteses agregadas dos fechamentos; as contagens de escutas individuais e relatos de roda devem ser lidas separadamente."
+        subtitle="O painel trabalha com fechamentos mensais publicados. O mês mais recente ganha destaque, mas os anteriores continuam públicos e comparáveis."
       />
       <div className="mt-5 grid gap-4 lg:grid-cols-2">
         {reports.map((report) => {
           const tone = getCoverageTone(report.territorial_status);
-          const noIndividual = report.individual_hearings_count === 0;
           return (
             <article key={report.id} className="rounded-[1.5rem] border border-slate-200 bg-slate-50/80 p-5 shadow-sm">
               <div className="flex flex-wrap items-start justify-between gap-3">
@@ -646,32 +639,26 @@ function PublishedMonthsStrip({
                   <h3 className="mt-2 text-2xl font-black tracking-tight text-slate-950">{report.month_label}</h3>
                 </div>
                 <span className={`rounded-full border px-3 py-1 text-[11px] font-black uppercase tracking-wide ${tone.chip}`}>
-                  {noIndividual ? "Sem escutas individuais" : report.individual_hearings_count === 1 ? "Base: 1 escuta individual" : tone.label}
+                  {tone.label}
                 </span>
               </div>
 
               <div className="mt-5 grid gap-3 sm:grid-cols-3">
                 <div className="rounded-[1.25rem] border border-slate-200 bg-white p-4">
-                  <p className="text-[10px] font-black uppercase tracking-[0.18em] text-slate-600">Registros</p>
-                  <p className="mt-2 text-2xl font-black text-slate-950">{report.hearings_count}</p>
+                  <p className="text-[10px] font-black uppercase tracking-[0.18em] text-slate-600">{measurementLabel(report)}</p>
+                  <p className="mt-2 text-2xl font-black text-slate-950">{report.hearings_count ?? "Não informado"}</p>
                 </div>
                 <div className="rounded-[1.25rem] border border-slate-200 bg-white p-4">
                   <p className="text-[10px] font-black uppercase tracking-[0.18em] text-slate-600">Ações</p>
-                  <p className="mt-2 text-2xl font-black text-slate-950">{report.actions_count}</p>
+                  <p className="mt-2 text-2xl font-black text-slate-950">{report.actions_count ?? "Não informado"}</p>
                 </div>
                 <div className="rounded-[1.25rem] border border-slate-200 bg-white p-4">
                   <p className="text-[10px] font-black uppercase tracking-[0.18em] text-slate-600">Cobertura</p>
-                  <p className="mt-2 text-2xl font-black text-slate-950">{noIndividual ? "Não calculável" : `${formatPercent(report.territorial_coverage_pct)}%`}</p>
+                  <p className="mt-2 text-2xl font-black text-slate-950">{coverageLabel(report.territorial_coverage_pct)}</p>
                 </div>
               </div>
 
               <p className="mt-4 text-sm leading-relaxed text-slate-600">{report.executive_summary}</p>
-              {report.source_note && <p className="mt-2 text-xs font-semibold text-slate-600">Fonte: síntese do relatório SEMEAR Territórios, exportado em 06/11/2026. O documento original é interno.</p>}
-              {report.source_note && <p className="mt-2 text-sm leading-relaxed text-slate-700">{report.source_note}</p>}
-              {report.individual_hearings_count !== undefined && <details className="mt-4 rounded-xl border border-slate-200 bg-white p-4">
-                <summary className="cursor-pointer text-sm font-bold text-slate-900">Ver atividades do mês</summary>
-                <ul className="mt-3 space-y-2 text-sm text-slate-700">{report.actions_performed.map((action, index) => <li key={`${index}-${action}`}>{action}</li>)}</ul>
-              </details>}
 
               <div className="mt-4 flex flex-wrap gap-2">
                 {report.dominant_themes.slice(0, 4).map((theme) => (
@@ -701,38 +688,49 @@ function PublishedMonthsStrip({
 
 export function TransparenciaPage() {
   const [conversations, setConversations] = useState<Conversation[]>([]);
-  const [monthlyReports, setMonthlyReports] = useState<LiveTransparencyMonthlyReport[]>(LIVE_TRANSPARENCIA_REPORTS);
-  const [error, setError] = useState<string | null>(null);
+  const [monthlyReports, setMonthlyReports] = useState<PublicTransparencyReport[]>([]);
+  const [monthlyState, setMonthlyState] = useState<"loading" | "ready" | "empty" | "unavailable">("loading");
+  const [conversationState, setConversationState] = useState<"loading" | "ready" | "unavailable">("loading");
 
   useEffect(() => {
-    let cancelled = false;
-
-    async function fetchData() {
-      try {
-        const [conversationResult, monthlyResult] = await Promise.allSettled([
-          listConversations(),
-          listLiveTransparencyReports()
-        ]);
-
-        if (cancelled) return;
-
-        if (conversationResult.status === "fulfilled") {
-          setConversations(conversationResult.value);
-        }
-
-        if (monthlyResult.status === "fulfilled") {
-          setMonthlyReports(mergeMonthlyReports(monthlyResult.value, LIVE_TRANSPARENCIA_REPORTS));
-        }
-      } catch (err) {
-        if (!cancelled) {
-          setError(err instanceof Error ? err.message : "Falha ao carregar dados.");
-        }
-      }
-    }
-
-    void fetchData();
+    let active = true;
+    let pending: AbortController | undefined;
+    const unavailable = () => {
+      pending?.abort();
+      setMonthlyReports([]);
+      setMonthlyState("unavailable");
+    };
+    const refresh = () => {
+      if (!navigator.onLine) return unavailable();
+      pending?.abort();
+      const request = new AbortController();
+      pending = request;
+      setMonthlyReports([]);
+      setMonthlyState("loading");
+      const timeout = window.setTimeout(() => request.abort(), 10_000);
+      void listPublicTransparencyReports(request.signal).then((rows) => {
+        if (!active || pending !== request || request.signal.aborted || !navigator.onLine) return;
+        setMonthlyReports(rows);
+        setMonthlyState(rows.length ? "ready" : "empty");
+      }).catch(() => {
+        if (active && pending === request) setMonthlyState("unavailable");
+      }).finally(() => window.clearTimeout(timeout));
+    };
+    refresh();
+    void listConversations().then((items) => {
+      if (!active) return;
+      setConversations(items.filter((item) => item.status === "published"));
+      setConversationState("ready");
+    }).catch(() => {
+      if (active) setConversationState("unavailable");
+    });
+    window.addEventListener("offline", unavailable);
+    window.addEventListener("online", refresh);
     return () => {
-      cancelled = true;
+      active = false;
+      pending?.abort();
+      window.removeEventListener("offline", unavailable);
+      window.removeEventListener("online", refresh);
     };
   }, []);
 
@@ -753,14 +751,6 @@ export function TransparenciaPage() {
       mergeTerritoryCount(territoryCountMap, getLocationLabel(item));
     });
 
-    monthlyReports.forEach((report) => {
-      report.action_territories.forEach((territory) => {
-        mergeTerritoryCount(territoryCountMap, territory);
-      });
-      report.hearing_territories.forEach((territory) => {
-        mergeTerritoryCount(territoryCountMap, territory);
-      });
-    });
 
     const territoryCounts = Array.from(territoryCountMap.values())
       .map(({ label, count }) => ({
@@ -784,32 +774,33 @@ export function TransparenciaPage() {
         .sort((a, b) => new Date(getActivityDate(b)).getTime() - new Date(getActivityDate(a)).getTime())
         .slice(0, 6)
     };
-  }, [conversations, monthlyReports]);
+  }, [conversations]);
 
   const monthlyTransparency = useMemo(() => {
-    const reports = mergeMonthlyReports(monthlyReports, LIVE_TRANSPARENCIA_REPORTS);
+    const reports = monthlyReports;
     const latest = reports[0] ?? null;
     const previous = reports[1] ?? null;
 
-    return {
-      reports,
-      latest,
-      previous,
-      hearingsDelta: latest && previous ? latest.hearings_count - previous.hearings_count : null,
-      actionsDelta: latest && previous ? latest.actions_count - previous.actions_count : null,
-      coverageDelta: latest && previous && latest.individual_hearings_count !== 0 && previous.individual_hearings_count !== 0 ? latest.territorial_coverage_pct - previous.territorial_coverage_pct : null
+    const comparable = latest && previous && latest.measurement_kind !== null
+      && latest.measurement_kind === previous.measurement_kind && consecutiveMonths(latest.month_key, previous.month_key);
+    const delta = (key: "hearings_count" | "actions_count" | "territorial_coverage_pct") => {
+      const current = latest?.[key];
+      const prior = previous?.[key];
+      return comparable && current != null && prior != null ? current - prior : null;
     };
+    return { reports, latest, hearingsDelta: delta("hearings_count"), actionsDelta: delta("actions_count"), coverageDelta: delta("territorial_coverage_pct") };
+
   }, [monthlyReports]);
 
   const pedagogicCards = useMemo(() => {
-    const locationPct = conversations.length > 0 ? (liveTransparency.withLocation.length / conversations.length) * 100 : 0;
-    const narrativePct = conversations.length > 0 ? (liveTransparency.withNarrative.length / conversations.length) * 100 : 0;
+    const locationPct = conversations.length > 0 ? (liveTransparency.withLocation.length / conversations.length) * 100 : null;
+    const narrativePct = conversations.length > 0 ? (liveTransparency.withNarrative.length / conversations.length) * 100 : null;
     const latest = monthlyTransparency.latest;
 
     return [
       {
         title: "1. Onde escutamos",
-        description: `${liveTransparency.territoryCounts.length} territórios já aparecem nas publicações. ${formatPercent(locationPct)}% dos registros saem com localização explícita.`
+        description: locationPct === null ? "Sem base de publicações para calcular a localização." : `${liveTransparency.territoryCounts.length} territórios nas publicações; ${formatPercent(locationPct)}% dos registros trazem localização explícita.`
       },
       {
         title: "2. O que apareceu",
@@ -820,7 +811,7 @@ export function TransparenciaPage() {
       {
         title: "3. O que virou encaminhamento",
         description: latest
-          ? `${latest.recommended_next_steps.length} encaminhamento(s) já foram registrados. ${formatPercent(narrativePct)}% das publicações trazem devolutiva ou contexto editorial.`
+          ? `${latest.recommended_next_steps.length} encaminhamento(s) já foram registrados.${narrativePct === null ? "" : ` ${formatPercent(narrativePct)}% das publicações trazem devolutiva ou contexto editorial.`}`
           : "A devolutiva pública aparece quando a equipe consolida a interpretação mensal e publica os próximos passos."
       }
     ];
@@ -830,31 +821,18 @@ export function TransparenciaPage() {
     if (monthlyTransparency.latest) {
       return {
         label: "Cobertura territorial",
-        value: `${formatPercent(monthlyTransparency.latest.territorial_coverage_pct)}%`,
-        helper: monthlyTransparency.latest.individual_hearings_count !== undefined ? `Território informado em ${monthlyTransparency.latest.individual_hearings_count} escuta(s) individual(is); não mede representatividade.` : "Percentual informado no fechamento mensal; não mede representatividade."
+        value: `${coverageLabel(monthlyTransparency.latest.territorial_coverage_pct)}`,
+        helper: "Percentual do fechamento publicado que já sustenta leitura territorial."
       };
     }
 
-    const rawLocationPct = conversations.length > 0 ? (liveTransparency.withLocation.length / conversations.length) * 100 : 0;
+    const rawLocationPct = conversations.length > 0 ? (liveTransparency.withLocation.length / conversations.length) * 100 : null;
     return {
       label: "Localização explícita",
-      value: `${formatPercent(rawLocationPct)}%`,
+      value: coverageLabel(rawLocationPct),
       helper: "Publicações que já trazem território informado no registro bruto."
     };
   }, [conversations.length, liveTransparency.withLocation.length, monthlyTransparency.latest]);
-
-  if (error) {
-    return (
-      <ErrorState
-        description={error}
-        action={
-          <button onClick={() => window.location.reload()} className="ui-btn-primary motion-focus motion-action px-5">
-            Tentar novamente
-          </button>
-        }
-      />
-    );
-  }
 
   return (
     <PortalPageShell className="transparency-stage">
@@ -866,18 +844,31 @@ export function TransparenciaPage() {
         metrics={
           <>
             <div className="portal-kpi-card portal-kpi-card-lab">
-              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-text-secondary">Registros individuais de escuta</p>
-              <p className="mt-2 text-3xl font-black text-brand-primary">{liveTransparency.hearings.length}</p>
+              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-text-secondary">Publicações de escuta</p>
+              <p className="mt-2 text-3xl font-black text-brand-primary">{conversationState === "ready" ? liveTransparency.hearings.length : "Não disponível"}</p>
               <p className="mt-1 text-sm text-text-secondary">publicações classificadas como escuta</p>
             </div>
             <div className="portal-kpi-card">
               <p className="text-xs font-semibold uppercase tracking-[0.2em] text-text-secondary">Atividades de campo</p>
-              <p className="mt-2 text-3xl font-black text-success">{liveTransparency.activities.length}</p>
+              <p className="mt-2 text-3xl font-black text-success">{conversationState === "ready" ? liveTransparency.activities.length : "Não disponível"}</p>
               <p className="mt-1 text-sm text-text-secondary">com memória pública registrada</p>
             </div>
           </>
         }
       />
+
+      <SurfaceCard className="p-4 sm:p-6">
+        <section aria-labelledby="financiamento-publico">
+          <h2 id="financiamento-publico" className="text-xl font-black text-slate-950">Do financiamento às entregas</h2>
+          <p className="mt-2 text-sm text-slate-700">O SEMEAR é coordenado pela UFF e financiado por emenda parlamentar. Consulte os registros financeiros na FEC e as evidências das atividades nas publicações do projeto.</p>
+          <ol className="mt-3 grid gap-3 text-sm text-slate-700 md:grid-cols-3">
+            <li><strong className="block text-slate-950">1. Confira a origem dos recursos</strong><a href={FEC_TRANSPARENCIA_URL} target="_blank" rel="noreferrer" className="motion-focus inline-flex min-h-11 items-center font-semibold underline">Consultar a FEC (nova aba)</a></li>
+            <li><strong className="block text-slate-950">2. Confira os objetivos</strong><Link to="/sobre" className="motion-focus inline-flex min-h-11 items-center font-semibold underline">Sobre o projeto SEMEAR</Link></li>
+            <li><strong className="block text-slate-950">3. Confira as entregas publicadas</strong><Link to="/relatorios" className="motion-focus inline-flex min-h-11 items-center font-semibold underline">Relatórios e boletins</Link></li>
+          </ol>
+          <p className="mt-2 text-sm text-slate-700">Compare períodos e documentos. Contagens de atividades registradas aqui não representam valores pagos nem comprovam que uma despesa específica financiou uma entrega.</p>
+        </section>
+      </SurfaceCard>
 
       <SurfaceCard className="border-0 bg-slate-950 px-6 py-7 text-white shadow-none md:px-8">
         <div className="grid gap-4 xl:grid-cols-[minmax(0,1.2fr)_minmax(320px,0.8fr)]">
@@ -905,13 +896,13 @@ export function TransparenciaPage() {
       <section className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
         <MetricCard
           label="Últimos 30 dias"
-          value={liveTransparency.recentItems.length}
+          value={conversationState === "ready" ? liveTransparency.recentItems.length : "Não disponível"}
           helper="Entradas novas no ciclo recente."
           tone="blue"
         />
         <MetricCard
           label="Territórios citados"
-          value={liveTransparency.territoryCounts.length}
+          value={conversationState === "ready" ? liveTransparency.territoryCounts.length : "Não disponível"}
           helper="Bairros ou territórios já visíveis no portal."
           tone="green"
         />
@@ -929,6 +920,14 @@ export function TransparenciaPage() {
         />
       </section>
 
+      {monthlyState !== "ready" && (
+        <p role="status">
+          {monthlyState === "loading" ? "Carregando fechamentos" :
+            monthlyState === "empty" ? "Nenhum fechamento aprovado disponível" :
+              "Não foi possível consultar os fechamentos"}
+        </p>
+      )}
+      {conversationState === "unavailable" && <p role="status">Não foi possível consultar as publicações de conversas.</p>}
       {monthlyTransparency.latest ? (
         <MonthlyPulsePanel
           latest={monthlyTransparency.latest}
@@ -945,7 +944,7 @@ export function TransparenciaPage() {
             <PortalSectionHeader
               eyebrow="Leitura territorial"
               title="Onde olhar primeiro"
-              subtitle="Menções em publicações e listas territoriais dos fechamentos; não são contagens de pessoas ou ações."
+              subtitle="Territórios mais recorrentes nas publicações de conversas e atividades."
             />
             <div className="mt-5 space-y-3">
               {liveTransparency.territoryCounts.slice(0, 8).map((territory, index) => (
@@ -1030,10 +1029,10 @@ export function TransparenciaPage() {
       ) : null}
 
       <ListeningJourneyStrip
-        totalItems={conversations.length}
-        locatedItems={liveTransparency.withLocation.length}
-        narrativeItems={liveTransparency.withNarrative.length}
-        nextSteps={monthlyTransparency.latest?.recommended_next_steps.length ?? 0}
+        totalItems={conversationState === "ready" ? conversations.length : null}
+        locatedItems={conversationState === "ready" ? liveTransparency.withLocation.length : null}
+        narrativeItems={conversationState === "ready" ? liveTransparency.withNarrative.length : null}
+        nextSteps={monthlyTransparency.latest?.recommended_next_steps.length ?? null}
       />
 
       {monthlyTransparency.reports.length > 0 ? (
@@ -1048,7 +1047,7 @@ export function TransparenciaPage() {
         <section className="grid gap-6 xl:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_minmax(0,0.9fr)]">
           <HorizontalCountList
             title="Prioridades mais citadas"
-            subtitle="Citações agrupadas; não representam quantidade de pessoas"
+            subtitle="Recorrência quantitativa"
             items={monthlyTransparency.latest.grouped_priorities}
             colorClass="bg-slate-900"
           />

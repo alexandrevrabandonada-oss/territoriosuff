@@ -1,0 +1,202 @@
+[
+  {
+    "name": "Creche Municipal Recanto das Crianças",
+    "type": "Creche",
+    "plausibleBounds": true,
+    "coordinateQuality": "approximate_unverified",
+    "officialIdentifier": null,
+    "nextSource": "https://www.gov.br/inep/pt-br/acesso-a-informacao/dados-abertos/microdados/censo-escolar"
+  },
+  {
+    "name": "C.E. Manuel Marinho",
+    "type": "Escola",
+    "plausibleBounds": true,
+    "coordinateQuality": "approximate_unverified",
+    "officialIdentifier": null,
+    "nextSource": "https://www.gov.br/inep/pt-br/acesso-a-informacao/dados-abertos/microdados/censo-escolar"
+  },
+  {
+    "name": "E.M. Jesus Menino",
+    "type": "Escola",
+    "plausibleBounds": true,
+    "coordinateQuality": "approximate_unverified",
+    "officialIdentifier": null,
+    "nextSource": "https://www.gov.br/inep/pt-br/acesso-a-informacao/dados-abertos/microdados/censo-escolar"
+  },
+  {
+    "name": "Creche Municipal Ayrton Senna",
+    "type": "Creche",
+    "plausibleBounds": true,
+    "coordinateQuality": "approximate_unverified",
+    "officialIdentifier": null,
+    "nextSource": "https://www.gov.br/inep/pt-br/acesso-a-informacao/dados-abertos/microdados/censo-escolar"
+  },
+  {
+    "name": "E.M. Prefeito Waldyr Amaral",
+    "type": "Escola",
+    "plausibleBounds": true,
+    "coordinateQuality": "approximate_unverified",
+    "officialIdentifier": null,
+    "nextSource": "https://www.gov.br/inep/pt-br/acesso-a-informacao/dados-abertos/microdados/censo-escolar"
+  },
+  {
+    "name": "UBSF Retiro",
+    "type": "UBS",
+    "plausibleBounds": true,
+    "coordinateQuality": "approximate_unverified",
+    "officialIdentifier": null,
+    "nextSource": "https://cnes.datasus.gov.br/pages/sobre/aplicativos.jsp"
+  },
+  {
+    "name": "UBSF Belmonte",
+    "type": "UBS",
+    "plausibleBounds": true,
+    "coordinateQuality": "approximate_unverified",
+    "officialIdentifier": null,
+    "nextSource": "https://cnes.datasus.gov.br/pages/sobre/aplicativos.jsp"
+  },
+  {
+    "name": "UBSF Vila Mury",
+    "type": "UBS",
+    "plausibleBounds": true,
+    "coordinateQuality": "approximate_unverified",
+    "officialIdentifier": null,
+    "nextSource": "https://cnes.datasus.gov.br/pages/sobre/aplicativos.jsp"
+  },
+  {
+    "name": "UPA 24h Santo Agostinho",
+    "type": "UPA",
+    "plausibleBounds": true,
+    "coordinateQuality": "approximate_unverified",
+    "officialIdentifier": null,
+    "nextSource": "https://cnes.datasus.gov.br/pages/sobre/aplicativos.jsp"
+  },
+  {
+    "name": "UBSF Conforto",
+    "type": "UBS",
+    "plausibleBounds": true,
+    "coordinateQuality": "approximate_unverified",
+    "officialIdentifier": null,
+    "nextSource": "https://cnes.datasus.gov.br/pages/sobre/aplicativos.jsp"
+  },
+  {
+    "name": "Hospital das Clínicas de Volta Redonda",
+    "type": "Hospital",
+    "plausibleBounds": true,
+    "coordinateQuality": "approximate_unverified",
+    "officialIdentifier": null,
+    "nextSource": "https://cnes.datasus.gov.br/pages/sobre/aplicativos.jsp"
+  },
+  {
+    "name": "Hospital Mun. Dr. Munir Rafful (Retiro)",
+    "type": "Hospital",
+    "plausibleBounds": true,
+    "coordinateQuality": "approximate_unverified",
+    "officialIdentifier": null,
+    "nextSource": "https://cnes.datasus.gov.br/pages/sobre/aplicativos.jsp"
+  },
+  {
+    "name": "Hospital Unimed Volta Redonda",
+    "type": "Hospital",
+    "plausibleBounds": true,
+    "coordinateQuality": "approximate_unverified",
+    "officialIdentifier": null,
+    "nextSource": "https://cnes.datasus.gov.br/pages/sobre/aplicativos.jsp"
+  },
+  {
+    "name": "Creche Municipal Sementes do Amanhã",
+    "type": "Creche",
+    "plausibleBounds": true,
+    "coordinateQuality": "approximate_unverified",
+    "officialIdentifier": null,
+    "nextSource": "https://www.gov.br/inep/pt-br/acesso-a-informacao/dados-abertos/microdados/censo-escolar"
+  },
+  {
+    "name": "E.M. Prof. Maria da Conceição Lopes",
+    "type": "Escola",
+    "plausibleBounds": true,
+    "coordinateQuality": "approximate_unverified",
+    "officialIdentifier": null,
+    "nextSource": "https://www.gov.br/inep/pt-br/acesso-a-informacao/dados-abertos/microdados/censo-escolar"
+  },
+  {
+    "name": "C.E. Barão de Tefé",
+    "type": "Escola",
+    "plausibleBounds": true,
+    "coordinateQuality": "approximate_unverified",
+    "officialIdentifier": null,
+    "nextSource": "https://www.gov.br/inep/pt-br/acesso-a-informacao/dados-abertos/microdados/censo-escolar"
+  },
+  {
+    "name": "UBSF Santa Cruz",
+    "type": "UBS",
+    "plausibleBounds": true,
+    "coordinateQuality": "approximate_unverified",
+    "officialIdentifier": null,
+    "nextSource": "https://cnes.datasus.gov.br/pages/sobre/aplicativos.jsp"
+  },
+  {
+    "name": "UBSF Jardim Amália",
+    "type": "UBS",
+    "plausibleBounds": true,
+    "coordinateQuality": "approximate_unverified",
+    "officialIdentifier": null,
+    "nextSource": "https://cnes.datasus.gov.br/pages/sobre/aplicativos.jsp"
+  },
+  {
+    "name": "Hospital Municipal Dr. Nelson Gonçalves",
+    "type": "Hospital",
+    "plausibleBounds": true,
+    "coordinateQuality": "approximate_unverified",
+    "officialIdentifier": null,
+    "nextSource": "https://cnes.datasus.gov.br/pages/sobre/aplicativos.jsp"
+  },
+  {
+    "name": "UPA 24h Central",
+    "type": "UPA",
+    "plausibleBounds": true,
+    "coordinateQuality": "approximate_unverified",
+    "officialIdentifier": null,
+    "nextSource": "https://cnes.datasus.gov.br/pages/sobre/aplicativos.jsp"
+  },
+  {
+    "name": "UBSF São Geraldo",
+    "type": "UBS",
+    "plausibleBounds": true,
+    "coordinateQuality": "approximate_unverified",
+    "officialIdentifier": null,
+    "nextSource": "https://cnes.datasus.gov.br/pages/sobre/aplicativos.jsp"
+  },
+  {
+    "name": "CRAS Retiro",
+    "type": "CRAS",
+    "plausibleBounds": true,
+    "coordinateQuality": "approximate_unverified",
+    "officialIdentifier": null,
+    "nextSource": "https://blog.mds.gov.br/redesuas/orientacoes/perguntas-frequentes/"
+  },
+  {
+    "name": "CRAS Santa Cruz",
+    "type": "CRAS",
+    "plausibleBounds": true,
+    "coordinateQuality": "approximate_unverified",
+    "officialIdentifier": null,
+    "nextSource": "https://blog.mds.gov.br/redesuas/orientacoes/perguntas-frequentes/"
+  },
+  {
+    "name": "CRAS Santo Agostinho",
+    "type": "CRAS",
+    "plausibleBounds": true,
+    "coordinateQuality": "approximate_unverified",
+    "officialIdentifier": null,
+    "nextSource": "https://blog.mds.gov.br/redesuas/orientacoes/perguntas-frequentes/"
+  },
+  {
+    "name": "CRAS Conforto",
+    "type": "CRAS",
+    "plausibleBounds": true,
+    "coordinateQuality": "approximate_unverified",
+    "officialIdentifier": null,
+    "nextSource": "https://blog.mds.gov.br/redesuas/orientacoes/perguntas-frequentes/"
+  }
+]

@@ -1,66 +1,86 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 
-import { formatAurassureLocalTime, stationCollectionLabel, useAurassureStationStatus } from "../hooks/useAurassureStationStatus";
-import { StationLiveReading } from "./StationLiveReading";
+import { formatAurassureLocalTime, stationCollectionLabel, stationMeasurementAgeLabel, useAurassureStationStatus } from "../hooks/useAurassureStationStatus";
 
 const STATIONS = [
-  { id: 46560, name: "UFF · Vila Santa Cecília" },
-  { id: 46561, name: "IFRJ · Nossa Senhora das Graças" },
-  { id: 46562, name: "CRIAAD · Vila Mury" }
+  { id: 46560, name: "UFF", neighborhood: "Vila Santa Cecília" },
+  { id: 46561, name: "IFRJ", neighborhood: "Nossa Senhora das Graças" },
+  { id: 46562, name: "CRIAAD", neighborhood: "Vila Mury" }
 ];
 const FAVORITE_KEY = "semear-favorite-station-v1";
+const percent = new Intl.NumberFormat("pt-BR", { maximumFractionDigits: 1 });
+
+function formatOperationalCoverage(raw: number | string | null | undefined) {
+  const value = typeof raw === "string" && raw.trim() ? Number(raw) : raw;
+  return typeof value === "number" && Number.isFinite(value) && value >= 0 && value <= 100
+    ? percent.format(value) + "%"
+    : "indisponível";
+}
 
 export function AirQuickView() {
-  const { stations, loading, error, savedAt } = useAurassureStationStatus();
-  const [selected, setSelected] = useState(46560);
+  const { stations, loading, savedAt } = useAurassureStationStatus();
+  const [favorite, setFavorite] = useState(0);
 
   useEffect(() => {
     try {
       const saved = Number(localStorage.getItem(FAVORITE_KEY));
-      if (STATIONS.some((station) => station.id === saved)) setSelected(saved);
-    } catch { /* Storage may be unavailable. */ }
+      if (STATIONS.some(({ id }) => id === saved)) setFavorite(saved);
+    } catch { /* Personalization is optional. */ }
   }, []);
 
-  const status = stations.find((station) => station.station_id === selected);
-  function selectStation(value: number) {
-    setSelected(value);
-    try { localStorage.setItem(FAVORITE_KEY, String(value)); } catch { /* Selection still works for this visit. */ }
+  function selectFavorite(id: number) {
+    setFavorite(id);
+    try {
+      if (id) localStorage.setItem(FAVORITE_KEY, String(id));
+      else localStorage.removeItem(FAVORITE_KEY);
+    } catch { /* Selection still works for this visit. */ }
   }
 
   return (
-    <section className="mx-auto mb-8 max-w-7xl rounded-3xl bg-white p-4 text-slate-900 shadow-lg ring-1 ring-slate-200 sm:p-8" aria-labelledby="quick-air-title">
-      <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)] lg:items-start lg:gap-10">
-        <div className="lg:py-3">
-          <p className="text-xs font-bold uppercase tracking-wide text-teal-700">Rede UFF/Aurassure · Volta Redonda</p>
-          <h1 id="quick-air-title" className="mt-2 text-2xl font-black tracking-tight sm:text-4xl">Acompanhe o ar de Volta Redonda</h1>
-          <p className="mt-2 max-w-xl text-sm leading-6 text-slate-700">Escolha uma estação para consultar sua última medição disponível.</p>
-          <div className="mt-5 hidden flex-wrap gap-3 lg:flex">
-            <Link className="rounded-xl bg-teal-800 px-4 py-3 text-sm font-bold text-white" to="/dados">Ver estações e histórico</Link>
-            <Link className="rounded-xl border border-slate-300 px-4 py-3 text-sm font-bold text-slate-800" to="/qualidade-ar/inea?modo=tempo">Histórico INEA</Link>
-          </div>
-        </div>
-        <div className="rounded-2xl bg-teal-50 p-4 ring-1 ring-teal-100 sm:p-5">
-          <label htmlFor="quick-station" className="block text-sm font-bold">Sua estação favorita</label>
-          <select id="quick-station" value={selected} onChange={(event) => selectStation(Number(event.target.value))} className="mt-2 w-full rounded-xl border border-slate-300 bg-white p-3 text-sm text-slate-900">
-            {STATIONS.map((station) => <option key={station.id} value={station.id}>{station.name}</option>)}
-          </select>
-          <p className="mt-1 text-xs text-slate-600">Sua escolha fica salva neste dispositivo.</p>
-          <StationLiveReading stationId={selected} showDetailsLink={false} />
-          <div className="mt-4" aria-live="polite">
-            <p className="text-xs font-bold uppercase tracking-wide text-slate-600">Operação da estação · UFF/Aurassure</p>
-            <p className="mt-1 text-lg font-bold">{status ? stationCollectionLabel(status) : loading ? "Consultando estação…" : "Situação indisponível"}</p>
-            {status && <p className="mt-1 text-sm text-slate-700">Última medição recebida: {formatAurassureLocalTime(status.last_measured_at)}</p>}
-            {savedAt && <p className="mt-1 text-sm font-semibold text-amber-800">Consulta salva em {formatAurassureLocalTime(savedAt)}. Pode estar desatualizada.</p>}
-            {!status && !loading && <p className="mt-1 text-sm text-slate-700">{error || "Nenhum dado operacional disponível para esta estação."}</p>}
-          </div>
-          <p className="mt-4 border-t border-slate-200 pt-4 text-sm leading-6 text-slate-700">A operação da estação não indica se o ar está bom ou ruim.</p>
-          <div className="mt-4 flex flex-wrap gap-3 lg:hidden">
-            <Link className="rounded-xl bg-teal-800 px-4 py-3 text-sm font-bold text-white" to="/dados">Ver estações e histórico</Link>
-            <Link className="rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm font-bold text-slate-800" to="/qualidade-ar/inea?modo=tempo">Histórico INEA</Link>
-          </div>
-        </div>
-      </div>
+    <section className="mb-5 rounded-2xl bg-white p-3 text-slate-900 ring-1 ring-slate-200 sm:p-5" aria-labelledby="quick-air-title">
+      <h1 id="quick-air-title" className="text-xl font-black sm:text-3xl">Monitoramento do ar em Volta Redonda</h1>
+      <p className="mt-1 text-sm text-slate-700">Rede UFF/Aurassure · situação da coleta e cobertura provisória nas últimas 24 h.</p>
+      <ul className="mt-3 grid gap-2 md:grid-cols-3" aria-label="Indicadores das três estações">
+        {STATIONS.map(({ id, name, neighborhood }) => {
+          const status = stations.find((station) => station.station_id === id);
+          return (
+            <li key={id} className="rounded-xl border border-slate-300 p-2.5 text-sm">
+              <h2 className="font-bold">{name} · {neighborhood}{favorite === id && <span className="ml-2 text-teal-800">Favorita</span>}</h2>
+              <p>{status ? stationCollectionLabel(status, Date.now(), Boolean(savedAt)) : loading ? "Consultando operação…" : "Dados operacionais indisponíveis"}</p>
+              <p className="text-slate-700">Cobertura provisória: {formatOperationalCoverage(status?.coverage_24h_percent)}</p>
+              {status?.last_measured_at && <p className="text-slate-700">
+                Última medição: <time dateTime={status.last_measured_at}>{formatAurassureLocalTime(status.last_measured_at)}</time> · {stationMeasurementAgeLabel(status)}
+              </p>}
+              <Link className="motion-focus inline-flex min-h-11 items-center font-semibold text-teal-800 underline" to={`/qualidade-ar/uff?station=${id}#historico`}>
+                Histórico e dados de {name}
+              </Link>
+            </li>
+          );
+        })}
+      </ul>
+      {savedAt && <p className="mt-2 text-sm text-amber-900">Consulta salva em {formatAurassureLocalTime(savedAt)}. Os dados podem estar desatualizados.</p>}
+      <p className="mt-2 text-sm text-slate-700"><strong>Qualidade do ar atual indisponível.</strong> A rede informa quando os registros chegam. Para publicar concentrações, ainda precisamos confirmar como os equipamentos medem e avaliar sua precisão.</p>
+      <details className="mt-1 text-sm text-slate-700">
+        <summary className="motion-focus min-h-11 cursor-pointer py-3 font-semibold">Como interpretar a cobertura</summary>
+        <p>Uma cobertura de 0% indica que a fonte registrou zero para esse indicador. “Indisponível” indica que não temos um percentual utilizável. A contagem ainda pode incluir horários repetidos. Nenhum desses estados informa se o ar está limpo ou poluído.</p>
+        <Link className="motion-focus inline-flex min-h-11 items-center font-semibold text-teal-800 underline" to="/como-ler-dados">Guia para leitura dos dados</Link>
+      </details>
+      <nav aria-label="Explorar dados do ar" className="flex flex-wrap gap-x-4 text-sm font-semibold text-teal-800">
+        <Link className="inline-flex min-h-11 items-center underline" to="/mapa">Mapa das estações</Link>
+        <Link className="inline-flex min-h-11 items-center underline" to="/mapa#atlas-titulo">Atlas socioambiental</Link>
+        <Link className="inline-flex min-h-11 items-center underline" to="/qualidade-ar/inea?modo=tempo">Histórico oficial INEA</Link>
+        <Link className="inline-flex min-h-11 items-center underline" to="/conversar">Ações do projeto</Link>
+        <Link className="inline-flex min-h-11 items-center underline" to="/acervo">Acervo</Link>
+      </nav>
+      <details className="text-sm">
+        <summary className="cursor-pointer py-2 font-semibold">Personalizar estação favorita</summary>
+        <label htmlFor="quick-station" className="block">Sua estação favorita (opcional)</label>
+        <select id="quick-station" value={favorite} onChange={(event) => selectFavorite(Number(event.target.value))} className="mt-1 min-h-11 max-w-full rounded-lg border border-slate-400 bg-white px-2">
+          <option value={0}>Nenhuma estação favorita</option>
+          {STATIONS.map(({ id, name }) => <option key={id} value={id}>{name}</option>)}
+        </select>
+      </details>
     </section>
   );
 }

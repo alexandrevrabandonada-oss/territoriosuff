@@ -1,5 +1,9 @@
 import { createClient } from "@supabase/supabase-js";
 import crypto from "node:crypto";
+import {
+  DEFAULT_ALLOWED_TURNSTILE_HOSTNAMES,
+  verifyTurnstileToken,
+} from "../src/lib/turnstileContract";
 
 const CATEGORIES = new Set([
   "ar_fumaca",
@@ -60,6 +64,23 @@ export default async function handler(req: any, res: any) {
   }
 
   const body = typeof req.body === "object" && req.body ? req.body : {};
+  if (readString(body.website)) {
+    return json(res, 400, { error: "Envio rejeitado pela verificacao anti-spam." });
+  }
+
+  const turnstileSecret = (process.env.TURNSTILE_SECRET_KEY || "").trim();
+  if (turnstileSecret) {
+    const token = readString(body.turnstile_token);
+    const check = await verifyTurnstileToken(token, turnstileSecret, {
+      remoteIp: getClientIp(req),
+      expectedAction: "environmental_report",
+      allowedHostnames: DEFAULT_ALLOWED_TURNSTILE_HOSTNAMES,
+    });
+    if (!check.ok) {
+      return json(res, 403, { error: "Verificacao anti-abuso (Turnstile) invalida, expirada ou reutilizada." });
+    }
+  }
+
   const reporterName = readString(body.reporter_name);
   const reporterEmail = readString(body.reporter_email);
   const reporterPhone = readString(body.reporter_phone);

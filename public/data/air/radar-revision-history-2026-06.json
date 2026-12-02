@@ -42,11 +42,6 @@
     "evidenceState": "external",
     "proofs": [
       {
-        "label": "Relatório de auditoria",
-        "href": "/reports/estado-da-nacao-radar-inea-fontes-historicas-metodologia-20260610.md",
-        "external": true
-      },
-      {
         "label": "Ver metodologia",
         "href": "/qualidade-ar/inea/metodologia"
       }
