@@ -67,7 +67,6 @@ const IMPLEMENTATION_ITEMS: Array<{
     proofs: [
       { label: "Abrir metadados", href: "/api/air/inea/stations-metadata", external: true },
       { label: "Ver metodologia", href: "/qualidade-ar/inea/metodologia" },
-      { label: "Auditoria técnica", href: "/reports/estado-da-nacao-radar-inea-fontes-historicas-metodologia-20260610.md", external: true }
     ]
   },
   {
@@ -84,7 +83,6 @@ const IMPLEMENTATION_ITEMS: Array<{
     },
     proofs: [
       { label: "Base metodológica atual", href: "/qualidade-ar/inea/metodologia" },
-      { label: "Auditoria do módulo", href: "/reports/estado-da-nacao-radar-inea-fontes-historicas-metodologia-20260610.md", external: true }
     ]
   },
   {

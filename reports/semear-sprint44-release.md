@@ -1,0 +1,9 @@
+# SEMEAR 2.1 — candidato Sprint 44
+
+Fonte de aplicação: `12d05e005dc5bfb92b7780c70f7a101168b0d927`. Candidato local `official-candidate-semear21-12d05e0`: 239 arquivos, 32.743.335 bytes. SHA-256 do manifesto por arquivo: `e31d4a15721decd10d72449c9f281a076f5284af5368ed4dd54b66d7760bce8e`. SHA-256 do manifesto JSON: `92d992560f37f0bbbd8c5dd506def8ecbf6c1e8923ba7f06f386fa4071075ecf`.
+
+Montagem em cópia limpa, Docker sem rede, com URL e chave públicas validadas para o projeto `ojedgswernwbzrcfomqq`. Os 239 arquivos e seus hashes foram conferidos após a cópia congelada. A release Sprint 27 anterior também teve seus 238 hashes conferidos. Comparação nominal: 92 adicionados, 91 removidos, 38 modificados e 109 idênticos; listas estão no manifesto JSON.
+
+Seis testes funcionais passaram juntos em Chromium no artefato compilado, após tornar exato o seletor de teste `Indicador`. A atualização do Service Worker da Sprint 27 para este build, a recarga offline do Atlas e o retorno online passaram em Docker `--network none`. O teste foi ajustado para exigir a lista de estações na versão anterior, que não tinha o Atlas. Worker anterior, cabeçalhos e redirects foram preservados; as duas rotas do piloto foram verificadas com HSTS e CSP Report-Only, e o HTML do piloto contém noindex. O scanner não encontrou caminhos privados, chaves privilegiadas ou referências fictícias conhecidas.
+
+O projeto de destino futuro é exclusivamente Cloudflare Pages `semearsf-resgate-20261112`. Antes de eventual Direct Upload, reconfirmar o deployment de rollback, configuração e os hashes. Publicação exige autorização expressa; nenhum deploy foi feito. A ausência de dados e a supressão individual continuam compartilhando a representação `null`; meteorologia NASA e validação científica de gases permanecem frentes independentes.

@@ -1,0 +1,14 @@
+import {readFile,writeFile,mkdir,realpath} from 'node:fs/promises';import path from 'node:path';import {fileURLToPath} from 'node:url';
+const allowed=['ibge-municipio-3306305','inea-stations-public','nasa-power-geosit-202611'];
+const utc=value=>typeof value==='string'&&/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(?:\.\d{1,3})?Z$/.test(value)&&Number.isFinite(Date.parse(value))?value:null;
+export function makePublicSnapshot(report,pointers,generatedAt){
+ const generation=utc(generatedAt),reportTime=utc(report?.generatedAt);if(!generation||!reportTime||Date.parse(reportTime)>Date.parse(generation)||!Array.isArray(report.sources))throw Error('invalid_snapshot_input');
+ const rows=allowed.map(id=>{const matches=report.sources.filter(s=>s.sourceId===id);if(matches.length!==1)throw Error('missing_or_duplicate_source');const source=matches[0],attempt=utc(source.attemptedAt),last=utc(pointers?.[id]?.observedAt);if((attempt&&Date.parse(attempt)>Date.parse(generation))||(last&&Date.parse(last)>Date.parse(generation)))throw Error('future_acquisition');if(source.status==='valid'&&(!last||!source.hash||source.hash!==pointers?.[id]?.hash))throw Error('inconsistent_success_evidence');return {sourceId:id,lastAttemptAt:attempt,lastSuccessfulAcquisitionAt:last,observationWindow:null,coverage:null,operationalStatus:source.status==='valid'?'available':'unavailable',reason:source.status==='valid'?'validated':'acquisition_or_validation_failed',freshness:source.freshness?.status==='fixed_historical_window'?'fixed_historical_window':'unknown',licenseStatus:'pending',redistribution:'not_established',revisionHistory:[]}});
+ return {schemaVersion:1,snapshotGeneratedAt:generation,sources:rows};
+}
+export async function exportSnapshot(inputDir,outputFile,generatedAt){
+ const project=path.resolve(fileURLToPath(new URL('..',import.meta.url))),restricted=['public','dist'].map(x=>path.join(project,x).toLowerCase());const outside=p=>restricted.every(r=>p.toLowerCase()!==r&&!p.toLowerCase().startsWith(r+path.sep));if(!outside(path.resolve(outputFile)))throw Error('public_output_forbidden');await mkdir(path.dirname(outputFile),{recursive:true});if(!outside(await realpath(path.dirname(outputFile))))throw Error('public_output_forbidden');
+ const report=JSON.parse(await readFile(path.join(inputDir,'bulletin.json'),'utf8')),pointers={};for(const id of allowed){try{pointers[id]=JSON.parse(await readFile(path.join(inputDir,id+'.latest.json'),'utf8'))}catch(e){if(e.code!=='ENOENT')throw e}}
+ const result=makePublicSnapshot(report,pointers,generatedAt);await writeFile(outputFile,JSON.stringify(result,null,2)+'\n',{flag:'wx'});return result;
+}
+if(process.argv[1]&&path.resolve(process.argv[1])===fileURLToPath(import.meta.url)){exportSnapshot(process.argv[2],process.argv[3],process.argv[4]).then(x=>console.log(JSON.stringify({sources:x.sources.length,generatedAt:x.snapshotGeneratedAt}))).catch(e=>{console.error(e.message);process.exitCode=1})}

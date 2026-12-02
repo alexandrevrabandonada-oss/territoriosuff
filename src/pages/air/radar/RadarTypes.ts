@@ -28,12 +28,12 @@ export interface LatestResult {
 
 export interface RadarChartPoint {
   ts: string;
-  value: number;
+  value: number | null;
 }
 
 export interface RadarTimeseriesPoint {
   measured_at: string;
-  air_quality_index: number;
+  air_quality_index: number | null;
   controlling_pollutant?: string | null;
 }
 

@@ -205,18 +205,6 @@ export const AIR_PUBLIC_FILES: AirPublicFile[] = [
     updated: "Junho de 2026"
   },
   {
-    file: "weather/weather-vr-2013-2026.csv",
-    desc: "Dataset meteorológico horário completo para Volta Redonda, incluindo vento real e variáveis auxiliares experimentais.",
-    format: "CSV",
-    updated: "Junho de 2026"
-  },
-  {
-    file: "weather/weather-dictionary.csv",
-    desc: "Metadados dos campos meteorológicos exportados pelo Observatório.",
-    format: "CSV",
-    updated: "Junho de 2026"
-  },
-  {
     file: "attention-episodes-2020-2026.csv",
     desc: "Série mensal de excedências OMS/CONAMA e picos horários de concentração de 2020 a 2026.",
     format: "CSV",

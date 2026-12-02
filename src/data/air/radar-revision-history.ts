@@ -65,7 +65,6 @@ export const RADAR_REVISION_HISTORY: RadarRevisionEntry[] = [
     publicImpact: "Cria a base argumentativa para cobrança pública mais forte sobre séries históricas, QA/QC e completude da malha.",
     evidenceState: "external",
     proofs: [
-      { label: "Relatório de auditoria", href: "/reports/estado-da-nacao-radar-inea-fontes-historicas-metodologia-20260610.md", external: true },
       { label: "Ver metodologia", href: "/qualidade-ar/inea/metodologia" }
     ]
   },

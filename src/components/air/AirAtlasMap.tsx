@@ -1,107 +1,155 @@
-import { useState, useEffect, useMemo } from 'react';
-import { MapContainer, TileLayer, Marker, Popup } from 'react-leaflet';
-import L from 'leaflet';
-import 'leaflet/dist/leaflet.css';
+import { useEffect, useMemo, useRef, useState } from "react";
+import { MapContainer, Marker, Popup, TileLayer } from "react-leaflet";
+import L from "leaflet";
+import "leaflet/dist/leaflet.css";
 
-import { loadIneaSummaryYear, type SummaryPayload } from '../../lib/inea/summaryLoader';
-import { SITES, PARAMETERS } from '../../lib/inea/weblakesDictionary';
+import { loadIneaSummaryYear, type SummaryPayload } from "../../lib/inea/summaryLoader";
+import { PARAMETERS, SITES } from "../../lib/inea/weblakesDictionary";
 import {
   RADAR_EXPERIMENTAL_COMPARISON_NOTE,
   RADAR_EXPERIMENTAL_WEBLAKES_SEAL
-} from '../../data/air/radar-copy';
-import { useRadarReleaseMetadata } from '../../data/air/useRadarReleaseMetadata';
-import { RadarEvidenceStateBlock } from '../../pages/air/radar/RadarEvidenceStateBlock';
+} from "../../data/air/radar-copy";
+import { useRadarReleaseMetadata } from "../../data/air/useRadarReleaseMetadata";
+import { RadarEvidenceStateBlock } from "../../pages/air/radar/RadarEvidenceStateBlock";
 
-// Fix Leaflet icons
-import markerIcon2x from 'leaflet/dist/images/marker-icon-2x.png';
-import markerIcon from 'leaflet/dist/images/marker-icon.png';
-import markerShadow from 'leaflet/dist/images/marker-shadow.png';
+import markerIcon2x from "leaflet/dist/images/marker-icon-2x.png";
+import markerIcon from "leaflet/dist/images/marker-icon.png";
+import markerShadow from "leaflet/dist/images/marker-shadow.png";
 
 delete (L.Icon.Default.prototype as { _getIconUrl?: unknown })._getIconUrl;
 L.Icon.Default.mergeOptions({
   iconUrl: markerIcon,
   iconRetinaUrl: markerIcon2x,
-  shadowUrl: markerShadow,
+  shadowUrl: markerShadow
 });
 
-// Coordinates for Leaflet map markers
+export interface AirAtlasMapProps {
+  stationId?: string;
+  onStationChange?: (stationId: string) => void;
+  year?: string;
+  onYearChange?: (year: string) => void;
+  pollutantId?: string;
+  onPollutantChange?: (pollutantId: string) => void;
+  month?: string;
+  onMonthChange?: (month: string) => void;
+}
+
 const STATION_COORDINATES: Record<string, { lat: number; lng: number; desc: string }> = {
-  "69": { lat: -22.517677, lng: -44.13254, desc: "Bairro residencial Belmonte, divisa municipal." },
-  "70": { lat: -22.502349, lng: -44.12281, desc: "Avenida Jaraguá (Retiro), área densamente habitada." },
-  "71": { lat: -22.52253, lng: -44.106564, desc: "Vila Santa Cecília, polo comercial e central." },
-  "72": { lat: -22.4925, lng: -44.0812, desc: "Ilha das Águas Cruas, estação meteorológica." }
+  "69": { lat: -22.517677, lng: -44.13254, desc: "Bairro residencial Belmonte, próximo à divisa municipal." },
+  "70": { lat: -22.502349, lng: -44.12281, desc: "Avenida Jaraguá (Retiro), área urbana densamente habitada." },
+  "71": { lat: -22.52253, lng: -44.106564, desc: "Vila Santa Cecília, região central e comercial." },
+  "72": { lat: -22.4925, lng: -44.0812, desc: "Ilha das Águas Cruas, estação exclusivamente meteorológica." }
 };
 
 const MONTH_NAMES = [
-  "Jan", "Fev", "Mar", "Abr", "Mai", "Jun", "Jul", "Ago", "Set", "Out", "Nov", "Dez"
+  "Jan",
+  "Fev",
+  "Mar",
+  "Abr",
+  "Mai",
+  "Jun",
+  "Jul",
+  "Ago",
+  "Set",
+  "Out",
+  "Nov",
+  "Dez"
 ];
 
-// Helper to render customized DivIcon to color-code based on value
-function createCustomMarkerIcon(color: string, label: string, isSelected: boolean) {
-  const size = isSelected ? 32 : 24;
-  const border = isSelected ? '3px solid #FFF' : '2px solid white';
-  const shadow = isSelected 
-    ? '0 0 0 4px rgba(245, 158, 11, 0.5), 0 4px 8px rgba(0,0,0,0.4)' // Amber ring focus for active selection
-    : '0 2px 4px rgba(0,0,0,0.3)';
-  const transform = isSelected ? 'scale(1.15)' : 'scale(1)';
-  
+function createCustomMarkerIcon(color: string, symbol: string, label: string, isSelected: boolean) {
+  const size = isSelected ? 36 : 28;
+  const border = isSelected ? "3px solid #0f172a" : "2px solid #ffffff";
+  const shadow = isSelected
+    ? "0 0 0 4px rgba(0, 93, 170, 0.35), 0 4px 10px rgba(15, 23, 42, 0.3)"
+    : "0 2px 6px rgba(15, 23, 42, 0.35)";
+
   return new L.DivIcon({
-    html: `<div style="background-color: ${color}; border: ${border}; border-radius: 50%; width: ${size}px; height: ${size}px; display: flex; align-items: center; justify-content: center; color: white; font-weight: bold; font-size: ${isSelected ? '12px' : '10px'}; box-shadow: ${shadow}; transform: ${transform}; transition: all 0.2s;" title="${label}"></div>`,
-    className: 'custom-map-marker',
+    html: `<div style="background-color:${color};border:${border};border-radius:50%;width:${size}px;height:${size}px;display:flex;align-items:center;justify-content:center;color:#ffffff;font-weight:900;font-size:${isSelected ? "13px" : "11px"};box-shadow:${shadow};" title="${label}">${symbol}</div>`,
+    className: "custom-map-marker",
     iconSize: [size, size],
     iconAnchor: [size / 2, size / 2]
   });
 }
 
-export function AirAtlasMap() {
+export function AirAtlasMap({
+  stationId: controlledStation,
+  onStationChange,
+  year: controlledYear,
+  onYearChange,
+  pollutantId: controlledPollutant,
+  onPollutantChange,
+  month: controlledMonth,
+  onMonthChange
+}: AirAtlasMapProps) {
   const releaseMetadata = useRadarReleaseMetadata();
-  const [selectedYear, setSelectedYear] = useState<string>("2024");
-  const [selectedPollutant, setSelectedPollutant] = useState<string>("18"); // PM10
-  const [selectedMonth, setSelectedMonth] = useState<string>("ALL"); // Default ALL
-  const [selectedMetric, setSelectedMetric] = useState<string>("mean"); // mean, max, coveragePct, zeroHours, exceedances
-  const [selectedRegime, setSelectedRegime] = useState<'OMS' | 'BR'>('OMS');
+
+  const [internalYear, setInternalYear] = useState<string>("2024");
+  const [internalPollutant, setInternalPollutant] = useState<string>("18");
+  const [internalMonth, setInternalMonth] = useState<string>("ALL");
+  const [internalStation, setInternalStation] = useState<string>("70");
+  const [selectedMetric, setSelectedMetric] = useState<string>("mean");
+  const [selectedRegime, setSelectedRegime] = useState<"OMS" | "BR">("OMS");
   const [isPlaying, setIsPlaying] = useState<boolean>(false);
-  const [selectedStation, setSelectedStation] = useState<string>("70"); // Default station is Retiro
-  const [showLegend, setShowLegend] = useState<boolean>(true); // For collapsible legend
+  const [showLegend, setShowLegend] = useState<boolean>(true);
   const [loadedSummary, setLoadedSummary] = useState<SummaryPayload | null>(null);
   const [isLoadingSummary, setIsLoadingSummary] = useState<boolean>(true);
   const [summaryLoadError, setSummaryLoadError] = useState<boolean>(false);
 
-  // Reset month when year changes, and redirect PM2.5 in 2020
-  useEffect(() => {
-    setSelectedMonth("ALL");
-    if (selectedYear === "2020" && selectedPollutant === "20") {
-      setSelectedPollutant("18");
-    }
-  }, [selectedYear, selectedPollutant]);
+  const selectedYear = controlledYear ?? internalYear;
+  const selectedPollutant = controlledPollutant ?? internalPollutant;
+  const selectedMonth = controlledMonth ?? internalMonth;
+  const selectedStation = controlledStation ?? internalStation;
 
-  // Play timeline animation
+  const updateYear = (next: string) => {
+    setInternalYear(next);
+    onYearChange?.(next);
+    setInternalMonth("ALL");
+    onMonthChange?.("ALL");
+  };
+
+  const updatePollutant = (next: string) => {
+    setInternalPollutant(next);
+    onPollutantChange?.(next);
+  };
+
+  const updateMonth = (next: string) => {
+    setInternalMonth(next);
+    onMonthChange?.(next);
+  };
+
+  const updateStation = (next: string) => {
+    setInternalStation(next);
+    onStationChange?.(next);
+  };
+
+  const updateMonthRef = useRef(updateMonth);
+  updateMonthRef.current = updateMonth;
+
+  // Play monthly animation cleanly
   useEffect(() => {
-    let timer: NodeJS.Timeout;
-    if (isPlaying) {
-      timer = setInterval(() => {
-        setSelectedMonth(current => {
-          if (current === "ALL") return `${selectedYear}-01`;
-          const m = parseInt(current.split("-")[1]);
-          if (m >= 12) return "ALL";
-          return `${selectedYear}-${String(m + 1).padStart(2, '0')}`;
-        });
-      }, 2000);
-    }
-    return () => clearInterval(timer);
-  }, [isPlaying, selectedYear]);
+    if (!isPlaying) return;
+    const timer = window.setInterval(() => {
+      const current = selectedMonth;
+      let nextMonth: string;
+      if (current === "ALL") {
+        nextMonth = `${selectedYear}-01`;
+      } else {
+        const m = Number.parseInt(current.split("-")[1] ?? "0", 10);
+        nextMonth = m >= 12 ? "ALL" : `${selectedYear}-${String(m + 1).padStart(2, "0")}`;
+      }
+      updateMonthRef.current(nextMonth);
+    }, 2000);
+    return () => window.clearInterval(timer);
+  }, [isPlaying, selectedMonth, selectedYear]);
 
   useEffect(() => {
     let cancelled = false;
-
     setIsLoadingSummary(true);
     setSummaryLoadError(false);
 
     loadIneaSummaryYear(selectedYear)
       .then((summary) => {
-        if (!cancelled) {
-          setLoadedSummary(summary);
-        }
+        if (!cancelled) setLoadedSummary(summary);
       })
       .catch(() => {
         if (!cancelled) {
@@ -110,9 +158,7 @@ export function AirAtlasMap() {
         }
       })
       .finally(() => {
-        if (!cancelled) {
-          setIsLoadingSummary(false);
-        }
+        if (!cancelled) setIsLoadingSummary(false);
       });
 
     return () => {
@@ -122,78 +168,82 @@ export function AirAtlasMap() {
 
   const pollutantInfo = PARAMETERS[selectedPollutant] || { pollutant: "PM10", unit: "µg/m³" };
 
-  // Color logic for map markers based on regime and values
-  const getMarkerColorAndStatus = (val: number | null, metric: string, pollutant: string, regime: 'OMS' | 'BR') => {
-    if (val === null) return { color: '#9CA3AF', status: 'Sem Dados' }; // gray
+  const getMarkerColorAndStatus = (
+    val: number | null,
+    metric: string,
+    pollutant: string,
+    regime: "OMS" | "BR"
+  ) => {
+    if (val === null) return { color: "#475569", symbol: "○", status: "Sem dados disponíveis" };
 
-    if (metric === 'coveragePct') {
-      if (val >= 90) return { color: '#10B981', status: 'Excelente' }; // green
-      if (val >= 75) return { color: '#3B82F6', status: 'Aceitável' }; // blue
-      return { color: '#EF4444', status: 'Crítico (Baixa Cobertura)' }; // red
+    if (metric === "coveragePct") {
+      if (val >= 90) return { color: "#047857", symbol: "✓", status: "Cobertura excelente (≥ 90%)" };
+      if (val >= 75) return { color: "#0369a1", symbol: "✓", status: "Cobertura aceitável (≥ 75%)" };
+      return { color: "#b91c1c", symbol: "!", status: "Cobertura insuficiente (< 75%)" };
     }
 
-    if (metric === 'gaps' || metric === 'zeroHours') {
-      if (val === 0) return { color: '#10B981', status: 'Nenhuma' };
-      if (val < 24) return { color: '#F59E0B', status: 'Leve' };
-      return { color: '#EF4444', status: 'Significativo' };
+    if (metric === "gaps" || metric === "zeroHours") {
+      if (val === 0) return { color: "#047857", symbol: "✓", status: "Nenhuma ocorrência" };
+      if (val < 24) return { color: "#b45309", symbol: "▲", status: "Ocorrência pontual" };
+      return { color: "#b91c1c", symbol: "!", status: "Ocorrência frequente" };
     }
 
-    if (metric === 'exceedances_who' || metric === 'exceedances_br') {
-      if (val === 0) return { color: '#10B981', status: '0 Excedências' };
-      if (val < 5) return { color: '#F59E0B', status: 'Episódios Isolados' };
-      return { color: '#EF4444', status: 'Alta Frequência' };
+    if (metric === "exceedances_who" || metric === "exceedances_br") {
+      if (val === 0) return { color: "#047857", symbol: "✓", status: "Sem excedências diárias" };
+      if (val < 5) return { color: "#b45309", symbol: "▲", status: "Episódios isolados" };
+      return { color: "#b91c1c", symbol: "!", status: "Excedências recorrentes" };
     }
 
-    // Default for mean/max concentration
-    if (pollutant === "18") { // PM10
-      const limit = regime === 'OMS' ? 45 : 50; // WHO 45 vs CONAMA 50
-      if (val > limit) return { color: '#EF4444', status: 'Excedeu Limite' }; // red
-      if (val > limit * 0.7) return { color: '#F59E0B', status: 'Atenção' }; // orange
-      return { color: '#10B981', status: 'Dentro da Referência' }; // green
+    if (pollutant === "18") {
+      const limit = regime === "OMS" ? 45 : 50;
+      if (val > limit) return { color: "#b91c1c", symbol: "!", status: "Acima da referência" };
+      if (val > limit * 0.7) return { color: "#b45309", symbol: "▲", status: "Faixa de atenção" };
+      return { color: "#047857", symbol: "✓", status: "Dentro da referência" };
     }
 
-    if (pollutant === "20") { // PM2.5
-      const limit = regime === 'OMS' ? 15 : 25;
-      if (val > limit) return { color: '#EF4444', status: 'Excedeu Limite' };
-      if (val > limit * 0.7) return { color: '#F59E0B', status: 'Atenção' };
-      return { color: '#10B981', status: 'Dentro da Referência' };
+    if (pollutant === "20") {
+      const limit = regime === "OMS" ? 15 : 25;
+      if (val > limit) return { color: "#b91c1c", symbol: "!", status: "Acima da referência" };
+      if (val > limit * 0.7) return { color: "#b45309", symbol: "▲", status: "Faixa de atenção" };
+      return { color: "#047857", symbol: "✓", status: "Dentro da referência" };
     }
 
-    if (pollutant === "3") { // CO
-      const limit = 9.0; // 9 ppm
-      if (val > limit) return { color: '#EF4444', status: 'Excedeu Limite' };
-      return { color: '#10B981', status: 'Dentro da Referência' };
+    if (pollutant === "3") {
+      const limit = 9.0;
+      if (val > limit) return { color: "#b91c1c", symbol: "!", status: "Acima da referência" };
+      return { color: "#047857", symbol: "✓", status: "Dentro da referência" };
     }
 
-    // Default fallback
-    return { color: '#3B82F6', status: 'Ativo' }; // blue
+    return { color: "#0369a1", symbol: "✓", status: "Monitorado" };
   };
 
-  // Compile stations data for current selections
   const mapData = useMemo(() => {
-    const result: Record<string, {
-      id: string;
-      name: string;
-      lat: number;
-      lng: number;
-      desc: string;
-      value: number | null;
-      unit: string;
-      coveragePct: number;
-      zeroHours: number;
-      totalHours: number;
-      exceedancesWho: number;
-      exceedancesBr: number;
-      mean: number | null;
-      max: number | null;
-      color: string;
-      status: string;
-      tier: string;
-    }> = {};
+    const result: Record<
+      string,
+      {
+        id: string;
+        name: string;
+        lat: number;
+        lng: number;
+        desc: string;
+        value: number | null;
+        unit: string;
+        coveragePct: number;
+        zeroHours: number;
+        totalHours: number;
+        exceedancesWho: number;
+        exceedancesBr: number;
+        mean: number | null;
+        max: number | null;
+        color: string;
+        symbol: string;
+        status: string;
+      }
+    > = {};
 
-    for (const stationId of ["69", "70", "71", "72"]) {
-      const coords = STATION_COORDINATES[stationId] || { lat: -22.5, lng: -44.1, desc: "" };
-      const stationSummary = loadedSummary?.[stationId]?.pollutants[selectedPollutant];
+    for (const stId of ["69", "70", "71", "72"]) {
+      const coords = STATION_COORDINATES[stId] || { lat: -22.5, lng: -44.1, desc: "" };
+      const stationSummary = loadedSummary?.[stId]?.pollutants[selectedPollutant];
 
       let value: number | null = null;
       let coveragePct = 0;
@@ -214,12 +264,12 @@ export function AirAtlasMap() {
           mean = stationSummary.mean;
           max = stationSummary.max;
 
-          if (selectedMetric === 'mean') value = stationSummary.mean;
-          else if (selectedMetric === 'max') value = stationSummary.max;
-          else if (selectedMetric === 'coveragePct') value = stationSummary.coveragePct;
-          else if (selectedMetric === 'zeroHours') value = stationSummary.zeroHours;
-          else if (selectedMetric === 'exceedances_who') value = exceedancesWho;
-          else if (selectedMetric === 'exceedances_br') value = exceedancesBr;
+          if (selectedMetric === "mean") value = stationSummary.mean;
+          else if (selectedMetric === "max") value = stationSummary.max;
+          else if (selectedMetric === "coveragePct") value = stationSummary.coveragePct;
+          else if (selectedMetric === "zeroHours") value = stationSummary.zeroHours;
+          else if (selectedMetric === "exceedances_who") value = exceedancesWho;
+          else if (selectedMetric === "exceedances_br") value = exceedancesBr;
         } else {
           const monthData = stationSummary.months?.[selectedMonth];
           if (monthData) {
@@ -230,38 +280,48 @@ export function AirAtlasMap() {
             mean = monthData.mean;
             max = monthData.max;
 
-            if (selectedMetric === 'mean') value = monthData.mean;
-            else if (selectedMetric === 'max') value = monthData.max;
-            else if (selectedMetric === 'coveragePct') value = monthData.coveragePct;
-            else if (selectedMetric === 'zeroHours') value = monthData.zeroHours;
-            else if (selectedMetric === 'exceedances_who') value = exceedancesWho;
-            else if (selectedMetric === 'exceedances_br') value = exceedancesBr;
+            if (selectedMetric === "mean") value = monthData.mean;
+            else if (selectedMetric === "max") value = monthData.max;
+            else if (selectedMetric === "coveragePct") value = monthData.coveragePct;
+            else if (selectedMetric === "zeroHours") value = monthData.zeroHours;
+            else if (selectedMetric === "exceedances_who") value = exceedancesWho;
+            else if (selectedMetric === "exceedances_br") value = exceedancesBr;
           }
         }
       }
 
-      let { color, status } = getMarkerColorAndStatus(value, selectedMetric, selectedPollutant, selectedRegime);
-      if (stationId !== "72" && selectedMetric !== 'coveragePct' && coveragePct > 0 && coveragePct < 75) {
-        color = '#9CA3AF'; // Gray for insufficient coverage when not viewing coverage metric
-        status = 'Cobertura Insuficiente';
+      let { color, symbol, status } = getMarkerColorAndStatus(
+        value,
+        selectedMetric,
+        selectedPollutant,
+        selectedRegime
+      );
+      if (stId !== "72" && selectedMetric !== "coveragePct" && coveragePct > 0 && coveragePct < 75) {
+        color = "#475569";
+        symbol = "○";
+        status = "Cobertura insuficiente (< 75%)";
       }
-      if (stationId === "72") {
-        color = '#9CA3AF';
-        status = 'Meteorológica';
+      if (stId === "72") {
+        color = "#475569";
+        symbol = "M";
+        status = "Estação meteorológica (sem poluentes)";
       }
 
-      result[stationId] = {
-        id: stationId,
-        name: SITES[stationId].name,
+      result[stId] = {
+        id: stId,
+        name: SITES[stId].name,
         lat: coords.lat,
         lng: coords.lng,
         desc: coords.desc,
         value,
-        unit: selectedMetric === 'coveragePct' 
-          ? '%' 
-          : (selectedMetric === 'exceedances_who' || selectedMetric === 'exceedances_br' 
-              ? 'dias' 
-              : (selectedMetric === 'zeroHours' ? 'h' : pollutantInfo.unit)),
+        unit:
+          selectedMetric === "coveragePct"
+            ? "%"
+            : selectedMetric === "exceedances_who" || selectedMetric === "exceedances_br"
+              ? "dias"
+              : selectedMetric === "zeroHours"
+                ? "h"
+                : pollutantInfo.unit,
         coveragePct,
         zeroHours,
         totalHours,
@@ -270,214 +330,206 @@ export function AirAtlasMap() {
         mean,
         max,
         color,
-        status,
-        tier: stationId === "72" ? "N/A" : (stationSummary && stationSummary.totalHours > 0 ? "RAW_PUBLIC_PLATFORM" : "N/A")
+        symbol,
+        status
       };
     }
 
     return result;
   }, [loadedSummary, selectedPollutant, selectedMonth, selectedMetric, selectedRegime, pollutantInfo.unit]);
 
-  const activeStationData = mapData[selectedStation];
+  const activeStationData = mapData[selectedStation] ?? mapData["70"];
 
-  const getSelectedStationStatus = (stationId: string, data: typeof mapData[string]) => {
-    if (stationId === "72") {
+  const getSelectedStationBadge = (stId: string, data: (typeof mapData)[string]) => {
+    if (stId === "72") {
       return {
-        text: "sem dado (Estação Meteorológica)",
-        colorClass: "bg-slate-500/10 text-slate-400 border border-slate-500/25",
-        dotClass: "bg-slate-400"
+        symbol: "M",
+        text: "Estação meteorológica (sem medição de particulados)",
+        badgeClass: "border-slate-300 bg-slate-100 text-slate-800"
       };
     }
     if (!data || data.mean === null || data.coveragePct === 0) {
       return {
-        text: "sem dado",
-        colorClass: "bg-slate-500/10 text-slate-400 border border-slate-500/25",
-        dotClass: "bg-slate-400"
+        symbol: "○",
+        text: "Sem dado válido no recorte",
+        badgeClass: "border-slate-300 bg-slate-100 text-slate-800"
       };
     }
     if (data.coveragePct < 75) {
       return {
-        text: "cobertura insuficiente",
-        colorClass: "bg-indigo-500/15 text-indigo-300 border border-indigo-500/25",
-        dotClass: "bg-indigo-400"
+        symbol: "○",
+        text: "Cobertura insuficiente (< 75%)",
+        badgeClass: "border-slate-400 bg-slate-100 text-slate-900"
       };
     }
-
     const val = data.mean;
-    if (selectedPollutant === "18") { // PM10
-      const limit = selectedRegime === 'OMS' ? 45 : 50;
-      if (val > limit) {
-        return {
-          text: "excedente",
-          colorClass: "bg-rose-500/15 text-rose-300 border border-rose-500/25",
-          dotClass: "bg-rose-450"
-        };
-      }
-      if (val > limit * 0.7) {
-        return {
-          text: "atenção",
-          colorClass: "bg-amber-500/15 text-amber-300 border border-amber-500/25",
-          dotClass: "bg-amber-400"
-        };
-      }
+    const limit =
+      selectedPollutant === "20"
+        ? selectedRegime === "OMS"
+          ? 15
+          : 25
+        : selectedPollutant === "3"
+          ? 9
+          : selectedRegime === "OMS"
+            ? 45
+            : 50;
+
+    if (val > limit) {
       return {
-        text: "dentro da referência",
-        colorClass: "bg-emerald-500/15 text-emerald-300 border border-emerald-500/25",
-        dotClass: "bg-emerald-400"
+        symbol: "!",
+        text: "Acima do valor de referência",
+        badgeClass: "border-rose-300 bg-rose-50 text-rose-900"
       };
     }
-
-    if (selectedPollutant === "20") { // PM2.5
-      const limit = selectedRegime === 'OMS' ? 15 : 25;
-      if (val > limit) {
-        return {
-          text: "excedente",
-          colorClass: "bg-rose-500/15 text-rose-300 border border-rose-500/25",
-          dotClass: "bg-rose-450"
-        };
-      }
-      if (val > limit * 0.7) {
-        return {
-          text: "atenção",
-          colorClass: "bg-amber-500/15 text-amber-300 border border-amber-500/25",
-          dotClass: "bg-amber-400"
-        };
-      }
+    if (val > limit * 0.7) {
       return {
-        text: "dentro da referência",
-        colorClass: "bg-emerald-500/15 text-emerald-300 border border-emerald-500/25",
-        dotClass: "bg-emerald-400"
+        symbol: "▲",
+        text: "Faixa de atenção",
+        badgeClass: "border-amber-300 bg-amber-50 text-amber-950"
       };
     }
-
     return {
-      text: "dentro da referência",
-      colorClass: "bg-emerald-500/15 text-emerald-300 border border-emerald-500/25",
-      dotClass: "bg-emerald-400"
+      symbol: "✓",
+      text: "Dentro da referência do período",
+      badgeClass: "border-emerald-300 bg-emerald-50 text-emerald-900"
     };
   };
 
-  const activeStatus = getSelectedStationStatus(selectedStation, activeStationData);
+  const activeBadge = getSelectedStationBadge(selectedStation, activeStationData);
+  const periodLabel =
+    selectedMonth === "ALL"
+      ? `Ano inteiro (${selectedYear})`
+      : `${MONTH_NAMES[Number.parseInt(selectedMonth.split("-")[1] ?? "1", 10) - 1]} / ${selectedYear}`;
 
   return (
-    <div className="bg-[#0b2234] border border-slate-800/60 rounded-2xl p-5 md:p-6 shadow-2xl flex flex-col gap-6">
-      
-      {/* Title block - order-1 */}
-      <div className="order-1 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+    <section
+      aria-labelledby="air-atlas-title"
+      className="atlas-panel space-y-5 p-4 text-slate-900 md:p-6"
+    >
+      {/* Cabeçalho direto ao ponto sem badges de versão técnica */}
+      <div className="flex flex-col gap-2 border-b border-slate-200 pb-4 md:flex-row md:items-end md:justify-between">
         <div>
-          <h3 className="text-lg font-black text-slate-100 flex items-center gap-2">
-            <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
-            Atlas Temático da Qualidade do Ar — {pollutantInfo.pollutant} {selectedYear}
-          </h3>
-          <p className="text-slate-350 text-xs font-semibold mt-1">
-            Navegue no tempo, altere as réguas de comparação e verifique o diagnóstico de cobertura.
+          <p className="text-xs font-bold text-brand-primary">
+            Mapa das estações oficiais (INEA-RJ)
           </p>
-          <div className="mt-2 flex flex-wrap gap-2">
-            <span className="rounded-full border border-slate-700 bg-[#061420] px-2.5 py-0.5 text-[9px] font-black uppercase tracking-[0.16em] text-slate-100">
-              ciclo {releaseMetadata.cycleVersion}
-            </span>
-            <span className="rounded-full border border-emerald-500/25 bg-emerald-500/10 px-2.5 py-0.5 text-[9px] font-black uppercase tracking-[0.16em] text-emerald-300">
-              metodologia {releaseMetadata.methodologyVersion}
-            </span>
-            <span className="rounded-full border border-amber-500/25 bg-amber-500/10 px-2.5 py-0.5 text-[9px] font-black uppercase tracking-[0.16em] text-amber-300">
-              evidência parcial
-            </span>
-          </div>
+          <h3 id="air-atlas-title" className="mt-0.5 text-lg font-black text-slate-900 md:text-xl">
+            {pollutantInfo.pollutant} em {periodLabel} — {activeStationData?.name}
+          </h3>
+          <p className="mt-1 text-xs text-slate-700">
+            Selecione o poluente, o período, a estação ou clique diretamente nos pontos do mapa para comparar médias, cobertura de medição e referências de saúde.
+          </p>
+        </div>
+
+        <div className="inline-flex rounded-lg border border-slate-300 bg-slate-100 p-1 shrink-0" role="group" aria-label="Referência de comparação">
+          <button
+            type="button"
+            aria-pressed={selectedRegime === "OMS"}
+            onClick={() => setSelectedRegime("OMS")}
+            className={`min-h-[38px] rounded-md px-3 py-1 text-xs font-bold transition-colors ${
+              selectedRegime === "OMS"
+                ? "bg-brand-primary text-white shadow-sm"
+                : "text-slate-800 hover:bg-white"
+            }`}
+          >
+            Referência OMS
+          </button>
+          <button
+            type="button"
+            aria-pressed={selectedRegime === "BR"}
+            onClick={() => setSelectedRegime("BR")}
+            className={`min-h-[38px] rounded-md px-3 py-1 text-xs font-bold transition-colors ${
+              selectedRegime === "BR"
+                ? "bg-brand-primary text-white shadow-sm"
+                : "text-slate-800 hover:bg-white"
+            }`}
+          >
+            Padrão CONAMA
+          </button>
         </div>
       </div>
 
-      {/* Grouped Filters Block - order-3 on mobile, order-2 on desktop (large screens) */}
-      <div className="order-3 lg:order-2 grid grid-cols-1 md:grid-cols-3 gap-4">
-        
-        {/* Bloco 1: O que ver? */}
-        <div className="bg-[#0c283d] border border-slate-800/40 rounded-xl p-4 flex flex-col justify-between shadow-sm">
-          <div>
-            <span className="text-[10px] font-black text-emerald-400 uppercase tracking-wider block">1. O que ver?</span>
-            <h4 className="text-xs font-bold text-slate-200 mt-1 mb-3">Poluente</h4>
-          </div>
+      {/* Filtros compactos integrados acima da dobra */}
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        <div>
+          <label htmlFor="air-map-station" className="block text-xs font-bold text-slate-800">
+            Estação oficial
+          </label>
           <select
-            value={selectedPollutant}
-            onChange={(e) => setSelectedPollutant(e.target.value)}
-            className="w-full bg-[#061420] text-slate-200 border border-slate-700/60 rounded-lg px-3 py-2 text-xs font-semibold focus:outline-none focus:border-emerald-500/80 cursor-pointer"
+            id="air-map-station"
+            value={selectedStation}
+            onChange={(e) => updateStation(e.target.value)}
+            className="mt-1 min-h-11 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm font-semibold text-slate-900"
           >
-            <option value="18">PM10 (Material Particulado)</option>
-            <option value="20" disabled={selectedYear === "2020"}>PM2.5 (Material Particulado Fino){selectedYear === "2020" ? " (Não disponível em 2020)" : ""}</option>
-            <option value="3" disabled>CO (Ver no modo Tempo)</option>
-            <option value="23" disabled>SO2 (Ver no modo Tempo)</option>
-            <option value="1465" disabled>NO2 (Em Auditoria)</option>
-            <option value="1955" disabled>PTS (Em Auditoria)</option>
-            <option value="2130" disabled>O3 (Em Auditoria)</option>
+            {Object.values(mapData).map((st) => (
+              <option key={st.id} value={st.id}>
+                {st.name}
+              </option>
+            ))}
           </select>
         </div>
 
-        {/* Bloco 2: Quando? */}
-        <div className="bg-[#0c283d] border border-slate-800/40 rounded-xl p-4 flex flex-col justify-between shadow-sm">
-          <div>
-            <span className="text-[10px] font-black text-emerald-400 uppercase tracking-wider block">2. Quando?</span>
-            <h4 className="text-xs font-bold text-slate-200 mt-1 mb-3">Ano / Período</h4>
-          </div>
-          <div className="flex flex-col gap-2">
-            <select
-              value={selectedYear}
-              onChange={(e) => setSelectedYear(e.target.value)}
-              className="w-full bg-[#061420] text-slate-200 border border-slate-700/60 rounded-lg px-3 py-2 text-xs font-semibold focus:outline-none focus:border-emerald-500/80 cursor-pointer"
-            >
-              <option value="2026">Ano: 2026 (Parcial)*</option>
-              <option value="2025">Ano: 2025</option>
-              <option value="2024">Ano: 2024</option>
-              <option value="2023">Ano: 2023 (Histórico)</option>
-              <option value="2022">Ano: 2022 (Histórico)</option>
-              <option value="2021">Ano: 2021 (Histórico)</option>
-              <option value="2020">Ano: 2020 (Histórico)</option>
-            </select>
-            <span className="text-[11px] text-slate-400 font-medium">
-              Período ativo: <strong className="text-emerald-400">{selectedMonth === "ALL" ? "Ano Inteiro" : `${MONTH_NAMES[parseInt(selectedMonth.split("-")[1]) - 1]} / ${selectedYear}`}</strong>
-            </span>
-          </div>
+        <div>
+          <label htmlFor="air-map-pollutant" className="block text-xs font-bold text-slate-800">
+            Poluente monitorado
+          </label>
+          <select
+            id="air-map-pollutant"
+            value={selectedPollutant}
+            onChange={(e) => updatePollutant(e.target.value)}
+            className="mt-1 min-h-11 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm font-semibold text-slate-900"
+          >
+            <option value="18">PM10 (poeira inalável)</option>
+            <option value="20" disabled={selectedYear === "2020"}>
+              PM2.5 (partículas finas){selectedYear === "2020" ? " — indisponível em 2020" : ""}
+            </option>
+            <option value="3">CO (monóxido de carbono)</option>
+            <option value="23">SO₂ (dióxido de enxofre)</option>
+          </select>
         </div>
 
-        {/* Bloco 3: Como comparar? */}
-        <div className="bg-[#0c283d] border border-slate-800/40 rounded-xl p-4 flex flex-col gap-3 justify-between shadow-sm">
-          <div>
-            <span className="text-[10px] font-black text-emerald-400 uppercase tracking-wider block">3. Como comparar?</span>
-            <h4 className="text-xs font-bold text-slate-200 mt-1 mb-3">Métrica & Régua</h4>
-          </div>
-          <div className="flex flex-col gap-2">
-            <select
-              value={selectedMetric}
-              onChange={(e) => setSelectedMetric(e.target.value)}
-              className="w-full bg-[#061420] text-slate-200 border border-slate-700/60 rounded-lg px-3 py-2 text-xs font-semibold focus:outline-none focus:border-emerald-500/80 cursor-pointer"
-            >
-              <option value="mean">Média anual / do período</option>
-              <option value="max">Pico horário pontual</option>
-              <option value="exceedances_who">Dias acima OMS</option>
-              <option value="exceedances_br">Dias acima CONAMA 506</option>
-              <option value="coveragePct">Cobertura</option>
-              <option value="zeroHours">Leituras zero em revisão</option>
-            </select>
-            <div className="bg-[#061420] p-1 border border-slate-700/60 rounded-lg flex gap-1 w-full justify-between">
-              <button
-                onClick={() => setSelectedRegime('OMS')}
-                className={`flex-1 py-1.5 text-[11px] font-bold rounded-md transition-all cursor-pointer ${selectedRegime === 'OMS' ? 'bg-emerald-600 text-white shadow-xs' : 'text-slate-400 hover:text-slate-200'}`}
-              >
-                Régua OMS
-              </button>
-              <button
-                onClick={() => setSelectedRegime('BR')}
-                className={`flex-1 py-1.5 text-[11px] font-bold rounded-md transition-all cursor-pointer ${selectedRegime === 'BR' ? 'bg-emerald-600 text-white shadow-xs' : 'text-slate-400 hover:text-slate-200'}`}
-              >
-                Régua Brasil (CONAMA)
-              </button>
-            </div>
-          </div>
+        <div>
+          <label htmlFor="air-map-year" className="block text-xs font-bold text-slate-800">
+            Ano de referência
+          </label>
+          <select
+            id="air-map-year"
+            value={selectedYear}
+            onChange={(e) => updateYear(e.target.value)}
+            className="mt-1 min-h-11 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm font-semibold text-slate-900"
+          >
+            <option value="2026">2026 (parcial em atualização)</option>
+            <option value="2025">2025</option>
+            <option value="2024">2024</option>
+            <option value="2023">2023</option>
+            <option value="2022">2022</option>
+            <option value="2021">2021</option>
+            <option value="2020">2020</option>
+          </select>
+        </div>
+
+        <div>
+          <label htmlFor="air-map-metric" className="block text-xs font-bold text-slate-800">
+            Indicador exibido no mapa
+          </label>
+          <select
+            id="air-map-metric"
+            value={selectedMetric}
+            onChange={(e) => setSelectedMetric(e.target.value)}
+            className="mt-1 min-h-11 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm font-semibold text-slate-900"
+          >
+            <option value="mean">Média do período</option>
+            <option value="max">Pico horário pontual</option>
+            <option value="exceedances_who">Dias acima da diretriz OMS</option>
+            <option value="exceedances_br">Dias acima do padrão CONAMA</option>
+            <option value="coveragePct">Cobertura de medição (%)</option>
+            <option value="zeroHours">Leituras zero em revisão</option>
+          </select>
         </div>
       </div>
 
-      {/* Main Grid for Map and Side Panel - order-2 on mobile, order-3 on desktop */}
-      <div className="order-2 lg:order-3 grid grid-cols-1 lg:grid-cols-4 gap-6">
-        
-        {/* The map */}
-        <div className="lg:col-span-3 bg-[#061420] border border-slate-800/65 rounded-xl h-[450px] overflow-hidden relative shadow-inner">
+      {/* Mapa + Painel lateral em alto contraste claro */}
+      <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
+        <div className="relative h-[430px] overflow-hidden rounded-xl border border-slate-300 bg-slate-100 lg:col-span-8">
           <MapContainer
             center={[-22.51, -44.115]}
             zoom={13}
@@ -488,61 +540,45 @@ export function AirAtlasMap() {
               attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
               url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
             />
-            {Object.values(mapData).map(m => (
+            {Object.values(mapData).map((m) => (
               <Marker
                 key={m.id}
                 position={[m.lat, m.lng]}
                 icon={createCustomMarkerIcon(
-                  m.color, 
-                  `${m.name}: ${m.id === "72" ? "Meteorológica" : (m.value !== null ? m.value.toFixed(2) : 'N/A')}`,
+                  m.color,
+                  m.symbol,
+                  `${m.name}: ${m.id === "72" ? "Meteorológica" : m.value !== null ? `${m.value.toFixed(1)} ${m.unit}` : "Sem dado"}`,
                   selectedStation === m.id
                 )}
                 eventHandlers={{
-                  click: () => {
-                    setSelectedStation(m.id);
-                  }
+                  click: () => updateStation(m.id)
                 }}
               >
                 <Popup>
-                  <div className="text-slate-900 p-1 font-sans">
-                    <h4 className="font-bold text-sm border-b pb-1 mb-1">{m.name}</h4>
-                    <p className="text-[11px] text-slate-500 mb-1 leading-normal font-semibold">{m.desc}</p>
+                  <div className="p-1 font-sans text-slate-900">
+                    <h4 className="mb-1 border-b border-slate-200 pb-1 text-sm font-bold text-slate-900">{m.name}</h4>
+                    <p className="mb-2 text-xs font-medium leading-normal text-slate-700">{m.desc}</p>
                     {m.id === "72" ? (
-                      <div className="mt-2 p-2 bg-blue-50 border border-blue-100 rounded text-[11px] text-blue-900 font-semibold leading-relaxed">
-                        Estação exclusivamente meteorológica (registra ventos e dados climáticos para apoio à dispersão). Não possui sensores de material particulado ({pollutantInfo.pollutant}) nesta base de dados.
+                      <div className="rounded border border-sky-300 bg-sky-50 p-2 text-xs font-semibold text-slate-900">
+                        Estação exclusivamente meteorológica. Não mede {pollutantInfo.pollutant}.
                       </div>
                     ) : (
-                      <>
-                        <div className="grid grid-cols-2 gap-x-2 gap-y-1 text-xs mt-2 font-mono">
-                          <span>Métrica Selecionada:</span>
-                          <span className="font-bold text-right">
-                            {m.value !== null ? `${m.value.toFixed(2)} ${m.unit}` : 'N/A'}
-                          </span>
-                          <span>Cobertura Geral:</span>
-                          <span className="text-right">{m.coveragePct.toFixed(1)}%</span>
-                          <span>Média Anual:</span>
-                          <span className="text-right font-semibold">
-                            {m.mean !== null ? `${m.mean.toFixed(2)} µg/m³` : 'N/A'}
-                          </span>
-                          <span>Pico Horário:</span>
-                          <span className="text-right font-semibold">
-                            {m.max !== null ? `${m.max.toFixed(2)} µg/m³` : 'N/A'}
-                          </span>
-                          <span>Dias acima OMS:</span>
-                          <span className="text-right text-rose-600 font-semibold">{m.exceedancesWho}d</span>
-                          <span>Dias acima CONAMA:</span>
-                          <span className="text-right text-orange-600 font-semibold">{m.exceedancesBr}d</span>
-                        </div>
-                        <div className="mt-3 p-1.5 bg-slate-50 border border-slate-200 rounded text-[9px] font-bold text-slate-655 leading-tight">
-                          Selo Metodológico:
-                          <div className="text-rose-800 font-semibold mt-0.5">
-                            {RADAR_EXPERIMENTAL_WEBLAKES_SEAL}
-                          </div>
-                          <div className="mt-1 text-slate-500">
-                            Release {releaseMetadata.cycleVersion} · revisão {releaseMetadata.plannedReviewDate}
-                          </div>
-                        </div>
-                      </>
+                      <dl className="grid grid-cols-2 gap-x-3 gap-y-1 text-xs">
+                        <dt className="text-slate-700">Média:</dt>
+                        <dd className="text-right font-mono font-bold text-slate-900">
+                          {m.mean !== null ? `${m.mean.toFixed(2)} ${pollutantInfo.unit}` : "Sem dado"}
+                        </dd>
+                        <dt className="text-slate-700">Pico horário:</dt>
+                        <dd className="text-right font-mono font-bold text-slate-900">
+                          {m.max !== null ? `${m.max.toFixed(2)} ${pollutantInfo.unit}` : "Sem dado"}
+                        </dd>
+                        <dt className="text-slate-700">Cobertura:</dt>
+                        <dd className="text-right font-mono font-bold text-slate-900">{m.coveragePct.toFixed(1)}%</dd>
+                        <dt className="text-slate-700">Dias acima OMS:</dt>
+                        <dd className="text-right font-mono font-bold text-rose-800">{m.exceedancesWho} d</dd>
+                        <dt className="text-slate-700">Dias acima CONAMA:</dt>
+                        <dd className="text-right font-mono font-bold text-amber-900">{m.exceedancesBr} d</dd>
+                      </dl>
                     )}
                   </div>
                 </Popup>
@@ -551,258 +587,238 @@ export function AirAtlasMap() {
           </MapContainer>
 
           {isLoadingSummary && (
-            <div className="absolute inset-x-4 top-4 z-[1100] rounded-xl border border-emerald-500/20 bg-[#061420]/92 px-4 py-3 text-xs font-semibold text-emerald-100 shadow-lg backdrop-blur">
-              Carregando resumo consolidado de {selectedYear} para atualizar o atlas.
+            <div
+              role="status"
+              className="absolute inset-x-4 top-4 z-[1100] rounded-lg border border-sky-300 bg-white/95 px-4 py-2.5 text-xs font-bold text-slate-900 shadow-md"
+            >
+              Carregando medições oficiais de {selectedYear}...
             </div>
           )}
 
           {!isLoadingSummary && summaryLoadError && (
-            <div className="absolute inset-x-4 top-4 z-[1100] rounded-xl border border-rose-500/20 bg-[#061420]/92 px-4 py-3 text-xs font-semibold text-rose-100 shadow-lg backdrop-blur">
-              Nao foi possivel carregar o resumo anual do atlas neste momento.
+            <div
+              role="alert"
+              className="absolute inset-x-4 top-4 z-[1100] rounded-lg border border-rose-300 bg-rose-50 px-4 py-2.5 text-xs font-bold text-rose-950 shadow-md"
+            >
+              Não foi possível carregar o resumo anual de {selectedYear} neste momento.
             </div>
           )}
 
-          {/* Collapsible map legend - fixed, simple, pedagogical */}
-          <div className="absolute bottom-4 right-4 bg-[#061420]/95 backdrop-blur border border-slate-850 p-3.5 rounded-xl z-[1000] text-xs max-w-[240px] shadow-lg transition-all duration-300">
+          {/* Legenda clara de alto contraste (WCAG AA >= 7:1) com símbolo + texto */}
+          <div className="absolute bottom-3 right-3 z-[1000] max-w-[260px] rounded-xl border border-slate-300 bg-white/95 p-3 text-xs text-slate-900 shadow-lg">
             {showLegend ? (
               <div>
-                <div className="flex justify-between items-center border-b border-slate-800/60 pb-1.5 mb-2">
-                  <h5 className="font-bold text-slate-200 uppercase tracking-wide text-[10px]">Legenda Pedagógica</h5>
+                <div className="mb-2 flex items-center justify-between gap-2 border-b border-slate-200 pb-1.5">
+                  <h4 className="text-xs font-extrabold text-slate-900">Como ler os pontos</h4>
                   <button
+                    type="button"
                     onClick={() => setShowLegend(false)}
-                    className="text-slate-400 hover:text-slate-200 text-xs px-1 cursor-pointer font-bold"
-                    title="Minimizar legenda"
+                    aria-label="Ocultar legenda do mapa"
+                    className="inline-flex h-7 w-7 items-center justify-center rounded border border-slate-300 bg-slate-50 text-xs font-bold text-slate-900 hover:bg-slate-200"
                   >
                     ✕
                   </button>
                 </div>
-                <div className="flex flex-col gap-2 text-slate-350 mb-2.5 font-semibold text-[11px]">
-                  <div className="flex items-center gap-2">
-                    <span className="w-3 h-3 rounded-full bg-emerald-500 shrink-0"></span>
-                    <span>Dentro da referência</span>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <span className="w-3 h-3 rounded-full bg-amber-500 shrink-0"></span>
-                    <span>Atenção</span>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <span className="w-3 h-3 rounded-full bg-red-500 shrink-0"></span>
-                    <span>Acima da régua (Excedente)</span>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <span className="w-3 h-3 rounded-full bg-slate-500 shrink-0"></span>
-                    <span>Sem dado / Cobertura baixa</span>
-                  </div>
-                </div>
-                <p className="text-[10px] text-slate-405 border-t border-slate-800/60 pt-1.5 leading-tight italic font-medium">
-                  Cores indicam comparação experimental com a régua selecionada.
+                <ul className="space-y-1.5 text-xs font-semibold text-slate-800">
+                  <li className="flex items-center gap-2">
+                    <span aria-hidden="true" className="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#047857] text-[10px] font-black text-white">
+                      ✓
+                    </span>
+                    <span>Dentro da referência ({selectedRegime === "OMS" ? "OMS" : "CONAMA"})</span>
+                  </li>
+                  <li className="flex items-center gap-2">
+                    <span aria-hidden="true" className="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#b45309] text-[10px] font-black text-white">
+                      ▲
+                    </span>
+                    <span>Faixa de atenção</span>
+                  </li>
+                  <li className="flex items-center gap-2">
+                    <span aria-hidden="true" className="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#b91c1c] text-[10px] font-black text-white">
+                      !
+                    </span>
+                    <span>Acima da referência</span>
+                  </li>
+                  <li className="flex items-center gap-2">
+                    <span aria-hidden="true" className="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#475569] text-[10px] font-black text-white">
+                      ○
+                    </span>
+                    <span>Sem dado ou cobertura &lt; 75%</span>
+                  </li>
+                </ul>
+                <p className="mt-2 border-t border-slate-200 pt-1.5 text-[11px] leading-snug text-slate-700">
+                  Ausência de leitura indica lacuna de medição, nunca ar limpo.
                 </p>
-                <div className="mt-2 text-[9px] font-black uppercase tracking-[0.16em] text-slate-500">
-                  ciclo {releaseMetadata.cycleVersion}
-                </div>
               </div>
             ) : (
               <button
+                type="button"
                 onClick={() => setShowLegend(true)}
-                className="flex items-center gap-1.5 text-slate-200 font-bold px-2 py-1 bg-[#0c283d] hover:bg-slate-750 rounded-lg text-[10px] uppercase tracking-wider cursor-pointer"
+                className="min-h-[34px] rounded-md border border-slate-300 bg-white px-3 py-1 text-xs font-bold text-slate-900 hover:bg-slate-100"
               >
-                <span>ℹ️ Mostrar Legenda</span>
+                Mostrar legenda
               </button>
             )}
           </div>
         </div>
 
-        {/* Selected Station Details Panel */}
-        <div className="bg-[#061420]/80 border border-slate-800/60 rounded-xl p-4 flex flex-col justify-between shadow-inner backdrop-blur-sm">
-          <div>
-            <div className="border-b border-slate-800/60 pb-3 mb-4">
-              <span className="text-[10px] font-black text-emerald-400 uppercase tracking-widest block">Estação Selecionada</span>
-              <h4 className="text-base font-black text-slate-100 mt-0.5">
-                {activeStationData?.name || "Nenhuma Estação Selecionada"}
+        {/* Painel da estação selecionada em superfície clara */}
+        <aside
+          aria-label="Resumo da estação selecionada"
+          className="flex flex-col justify-between rounded-xl border border-slate-300 bg-slate-50 p-4 text-slate-900 lg:col-span-4"
+        >
+          <div className="space-y-3">
+            <div className="border-b border-slate-200 pb-3">
+              <p className="text-xs font-bold text-brand-primary">Estação selecionada</p>
+              <h4 className="mt-0.5 text-base font-black text-slate-900">
+                {activeStationData?.name}
               </h4>
-              <p className="text-[11px] text-slate-355 mt-1 italic leading-tight font-medium">
-                {activeStationData?.desc || "Selecione uma estação no mapa."}
+              <p className="mt-1 text-xs leading-relaxed text-slate-700">
+                {activeStationData?.desc}
               </p>
             </div>
 
-            <div className="space-y-3">
-              {/* Visual Status */}
-              <div>
-                <span className="text-[10px] text-slate-400 font-bold block mb-1">Status Visual</span>
-                <span className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-bold uppercase tracking-wider ${activeStatus.colorClass}`}>
-                  <span className={`w-2 h-2 rounded-full ${activeStatus.dotClass}`}></span>
-                  {activeStatus.text}
-                </span>
-              </div>
-
-              {/* Poluente */}
-              <div className="grid grid-cols-2 gap-2 text-xs border-b border-slate-800/60 pb-2">
-                <span className="text-slate-400">Poluente:</span>
-                <span className="text-white font-bold text-right">{pollutantInfo.pollutant}</span>
-              </div>
-
-              {/* Ano/Período */}
-              <div className="grid grid-cols-2 gap-2 text-xs border-b border-slate-800/60 pb-2">
-                <span className="text-slate-400">Ano/Período:</span>
-                <span className="text-white font-bold text-right">
-                  {selectedMonth === "ALL" ? `${selectedYear}` : `${MONTH_NAMES[parseInt(selectedMonth.split("-")[1]) - 1]} / ${selectedYear}`}
-                </span>
-              </div>
-
-              {/* Média */}
-              <div className="grid grid-cols-2 gap-2 text-xs border-b border-slate-800/60 pb-2">
-                <span className="text-slate-400">Média:</span>
-                <strong className="text-white font-mono text-right">
-                  {activeStationData?.mean !== null ? `${activeStationData.mean.toFixed(2)} µg/m³` : "Sem Dado"}
-                </strong>
-              </div>
-
-              {/* Pico Horário */}
-              <div className="grid grid-cols-2 gap-2 text-xs border-b border-slate-800/60 pb-2">
-                <span className="text-slate-400">Pico horário pontual:</span>
-                <strong className="text-white font-mono text-right">
-                  {activeStationData?.max !== null ? `${activeStationData.max.toFixed(2)} µg/m³` : "Sem Dado"}
-                </strong>
-              </div>
-
-              {/* Cobertura */}
-              <div className="grid grid-cols-2 gap-2 text-xs border-b border-slate-800/60 pb-2">
-                <span className="text-slate-400">Cobertura:</span>
-                <strong className="text-white font-mono text-right">
-                  {activeStationData ? `${activeStationData.coveragePct.toFixed(1)}%` : "N/A"}
-                </strong>
-              </div>
-
-              {/* Dias Acima OMS */}
-              <div className="grid grid-cols-2 gap-2 text-xs border-b border-slate-800/60 pb-2">
-                <span className="text-slate-400">Dias acima da OMS:</span>
-                <strong className="text-rose-450 font-mono text-right">
-                  {activeStationData ? `${activeStationData.exceedancesWho}d` : "N/A"}
-                </strong>
-              </div>
-
-              {/* Dias Acima CONAMA */}
-              <div className="grid grid-cols-2 gap-2 text-xs pb-1">
-                <span className="text-slate-400">Dias acima da CONAMA:</span>
-                <strong className="text-amber-455 font-mono text-right">
-                  {activeStationData ? `${activeStationData.exceedancesBr}d` : "N/A"}
-                </strong>
-              </div>
+            <div>
+              <span className={`semear-badge ${activeBadge.badgeClass}`}>
+                <span aria-hidden="true" className="font-black">{activeBadge.symbol}</span>
+                <span>{activeBadge.text}</span>
+              </span>
             </div>
 
-            {/* Microtexto pedagógico */}
-            <div className="mt-4 pt-3 border-t border-slate-800/60 space-y-3">
-              <div>
-                <strong className="text-[10px] text-emerald-450 uppercase tracking-wider block font-black">O que este ponto mostra?</strong>
-                <p className="text-[11px] text-slate-350 leading-relaxed mt-0.5 font-medium">
-                  Representa a estação de monitoramento selecionada no mapa, detalhando as concentrações de poluentes consolidadas para o período escolhido.
-                </p>
+            <dl className="divide-y divide-slate-200 rounded-lg border border-slate-200 bg-white px-3 text-xs">
+              <div className="flex items-center justify-between py-2">
+                <dt className="text-slate-700">Poluente e unidade</dt>
+                <dd className="font-bold text-slate-900">
+                  {pollutantInfo.pollutant} ({pollutantInfo.unit})
+                </dd>
               </div>
-              <div>
-                <strong className="text-[10px] text-emerald-455 uppercase tracking-wider block font-black">Como ler?</strong>
-                <p className="text-[11px] text-slate-355 leading-relaxed mt-0.5 font-medium">
-                  Compare a média com as réguas selecionadas. Cores indicam se a estação está dentro dos limites de atenção ou de excedente.
-                </p>
+              <div className="flex items-center justify-between py-2">
+                <dt className="text-slate-700">Período</dt>
+                <dd className="semear-num font-bold text-slate-900">{periodLabel}</dd>
               </div>
-              <div>
-                <strong className="text-[10px] text-emerald-455 uppercase tracking-wider block font-black">Por que importa?</strong>
-                <p className="text-[11px] text-slate-355 leading-relaxed mt-0.5 font-medium">
-                  Orienta políticas públicas de dispersão de poluentes urbanos e monitora a vulnerabilidade de saúde dos bairros próximos.
-                </p>
+              <div className="flex items-center justify-between py-2">
+                <dt className="text-slate-700">Concentração média</dt>
+                <dd className="semear-num font-mono font-bold text-slate-900">
+                  {activeStationData?.mean !== null
+                    ? `${activeStationData.mean.toFixed(2)} ${pollutantInfo.unit}`
+                    : "Sem dado"}
+                </dd>
               </div>
+              <div className="flex items-center justify-between py-2">
+                <dt className="text-slate-700">Pico horário pontual</dt>
+                <dd className="semear-num font-mono font-bold text-slate-900">
+                  {activeStationData?.max !== null
+                    ? `${activeStationData.max.toFixed(2)} ${pollutantInfo.unit}`
+                    : "Sem dado"}
+                </dd>
+              </div>
+              <div className="flex items-center justify-between py-2">
+                <dt className="text-slate-700">Cobertura temporal</dt>
+                <dd className="semear-num font-mono font-bold text-slate-900">
+                  {activeStationData ? `${activeStationData.coveragePct.toFixed(1)}%` : "—"}
+                </dd>
+              </div>
+              <div className="flex items-center justify-between py-2">
+                <dt className="text-slate-700">Dias acima OMS (24h)</dt>
+                <dd className="semear-num font-mono font-bold text-rose-800">
+                  {activeStationData ? `${activeStationData.exceedancesWho} dias` : "—"}
+                </dd>
+              </div>
+              <div className="flex items-center justify-between py-2">
+                <dt className="text-slate-700">Dias acima CONAMA</dt>
+                <dd className="semear-num font-mono font-bold text-amber-900">
+                  {activeStationData ? `${activeStationData.exceedancesBr} dias` : "—"}
+                </dd>
+              </div>
+            </dl>
+
+            <div className="rounded-lg border border-slate-200 bg-white p-3 text-xs leading-relaxed text-slate-700">
+              <strong className="block text-slate-900">O que esta medição representa</strong>
+              <p className="mt-1">
+                Medição em ponto fixo do INEA. Não representa a concentração uniforme em toda a cidade nem substitui avaliação médica individual.
+              </p>
             </div>
           </div>
-
-          <div className="mt-4 pt-3 border-t border-slate-800/60 text-[10px] text-slate-450 leading-relaxed italic font-medium">
-            * Dados baseados na rede pública e comparações experimentais.
-          </div>
-          <div className="mt-3">
-            <RadarEvidenceStateBlock
-              state="partial"
-              title="Prova parcial"
-              description={`O atlas ajuda a comparar cobertura, média e excedência no release ${releaseMetadata.cycleVersion}, mas continua dependente de comparação experimental. ${RADAR_EXPERIMENTAL_COMPARISON_NOTE}`}
-            />
-          </div>
-        </div>
+        </aside>
       </div>
 
-      {/* Time scrubber controls - order-4 */}
-      <div className="order-4 bg-[#061420]/60 border border-slate-800/60 p-4 rounded-xl flex flex-col md:flex-row md:items-center gap-4 backdrop-blur-sm shadow-md">
-        {/* Play control */}
+      {/* Controle de mês ao longo do ano */}
+      <div className="flex flex-col gap-3 rounded-xl border border-slate-300 bg-slate-50 p-4 md:flex-row md:items-center">
         <button
-          onClick={() => setIsPlaying(!isPlaying)}
-          className={`flex items-center justify-center w-12 h-12 rounded-full transition-all shrink-0 cursor-pointer ${isPlaying ? 'bg-amber-500 text-slate-950' : 'bg-emerald-500 text-white'}`}
-          title={isPlaying ? "Pausar Reprodução" : "Iniciar Reprodução Mensal"}
+          type="button"
+          onClick={() => setIsPlaying((prev) => !prev)}
+          aria-label={isPlaying ? "Pausar avanço mensal" : "Avançar pelos meses do ano"}
+          className={`inline-flex h-11 min-w-11 shrink-0 items-center justify-center rounded-lg border px-3 text-xs font-bold transition-colors ${
+            isPlaying
+              ? "border-amber-700 bg-amber-100 text-amber-950"
+              : "border-brand-primary bg-brand-primary text-white hover:bg-brand-primary-dark"
+          }`}
         >
-          {isPlaying ? (
-            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2.5} stroke="currentColor" className="w-6 h-6">
-              <path strokeLinecap="round" strokeLinejoin="round" d="M15.75 5.25v13.5m-7.5-13.5v13.5" />
-            </svg>
-          ) : (
-            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2.5} stroke="currentColor" className="w-6 h-6 ml-0.5">
-              <path strokeLinecap="round" strokeLinejoin="round" d="M5.25 5.653c0-.856.917-1.398 1.667-.986l11.54 6.347a1.125 1.125 0 0 1 0 1.972l-11.54 6.347a1.125 1.125 0 0 1-1.667-.986V5.653Z" />
-            </svg>
-          )}
+          {isPlaying ? "Pausar" : "Percorrer meses"}
         </button>
 
-        {/* Timeline sliders */}
-        <div className="w-full">
-          <div className="flex items-center justify-between mb-1.5 text-xs font-bold text-slate-300">
-            <span>Período Selecionado:</span>
-            <span className="text-emerald-400 font-mono text-sm bg-[#061420] border border-slate-700/60 rounded px-2.5 py-0.5 shadow-inner">
-              {selectedMonth === "ALL" ? `Ano Inteiro (${selectedYear})` : `${MONTH_NAMES[parseInt(selectedMonth.split("-")[1]) - 1]} / ${selectedYear}`}
+        <div className="w-full space-y-1.5">
+          <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+            <label htmlFor="air-atlas-month-range" className="font-bold text-slate-800">
+              Recorte mensal dentro de {selectedYear}:
+            </label>
+            <span className="semear-num rounded border border-slate-300 bg-white px-2.5 py-0.5 font-mono font-bold text-slate-900">
+              {periodLabel}
             </span>
           </div>
 
           <div className="flex items-center gap-3">
             <button
-              onClick={() => setSelectedMonth("ALL")}
-              className={`px-3.5 py-2 text-xs font-black rounded-lg transition-all shrink-0 cursor-pointer border ${selectedMonth === "ALL" ? 'bg-[#0c283d] border-slate-750 text-slate-100' : 'border-transparent text-slate-455 hover:text-slate-200'}`}
+              type="button"
+              onClick={() => updateMonth("ALL")}
+              className={`min-h-[36px] shrink-0 rounded-md border px-3 text-xs font-bold ${
+                selectedMonth === "ALL"
+                  ? "border-brand-primary bg-brand-primary text-white"
+                  : "border-slate-300 bg-white text-slate-800 hover:bg-slate-100"
+              }`}
             >
-              Ano
+              Ano todo
             </button>
             <input
+              id="air-atlas-month-range"
               type="range"
               min="0"
               max={selectedYear === "2026" ? 5 : 12}
               step="1"
-              value={selectedMonth === "ALL" ? 0 : parseInt(selectedMonth.split("-")[1])}
+              value={selectedMonth === "ALL" ? 0 : Number.parseInt(selectedMonth.split("-")[1] ?? "0", 10)}
               onChange={(e) => {
-                const val = parseInt(e.target.value);
-                if (val === 0) setSelectedMonth("ALL");
-                else setSelectedMonth(`${selectedYear}-${String(val).padStart(2, '0')}`);
+                const val = Number.parseInt(e.target.value, 10);
+                if (val === 0) updateMonth("ALL");
+                else updateMonth(`${selectedYear}-${String(val).padStart(2, "0")}`);
               }}
-              className="w-full accent-emerald-500 h-1.5 bg-slate-800 rounded-lg appearance-none cursor-pointer"
+              className="h-2 w-full cursor-pointer accent-brand-primary"
             />
-          </div>
-
-          {/* Month labels */}
-          <div className="flex justify-between text-[10px] text-slate-500 font-mono mt-2.5 px-1">
-            <span>Ano</span>
-            {MONTH_NAMES.map((name, i) => {
-              if (selectedYear === "2026" && i >= 5) return null;
-              return (
-                <span
-                  key={name}
-                  className={selectedMonth !== "ALL" && parseInt(selectedMonth.split("-")[1]) === i + 1 ? "text-emerald-400 font-bold" : ""}
-                >
-                  {name}
-                </span>
-              );
-            })}
           </div>
         </div>
       </div>
-      
-      {/* Year notice warning if partial */}
+
       {selectedYear === "2026" && (
-        <div className="bg-amber-500/10 border border-amber-500/25 text-amber-300 text-xs rounded-xl p-3.5 flex items-start gap-2.5 animate-pulse">
-          <span className="text-amber-400 font-bold shrink-0 mt-0.5">⚠️</span>
-          <div>
-            <strong>Ano parcial/em andamento (acumulado até maio de 2026):</strong> Os indicadores do ano de 2026 representam dados provisórios parciais e não devem ser diretamente comparados com séries anuais completas fechadas.
-          </div>
+        <div role="status" className="rounded-lg border border-amber-300 bg-amber-50 p-3 text-xs text-amber-950">
+          <strong>Ano parcial em andamento:</strong> os dados de 2026 reúnem registros parciais e não devem ser comparados diretamente com séries anuais completas já fechadas.
         </div>
       )}
-    </div>
+
+      {/* Nota metodológica discreta com metadados técnicos preservados fora do título */}
+      <details className="rounded-lg border border-slate-200 bg-slate-50 p-3 text-xs text-slate-700">
+        <summary className="cursor-pointer font-bold text-slate-900">
+          Notas técnicas e metadados da base pública INEA/WebLakes
+        </summary>
+        <div className="mt-2 space-y-2">
+          <p>{RADAR_EXPERIMENTAL_WEBLAKES_SEAL}</p>
+          <p className="text-slate-700">
+            Versão do ciclo: {releaseMetadata.cycleVersion} · Metodologia: {releaseMetadata.methodologyVersion} · Revisão prevista: {releaseMetadata.plannedReviewDate}
+          </p>
+          <RadarEvidenceStateBlock
+            state="partial"
+            title="Comparação dependente de cobertura e validação contínua"
+            description={RADAR_EXPERIMENTAL_COMPARISON_NOTE}
+          />
+        </div>
+      </details>
+    </section>
   );
 }

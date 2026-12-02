@@ -1,0 +1,81 @@
+[
+  {
+    "id": "ibge-municipio-3306305",
+    "url": "https://servicodados.ibge.gov.br/api/v1/localidades/municipios/3306305",
+    "adapter": "ibge-municipality",
+    "periodicity": "atualização pelo IBGE; sem prazo garantido",
+    "format": "json",
+    "units": "identificadores territoriais; sem medidas",
+    "temporalResolution": "cadastro, não série temporal",
+    "methodology": "identificação municipal oficial",
+    "license": "não verificada; consultar IBGE",
+    "access": "public-get",
+    "updateCriteria": "id 3306305 e nome presente",
+    "scientificStatus": "referência territorial; não mede exposição",
+    "licenseStatus": "pending",
+    "redistributionAuthorization": "not established",
+    "observationDate": "source dependent",
+    "publicationDate": "not supplied",
+    "collectionDate": "recorded per acquisition",
+    "lastReview": "not established",
+    "primarySource": "IBGE localidades API",
+    "documentation": [
+      "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2080-agencia-de-noticias/an-artigos-diversos/9277-licenca.html"
+    ],
+    "attribution": "Agency terms do not establish the terms for this API"
+  },
+  {
+    "id": "inea-stations-public",
+    "url": "https://www.semearsf.org/api/air/inea/stations-metadata",
+    "adapter": "inea-stations",
+    "periodicity": "atualização pelo portal; sem prazo garantido",
+    "format": "json",
+    "units": "metadados; não medições",
+    "temporalResolution": "cadastro, não série temporal",
+    "methodology": "metadados públicos das estações INEA servidos pelo SEMEAR",
+    "license": "não verificada; consultar INEA",
+    "access": "public-get",
+    "updateCriteria": "dataset e lista items presentes",
+    "scientificStatus": "disponibilidade da API não valida medições",
+    "licenseStatus": "pending",
+    "redistributionAuthorization": "not established",
+    "observationDate": "source dependent",
+    "publicationDate": "not supplied",
+    "collectionDate": "recorded per acquisition",
+    "lastReview": "not established",
+    "primarySource": "INEA",
+    "derivativeSource": "SEMEAR public API",
+    "documentation": [
+      "https://www.inea.rj.gov.br/dados-abertos/",
+      "https://portalsigqar.inea.rj.gov.br/"
+    ],
+    "attribution": "specific upstream terms not verified"
+  },
+  {
+    "id": "nasa-power-geosit-202611",
+    "url": "https://power.larc.nasa.gov/api/temporal/hourly/point?parameters=T2M,RH2M,WS10M,WD10M,PRECTOTCORR&community=RE&longitude=-44.10&latitude=-22.52&start=20261119&end=20261126&format=JSON&time-standard=UTC",
+    "adapter": "nasa-power-window",
+    "periodicity": "historical window fixed; proposed daily ingestion after three-day margin and weekly review, not scheduled",
+    "format": "json",
+    "units": "C; %; m/s; graus; mm/hour",
+    "temporalResolution": "horária UTC",
+    "methodology": "NASA POWER GEOS-IT; estimativa em grade, não estação",
+    "license": "não verificada; consultar NASA POWER",
+    "access": "public-get",
+    "updateCriteria": "grade UTC, janela, fontes e unidades verificadas",
+    "scientificStatus": "modelo meteorológico, não concentração nem exposição",
+    "licenseStatus": "pending",
+    "redistributionAuthorization": "not established",
+    "observationDate": "source dependent",
+    "publicationDate": "not supplied",
+    "collectionDate": "recorded per acquisition",
+    "lastReview": "not established",
+    "primarySource": "NASA POWER",
+    "documentation": [
+      "https://power.larc.nasa.gov/docs/faqs/data/",
+      "https://power.larc.nasa.gov/docs/methodology/data/sources_meteorology/",
+      "https://power.larc.nasa.gov/docs/referencing/"
+    ],
+    "attribution": "NASA POWER: cite project, service, version and access date; consult publication/redistribution notification guidance"
+  }
+]

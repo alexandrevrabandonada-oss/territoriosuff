@@ -1,0 +1,26 @@
+import { AUDIT_STATIONS, AUDIT_WINDOW, auditCell, SOURCE_AUDIT, VARIABLES } from "../lib/aurassure/completeness";
+import { CAPABILITY_SOURCE } from "../lib/aurassure/instrumentCapabilities";
+
+export function AurassureCompleteness() {
+  return <section aria-labelledby="aurassure-completude" className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm md:p-8">
+    <h2 id="aurassure-completude" className="text-xl font-black text-slate-950">Completude dos campos recebidos: auditoria em uma janela fixa</h2>
+    <p className="mt-2 text-sm leading-6 text-slate-700">De 19/11/2026 00h UTC até 26/11/2026 00h UTC (fim exclusivo), com intervalos esperados de 15 minutos. É um retrato da auditoria, não um indicador em tempo real. A presença de um campo não comprova unidade, calibração ou qualidade metrológica.</p>
+    <p className="mt-2 text-sm leading-6 text-slate-700">A coluna “indisponíveis” conta campos ausentes em registros recebidos; intervalos sem registro são mostrados separadamente. Segundo o responsável pelo projeto, os três equipamentos não medem PM1: essa variável é não aplicável e não entra no denominador de completude. É uma declaração do responsável, ainda sem ficha técnica confirmada pelo fabricante. “Campo reportado” indica presença na API, não certificação da capacidade do instrumento; AQI é um índice, não uma medição instrumental. “Não apurado” não significa zero. AQI e gases aparecem somente como contagens de preenchimento: seus valores seguem bloqueados. Em 26/11/2026 às 22h32 UTC, a consulta de publicação não encontrou linhas homologadas; esse retrato não comprova a situação atual.</p>
+    <div role="region" aria-label="Tabela de completude por estação e variável" tabIndex={0} className="mt-4 max-h-[32rem] overflow-auto rounded-lg border border-slate-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-700">
+      <table className="w-full min-w-[55rem] text-left text-sm">
+        <caption className="bg-white p-3 text-left font-bold">Contagem agregada por estação e variável — janela auditada</caption>
+        <thead className="bg-slate-100"><tr><th scope="col" className="p-2">Estação</th><th scope="col" className="p-2">Variável</th><th scope="col" className="p-2">Capacidade / evidência</th><th scope="col" className="p-2">Esperados</th><th scope="col" className="p-2">Registros presentes</th><th scope="col" className="p-2">Intervalos ausentes</th><th scope="col" className="p-2">Campos preenchidos</th><th scope="col" className="p-2">Campos indisponíveis</th><th scope="col" className="p-2">Valores zero apurados</th></tr></thead>
+        <tbody>{AUDIT_STATIONS.flatMap((station) => VARIABLES.map((variable) => {
+          const cell = auditCell(station, variable);
+          const unavailable = cell.capability === "not_applicable" ? "Não aplicável" : "Não apurado";
+          return <tr key={`${station.id}-${variable}`} className="border-t border-slate-200"><th scope="row" className="p-2">{station.name}</th><td className="p-2">{variable}</td><td className="p-2">{cell.capability === "not_applicable" ? "Não aplicável" : cell.capability === "reported_unverified" ? "Campo reportado; capacidade não certificada" : "Desconhecida"}</td><td className="p-2">{cell.expected ?? unavailable}</td><td className="p-2">{cell.present}</td><td className="p-2">{cell.missingIntervals}</td><td className="p-2">{cell.filled ?? unavailable}</td><td className="p-2">{cell.unavailableWithinPresent ?? unavailable}</td><td className="p-2">{cell.capability === "not_applicable" ? "Não aplicável" : cell.zeros ?? "Não apurado"}</td></tr>;
+        }))}</tbody>
+      </table>
+    </div>
+    <p className="mt-3 text-sm leading-6 text-slate-700">No CRIAAD foram observados 16 registros com PM2,5 igual a zero e nenhum com PM10 igual a zero nessa janela. O significado desses zeros, o limite de detecção e o arredondamento ainda dependem do fornecedor; não se conclui falha nem ausência de poluição. Dos campos AQI em registros presentes, 53 estavam indisponíveis no IFRJ e 47 no CRIAAD.</p>
+    <p className="mt-3 text-sm leading-6 text-slate-700">Na verificação independente dessa janela, {SOURCE_AUDIT.verifiedHashes} respostas preservadas tiveram hash e correspondência texto/JSON conferidos; os {SOURCE_AUDIT.linkedRows} registros tinham uma correspondência na resposta vinculada. Os {SOURCE_AUDIT.emptyAqiObjects} AQI ausentes já constavam como objetos vazios na resposta, e os {SOURCE_AUDIT.criaadPm25NumericZeros} zeros de PM2,5 no CRIAAD eram números zero no original. Isso demonstra correspondência técnica, não assinatura do fornecedor nem validação científica.</p>
+    <a href={AUDIT_WINDOW.evidence} className="mt-3 inline-block text-sm font-bold text-emerald-800 underline underline-offset-2">Consultar evidência agregada e limitações da auditoria</a>
+    <p><a href={AUDIT_WINDOW.reconciliationEvidence} className="mt-2 inline-block text-sm font-bold text-emerald-800 underline underline-offset-2">Consultar reconciliação das respostas preservadas</a></p>
+    <p><a href={CAPABILITY_SOURCE} className="mt-2 inline-block text-sm font-bold text-emerald-800 underline underline-offset-2">Consultar esclarecimento sobre a capacidade de PM1</a></p>
+  </section>;
+}

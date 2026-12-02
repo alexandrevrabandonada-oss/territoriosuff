@@ -22,7 +22,7 @@ export function RadarModeFooter({ nextStep, primaryLabel, onPrimary, onTop, dark
             onClick={onTop}
             className={`inline-flex min-h-11 items-center gap-1.5 rounded-xl px-3 py-2 text-xs font-bold uppercase transition-colors ${
               dark
-                ? "border border-[#0d2e46] bg-[#0a2336] text-slate-350 hover:bg-[#0d2e46]"
+                ? "border border-[#0d2e46] bg-[#0a2336] text-slate-200 hover:bg-[#0d2e46]"
                 : "bg-slate-100 text-slate-700 hover:bg-slate-200"
             }`}
           >

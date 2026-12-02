@@ -6,6 +6,8 @@ import App from "./App";
 import { runDevContrastAudit } from "./lib/contrastAudit";
 import { initObservability } from "./lib/observability";
 import "./index.css";
+import "leaflet/dist/leaflet.css";
+import "./styles/design-tokens.css";
 import "./styles/home.css";
 
 const stylesheetActivationEvents = ["keydown", "pointerdown", "touchstart"] as const;
@@ -29,11 +31,18 @@ function activateDeferredStylesheets() {
   });
 }
 
+const normalizePath = (path: string) => path.replace(/\/+$/, "") || "/";
+
 if (document.querySelector('link[data-deferred-stylesheet="true"]')) {
-  for (const eventName of stylesheetActivationEvents) {
-    window.addEventListener(eventName, activateDeferredStylesheets, { once: true, passive: true });
+  const rootEl = document.getElementById("root");
+  if (rootEl && rootEl.dataset.prerenderedPath !== normalizePath(window.location.pathname)) {
+    activateDeferredStylesheets();
+  } else {
+    for (const eventName of stylesheetActivationEvents) {
+      window.addEventListener(eventName, activateDeferredStylesheets, { once: true, passive: true });
+    }
+    deferredStylesheetTimer = window.setTimeout(activateDeferredStylesheets, 15_000);
   }
-  deferredStylesheetTimer = window.setTimeout(activateDeferredStylesheets, 15_000);
 }
 
 initObservability();
@@ -70,7 +79,8 @@ const application = (
   </React.StrictMode>
 );
 
-if (root.hasChildNodes()) {
+// SPA fallback can serve the Home document for a different URL.
+if (root.dataset.prerenderedPath === normalizePath(window.location.pathname) && root.hasChildNodes()) {
   ReactDOM.hydrateRoot(root, application);
 } else {
   ReactDOM.createRoot(root).render(application);

@@ -25,10 +25,41 @@ serve(async (req) => {
         )
 
         const body = await req.json()
-        const { conversation_id, name, body: commentBody, honeypot } = body
+        const { conversation_id, name, body: commentBody, honeypot, turnstile_token } = body
         const userAgent = req.headers.get('user-agent') || 'unknown'
         const ip = req.headers.get('x-forwarded-for')?.split(',')[0] || '127.0.0.1'
         const ipHash = await getIpHash(ip)
+
+        // 0. Mandatory server-side Cloudflare Turnstile check when TURNSTILE_SECRET_KEY is configured
+        const turnstileSecret = (Deno.env.get('TURNSTILE_SECRET_KEY') || '').trim()
+        if (turnstileSecret) {
+            const cleanToken = typeof turnstile_token === 'string' ? turnstile_token.trim() : ''
+            if (!cleanToken) {
+                return new Response(JSON.stringify({ error: 'Verificação anti-abuso (Turnstile) obrigatória.' }), {
+                    headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+                    status: 403,
+                })
+            }
+            const form = new URLSearchParams()
+            form.set('secret', turnstileSecret)
+            form.set('response', cleanToken)
+            form.set('remoteip', ip)
+            const verifyRes = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                body: form.toString(),
+            })
+            const verifyJson = await verifyRes.json().catch(() => ({ success: false }))
+            const host = String(verifyJson.hostname || '').toLowerCase()
+            const allowedHost = host === 'www.semearsf.org' || host === 'semearsf.org' || host.endsWith('.semearsf-resgate-20261112.pages.dev') || host === 'localhost'
+            const actionOk = !verifyJson.action || verifyJson.action === 'conversation_comment'
+            if (!verifyRes.ok || verifyJson.success !== true || !allowedHost || !actionOk) {
+                return new Response(JSON.stringify({ error: 'Verificação anti-abuso (Turnstile) inválida, expirada ou reutilizada.' }), {
+                    headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+                    status: 403,
+                })
+            }
+        }
 
         // 1. Validate required fields
         if (!conversation_id || !name || !commentBody) {

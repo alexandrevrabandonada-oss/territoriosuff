@@ -1,4 +1,5 @@
-import { useEffect, useRef, useState } from "react";
+import { MediaDialog } from "../../components/MediaDialog";
+import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 
 import { IconShell, SurfaceCard } from "../../components/BrandSystem";
@@ -6,8 +7,10 @@ import { BrandIllustratedEmptyState, BrandRadialDivider, BrandTextureSkeleton } 
 import { OfflineBanner } from "../../components/OfflineBanner";
 import { TextToSpeechButton } from "../../components/TextToSpeechButton";
 import { getReportBySlug, type ReportDocument } from "../../lib/api";
+import { publicSourceUrl } from "../../lib/acervoDiscovery";
 import { trackShare } from "../../lib/observability";
 import { usePageMetadata } from "../../hooks/usePageMetadata";
+import { useOnlineStatus } from "../../hooks/useOnlineStatus";
 
 function getReportOpenKey(slug: string): string {
   return `report_pdf_opened_${slug}`;
@@ -19,7 +22,7 @@ export function ReportDetailPage() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [isViewerOpen, setIsViewerOpen] = useState(false);
-  const [isOnline, setIsOnline] = useState(navigator.onLine);
+  const isOnline = useOnlineStatus();
   const [hasOpenedBefore, setHasOpenedBefore] = useState(false);
 
   usePageMetadata({
@@ -30,9 +33,6 @@ export function ReportDetailPage() {
     type: "article",
   });
 
-  const modalRef = useRef<HTMLDivElement>(null);
-  const closeButtonRef = useRef<HTMLButtonElement>(null);
-  const previousActiveElementRef = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
     const reportSlug = slug;
@@ -46,7 +46,8 @@ export function ReportDetailPage() {
         const data = await getReportBySlug(String(reportSlug));
         if (!cancelled) {
           setReport(data);
-          const opened = localStorage.getItem(getReportOpenKey(String(reportSlug))) === "1";
+          let opened = false;
+          try { opened = localStorage.getItem(getReportOpenKey(String(reportSlug))) === "1"; } catch { /* storage may be disabled */ }
           setHasOpenedBefore(opened);
         }
       } catch (err) {
@@ -62,59 +63,6 @@ export function ReportDetailPage() {
     };
   }, [slug]);
 
-  useEffect(() => {
-    const onOnline = () => setIsOnline(true);
-    const onOffline = () => setIsOnline(false);
-    window.addEventListener("online", onOnline);
-    window.addEventListener("offline", onOffline);
-    return () => {
-      window.removeEventListener("online", onOnline);
-      window.removeEventListener("offline", onOffline);
-    };
-  }, []);
-
-  useEffect(() => {
-    if (isViewerOpen) {
-      previousActiveElementRef.current = document.activeElement as HTMLElement;
-      window.setTimeout(() => closeButtonRef.current?.focus(), 50);
-    } else if (previousActiveElementRef.current) {
-      previousActiveElementRef.current.focus();
-    }
-
-    const onKeyDown = (ev: KeyboardEvent) => {
-      if (!isViewerOpen) return;
-
-      if (ev.key === "Escape") {
-        setIsViewerOpen(false);
-        return;
-      }
-
-      if (ev.key === "Tab" && modalRef.current) {
-        const focusable = Array.from(
-          modalRef.current.querySelectorAll<HTMLElement>(
-            'a[href], button:not([disabled]), iframe, [tabindex]:not([tabindex="-1"])'
-          )
-        ).filter((el) => !el.hasAttribute("disabled"));
-
-        if (focusable.length === 0) return;
-
-        const first = focusable[0];
-        const last = focusable[focusable.length - 1];
-        const active = document.activeElement as HTMLElement | null;
-
-        if (ev.shiftKey && active === first) {
-          ev.preventDefault();
-          last.focus();
-        } else if (!ev.shiftKey && active === last) {
-          ev.preventDefault();
-          first.focus();
-        }
-      }
-    };
-
-    document.addEventListener("keydown", onKeyDown);
-    return () => document.removeEventListener("keydown", onKeyDown);
-  }, [isViewerOpen]);
 
   if (loading) {
     return <BrandTextureSkeleton className="rounded-[1.75rem]" lines={5} />;
@@ -138,11 +86,11 @@ export function ReportDetailPage() {
     );
   }
 
-  const hasPdf = Boolean(report.pdf_url);
+  const pdfUrl = publicSourceUrl(report.pdf_url);
   const canOpenOffline = isOnline || hasOpenedBefore;
 
   const markAsOpened = () => {
-    localStorage.setItem(getReportOpenKey(report.slug), "1");
+    try { localStorage.setItem(getReportOpenKey(report.slug), "1"); } catch { /* storage may be disabled */ }
     setHasOpenedBefore(true);
   };
 
@@ -188,21 +136,25 @@ export function ReportDetailPage() {
       <SurfaceCard className="portal-detail-article p-5 md:p-8">
         <div className="mb-5 flex items-center gap-3">
           <IconShell tone="warm" className="h-12 w-12 rounded-2xl"><span aria-hidden="true">📄</span></IconShell>
-          <p className="text-xs font-bold uppercase tracking-[0.2em] text-brand-primary">Documento oficial</p>
+          <p className="text-xs font-bold uppercase tracking-[0.2em] text-brand-primary">Documento do catálogo público</p>
         </div>
         <h1 className="mt-2 text-3xl font-black leading-tight tracking-[-0.045em] text-text-primary md:text-5xl">{report.title}</h1>
         {report.summary && <p className="mt-3 text-base leading-relaxed text-text-secondary">{report.summary}</p>}
 
-        <div className="mt-4 flex flex-wrap items-center gap-3 text-xs text-text-secondary">
-          <span>{report.published_at ? new Date(report.published_at).toLocaleDateString("pt-BR") : "Sem data de publicação"}</span>
-          {typeof report.year === "number" && <span>Ano: {report.year}</span>}
-        </div>
+        <dl className="mt-5 grid gap-3 text-sm sm:grid-cols-2">
+          <div><dt className="font-semibold">Publicação no catálogo</dt>
+            <dd>{report.published_at ? <time dateTime={report.published_at}>{report.published_at.slice(0, 10).split("-").reverse().join("/")}</time> : "Data não informada"}</dd></div>
+          <div><dt className="font-semibold">Ano do catálogo</dt><dd>{report.year ?? "Não informado"}</dd></div>
+          <div><dt className="font-semibold">Período e cobertura das observações</dt><dd>Sem metadados estruturados no catálogo. Consulte o documento para conferir.</dd></div>
+          <div><dt className="font-semibold">Proveniência</dt><dd>Catálogo público SEMEAR. O documento identifica suas fontes e métodos, quando informados.</dd></div>
+        </dl>
+        {!pdfUrl && <p role="status" className="mt-4 text-sm text-text-secondary">Arquivo PDF indisponível. Os metadados do catálogo continuam acessíveis.</p>}
 
         <div className="mt-5">
           <TextToSpeechButton
             label="Ouvir resumo"
             title={report.title}
-            text={report.summary || "Relatório disponível para consulta em PDF."}
+            text={report.summary || "Resumo não informado."}
           />
         </div>
 
@@ -221,7 +173,7 @@ export function ReportDetailPage() {
         <div className="mt-6 flex flex-wrap gap-2.5 md:gap-3">
           <button
             type="button"
-            disabled={!hasPdf || !canOpenOffline}
+            disabled={!pdfUrl || !canOpenOffline}
             onClick={handleOpenPdf}
             className="ui-btn-primary motion-focus px-5 max-sm:w-full max-sm:justify-center disabled:cursor-not-allowed disabled:opacity-60"
           >
@@ -236,15 +188,15 @@ export function ReportDetailPage() {
             Copiar ou compartilhar
           </button>
 
-          {hasPdf && (
+          {pdfUrl && (
             <a
-              href={report.pdf_url as string}
+              href={pdfUrl}
               target="_blank"
               rel="noopener noreferrer"
               onClick={markAsOpened}
               className="ui-btn-secondary motion-focus px-5 max-sm:w-full max-sm:justify-center"
             >
-              Abrir em nova aba
+              Abrir PDF em nova aba
             </a>
           )}
 
@@ -259,22 +211,14 @@ export function ReportDetailPage() {
         </div>
       </SurfaceCard>
 
-      {isViewerOpen && hasPdf && (
-        <div
-          className="fixed inset-0 z-50 flex flex-col items-center justify-center motion-overlay p-4 motion-dialog"
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="report-viewer-title"
-          onClick={(e) => {
-            if (e.target === e.currentTarget) setIsViewerOpen(false);
-          }}
-        >
+      {isViewerOpen && pdfUrl && (
+        <MediaDialog titleId="report-viewer-title" onClose={() => setIsViewerOpen(false)}>
           <h2 id="report-viewer-title" className="sr-only">Visualizador de PDF do relatório</h2>
 
-          <div ref={modalRef} className="motion-dialog-panel motion-dialog w-full max-w-6xl">
+          <div className="mx-auto w-full max-w-6xl p-4">
             <div className="mb-3 flex w-full justify-end gap-2">
               <a
-                href={report.pdf_url as string}
+                href={pdfUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={markAsOpened}
@@ -283,7 +227,7 @@ export function ReportDetailPage() {
                 Abrir em nova aba
               </a>
               <button
-                ref={closeButtonRef}
+                data-dialog-focus
                 type="button"
                 onClick={() => setIsViewerOpen(false)}
                 className="motion-action inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg bg-error px-3 text-white hover:bg-error/90"
@@ -293,14 +237,14 @@ export function ReportDetailPage() {
               </button>
             </div>
 
-            <iframe
-              src={report.pdf_url as string}
+            <iframe tabIndex={-1}
+              src={pdfUrl}
               title={report.title}
               onLoad={markAsOpened}
               className="h-[80vh] w-full rounded-xl border border-white/20 bg-white"
             />
           </div>
-        </div>
+        </MediaDialog>
       )}
     </section>
   );

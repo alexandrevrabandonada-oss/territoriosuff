@@ -70,12 +70,26 @@ const STATUS_CONFIG: Record<string, { label: string; colorClass: string; bgClass
   }
 };
 
-export function DataAvailabilityMatrix() {
+export interface DataAvailabilityMatrixProps {
+  stationId?: string;
+  onStationChange?: (stationId: string) => void;
+}
+
+export function DataAvailabilityMatrix({
+  stationId: controlledStation,
+  onStationChange
+}: DataAvailabilityMatrixProps = {}) {
   const releaseMetadata = useRadarReleaseMetadata();
-  const [selectedStation, setSelectedStation] = useState("70");
+  const [internalStation, setInternalStation] = useState("70");
   const [selectedCell, setSelectedCell] = useState<AvailabilityEntry | null>(null);
   const [entries, setEntries] = useState<AvailabilityEntry[]>([]);
   const [loadingEntries, setLoadingEntries] = useState(true);
+
+  const selectedStation = controlledStation ?? internalStation;
+  const setSelectedStation = (next: string) => {
+    setInternalStation(next);
+    onStationChange?.(next);
+  };
 
   useEffect(() => {
     let cancelled = false;
@@ -121,26 +135,15 @@ export function DataAvailabilityMatrix() {
     <SurfaceCard className="p-6 bg-white border border-slate-100 rounded-3xl space-y-6 shadow-sm">
       <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
         <div>
-          <h3 className="text-base font-black text-slate-800 uppercase tracking-wider">Matriz Amostral de Disponibilidade</h3>
-          <p className="text-xs text-slate-400 mt-1 font-semibold">
-            Status dos dados históricos exibidos na base pública INEA/WebLakes em testes de janelas pontuais.
+          <h3 className="text-base font-black text-slate-900">Disponibilidade real de dados por ano e poluente</h3>
+          <p className="text-xs text-slate-700 mt-1 font-medium">
+            Verificação na base pública oficial INEA/WebLakes por janelas amostrais. Clique em uma célula para ver a contagem exata de registros e lacunas.
           </p>
-          <div className="mt-2 flex flex-wrap gap-2">
-            <span className="inline-flex items-center rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-[10px] font-black uppercase tracking-[0.16em] text-slate-700">
-              ciclo {releaseMetadata.cycleVersion}
-            </span>
-            <span className="inline-flex items-center rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-[10px] font-black uppercase tracking-[0.16em] text-slate-700">
-              metodologia {releaseMetadata.methodologyVersion}
-            </span>
-            <span className="inline-flex items-center rounded-full border border-amber-200 bg-amber-50 px-3 py-1 text-[10px] font-black uppercase tracking-[0.16em] text-amber-800">
-              amostragem experimental
-            </span>
-          </div>
         </div>
         
         {/* Selector */}
         <div className="w-full md:w-auto">
-          <label htmlFor="station-selector" className="sr-only">Selecione a Estação</label>
+          <label htmlFor="station-selector" className="block text-xs font-bold text-slate-800 mb-1">Estação oficial</label>
           <select
             id="station-selector"
             value={selectedStation}
@@ -148,7 +151,7 @@ export function DataAvailabilityMatrix() {
               setSelectedStation(e.target.value);
               setSelectedCell(null);
             }}
-            className="w-full md:w-72 px-4 py-2 border border-slate-200 rounded-xl text-xs font-black text-slate-700 bg-slate-50 hover:bg-slate-100 transition-colors focus:outline-none focus:ring-2 focus:ring-brand-primary/20"
+            className="w-full md:w-72 min-h-10 px-3 py-2 border border-slate-300 rounded-lg text-xs font-bold text-slate-900 bg-white hover:border-brand-primary transition-colors focus:outline-none focus:ring-2 focus:ring-brand-primary/30"
           >
             {STATIONS.map((st) => (
               <option key={st.id} value={st.id}>
@@ -160,7 +163,7 @@ export function DataAvailabilityMatrix() {
       </div>
 
       {loadingEntries ? (
-        <div className="rounded-2xl border border-slate-100 bg-slate-50/60 p-8 text-center text-sm font-semibold text-slate-500">
+        <div className="rounded-2xl border border-slate-200 bg-slate-50 p-8 text-center text-sm font-semibold text-slate-700">
           Carregando matriz amostral de disponibilidade...
         </div>
       ) : (
@@ -168,13 +171,18 @@ export function DataAvailabilityMatrix() {
       {/* Main Grid View */}
       <div className="grid grid-cols-1 lg:grid-cols-[1fr_320px] gap-6 items-start">
         {/* Grid Table */}
-        <div className="overflow-x-auto border border-slate-100 rounded-2xl bg-slate-50/50 p-4">
+        <div
+          tabIndex={0}
+          role="region"
+          aria-label="Matriz de disponibilidade por ano e poluente"
+          className="overflow-x-auto border border-slate-300 rounded-2xl bg-slate-50 p-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-primary"
+        >
           <table className="min-w-full text-center border-collapse">
             <thead>
               <tr>
-                <th className="px-2 py-3 text-[10px] font-black uppercase text-slate-400 text-left">Ano</th>
+                <th scope="col" className="px-2 py-3 text-xs font-black text-slate-800 text-left">Ano</th>
                 {POLLUTANTS.map((poll) => (
-                  <th key={poll} className="px-1 py-3 text-[10px] font-black uppercase text-slate-400 text-center">
+                  <th key={poll} scope="col" className="px-1 py-3 text-xs font-black text-slate-800 text-center">
                     {poll}
                   </th>
                 ))}
@@ -262,8 +270,8 @@ export function DataAvailabilityMatrix() {
               </div>
             </div>
           ) : (
-            <div className="p-6 rounded-2xl border border-slate-100 bg-slate-50 text-center text-xs font-semibold text-slate-400 space-y-2">
-              <svg className="h-8 w-8 text-slate-300 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <div className="p-6 rounded-2xl border border-slate-200 bg-slate-50 text-center text-xs font-semibold text-slate-700 space-y-2">
+              <svg className="h-8 w-8 text-slate-500 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
               </svg>
               <p>Selecione um bloco da matriz para visualizar o detalhamento das amostras físicas.</p>
@@ -271,12 +279,12 @@ export function DataAvailabilityMatrix() {
           )}
 
           {/* Color Legend */}
-          <div className="p-5 bg-slate-50 border border-slate-100 rounded-2xl space-y-3">
-            <h4 className="text-[10px] font-black uppercase tracking-wider text-slate-400">Legenda de Status</h4>
+          <div className="p-5 bg-slate-50 border border-slate-200 rounded-2xl space-y-3">
+            <h4 className="text-xs font-black uppercase tracking-wider text-slate-800">Legenda de status</h4>
             <div className="space-y-2">
               {Object.entries(STATUS_CONFIG).map(([key, config]) => (
-                <div key={key} className="flex items-center gap-2.5 text-[11px] font-semibold text-slate-600">
-                  <span className={`h-4.5 w-4.5 rounded-md ${config.colorClass} shrink-0`} />
+                <div key={key} className="flex items-center gap-2.5 text-xs font-semibold text-slate-800">
+                  <span className={`h-4 w-4 rounded-md ${config.colorClass} shrink-0`} />
                   <span>{config.label}</span>
                 </div>
               ))}
