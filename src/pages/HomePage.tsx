@@ -1,64 +1,70 @@
-import { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
+import { useEffect, useMemo, useState, type FormEvent } from "react";
+import { Link, useNavigate } from "react-router-dom";
 
-import type {
-  Event,
-  ReportDocument
-} from "../lib/api";
-import { PortalHero, PortalPageShell, PortalSectionHeader } from "../components/portal";
-import { AirQuickView } from "../components/AirQuickView";
-import { formatAurassureLocalTime, stationCollectionLabel, useAurassureStationStatus } from "../hooks/useAurassureStationStatus";
+import atlasSource from "../data/volta-redonda-atlas-integrado-2022.json";
+import { VOLTA_REDONDA_NEIGHBORHOOD_NAMES } from "../data/volta-redonda-neighborhood-names";
+import { STUDY_CATALOG } from "../data/scientific/studyCatalog";
+import { AskSemearPanel } from "../components/atlas/AskSemearPanel";
+import { MobileDisclosure } from "../components/atlas/MobileDisclosure";
+import { MyTerritoryBar } from "../components/atlas/MyTerritoryBar";
+import { CityOverviewExplorer } from "../components/home/CityOverviewExplorer";
+import { PortalPageShell } from "../components/portal";
+import { GlossaryTerm } from "../components/science/GlossaryTerm";
+import { usePortalContext } from "../contexts/PortalContext";
+import {
+  formatAurassureLocalTime,
+  stationCollectionLabel,
+  useAurassureStationStatus
+} from "../hooks/useAurassureStationStatus";
+import type { Event, ReportDocument } from "../lib/api";
+import type { Locale } from "../lib/i18n";
+import { readMyTerritoryPreferences } from "../lib/myTerritoryPrefs";
+import { normalizeCanonicalNeighborhood } from "../lib/portalContextContract";
+import type { TerritoryAtlasRecord } from "../lib/territorialComparison";
 
-const REPORT_KIND_LABEL: Record<ReportDocument["kind"], string> = {
-  relatorio: "Relatório",
-  "nota-tecnica": "Nota Técnica",
-  boletim: "Boletim",
-  anexo: "Anexo"
-};
+const NEIGHBORHOOD_NAMES = VOLTA_REDONDA_NEIGHBORHOOD_NAMES;
+const ATLAS_RECORDS = ((atlasSource as unknown as { neighborhoods: TerritoryAtlasRecord[] }).neighborhoods || []);
 
-const navCards = [
-  { to: "/dados", label: "Dados", copy: "Três estações UFF/Aurassure e suas leituras preliminares.", tone: "blue", icon: "chart" },
-  { to: "/acervo", label: "Acervo", copy: "Documentos, publicações e materiais técnicos.", tone: "green", icon: "archive" },
-  { to: "/relatorios", label: "Relatórios", copy: "Relatórios, notas técnicas, boletins e anexos oficiais.", tone: "blue", icon: "file" },
-  { to: "/agenda", label: "Agenda", copy: "Eventos, reuniões e atividades do projeto.", tone: "green", icon: "calendar" },
-  { to: "/conversar", label: "Conversas e atividades", copy: "Registros de campo, escuta pública e ações no território.", tone: "blue", icon: "chat" }
+const FEATURED_NEIGHBORHOODS = [
+  "Retiro",
+  "Belmonte",
+  "Vila Santa Cecília",
+  "Aterrado",
+  "Conforto",
+  "Roma"
 ];
 
-function Icon({ name }: { name: string }) {
-  const common = "h-5 w-5";
-  if (name === "chart") {
-    return (
-      <svg className={common} fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 19V9m7 10V5m7 14v-7M4 21h16" />
-      </svg>
-    );
-  }
-  if (name === "archive") {
-    return (
-      <svg className={common} fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M7 3h8l4 4v14H7V3Zm8 0v5h4M10 13h6M10 17h4" />
-      </svg>
-    );
-  }
-  if (name === "calendar") {
-    return (
-      <svg className={common} fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M7 3v4m10-4v4M5 9h14M6 5h12a1 1 0 0 1 1 1v14H5V6a1 1 0 0 1 1-1Zm3 8h3m3 0h2m-8 4h3m3 0h2" />
-      </svg>
-    );
-  }
-  if (name === "chat") {
-    return (
-      <svg className={common} fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 10h8M8 14h5m6 5-4-4H7a4 4 0 01-4-4V7a4 4 0 014-4h10a4 4 0 014 4v4a4 4 0 01-4 4h-1l3 4z" />
-      </svg>
-    );
-  }
-  return (
-    <svg className={common} fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 4h8l3 3v13H5V4h3Zm8 0v4h3M8 13h8M8 17h6" />
-    </svg>
-  );
+const UFF_STATIONS = [
+  { id: 46560, name: "UFF", neighborhood: "Vila Santa Cecília" },
+  { id: 46561, name: "IFRJ", neighborhood: "N. S. das Graças" },
+  { id: 46562, name: "CRIAAD", neighborhood: "Vila Mury" }
+];
+
+const INEA_STATIONS = [
+  { id: "69", name: "VR - Belmonte", neighborhood: "Belmonte" },
+  { id: "70", name: "VR - Retiro", neighborhood: "Retiro" },
+  { id: "71", name: "VR - Santa Cecília", neighborhood: "Vila Santa Cecília" }
+];
+
+const MONITORING_BY_NEIGHBORHOOD: Record<string, { label: string; to: string }> = {
+  belmonte: { label: "Estação fixa INEA no bairro (VR - Belmonte)", to: "/ambiente?estacao=69&bairro=Belmonte&tema=ar" },
+  retiro: { label: "Estação fixa INEA no bairro (VR - Retiro)", to: "/ambiente?estacao=70&bairro=Retiro&tema=ar" },
+  "vila santa cecilia": { label: "Estação fixa INEA + estação UFF", to: "/ambiente?estacao=71&bairro=Vila%20Santa%20Cec%C3%ADlia&tema=ar" },
+  "n. s. das gracas": { label: "Coleta universitária UFF/IFRJ em validação", to: "/ambiente?aba=uff&estacao=46561&bairro=N.%20S.%20das%20Gra%C3%A7as" },
+  "vila mury": { label: "Coleta universitária UFF/CRIAAD em validação", to: "/ambiente?aba=uff&estacao=46562&bairro=Vila%20Mury" }
+};
+
+const fmtInt = new Intl.NumberFormat("pt-BR", { maximumFractionDigits: 0 });
+const fmtPct = new Intl.NumberFormat("pt-BR", { maximumFractionDigits: 1 });
+const fmtBrl = new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL", maximumFractionDigits: 0 });
+
+function normalizeName(v: string): string {
+  return v.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
+}
+
+function pctFrom(num: number | null | undefined, den: number | null | undefined): string {
+  if (typeof num !== "number" || typeof den !== "number" || den <= 0) return "Indisponível";
+  return `${fmtPct.format((num / den) * 100)}%`;
 }
 
 function formatDate(value?: string | null) {
@@ -67,314 +73,386 @@ function formatDate(value?: string | null) {
 }
 
 export function HomePage() {
-  const { stations: aurassureStations, loading: stationStatusLoading, savedAt: stationStatusSavedAt } = useAurassureStationStatus();
+  const navigate = useNavigate();
+  const { context, updateContext, buildContextualLink } = usePortalContext();
+  const { stations, loading: stationsLoading, savedAt } = useAurassureStationStatus();
+  const [searchInput, setSearchInput] = useState("");
   const [events, setEvents] = useState<Event[]>([]);
-  const [pastEvents, setPastEvents] = useState<Event[]>([]);
   const [reports, setReports] = useState<ReportDocument[]>([]);
-  const [loading, setLoading] = useState(true);
+  const [mounted, setMounted] = useState(false);
+  const [locale, setLocale] = useState<Locale>("pt-BR");
+
+  const activeBairro = normalizeCanonicalNeighborhood(context.bairro) ?? "Retiro";
 
   useEffect(() => {
+    setMounted(true);
+    setLocale(readMyTerritoryPreferences().locale);
+    let active = true;
     async function load() {
       try {
-        setLoading(true);
         const contentApi = await import("../lib/api/content");
-        const [eventsData, pastEventsData, reportsData] = await Promise.all([
+        const [eventsData, reportsData] = await Promise.all([
           contentApi.listUpcomingEvents(),
-          contentApi.listRecentPastEvents(3),
           contentApi.listLatestReports(3)
         ]);
+        if (!active) return;
         setEvents(eventsData.slice(0, 3));
-        setPastEvents(pastEventsData);
         setReports(reportsData.slice(0, 3));
-      } catch (err) {
-        console.error("Erro ao carregar dados da home:", err);
-      } finally {
-        setLoading(false);
+      } catch {
+        // Highlights are optional offline
       }
     }
     void load();
+    return () => {
+      active = false;
+    };
   }, []);
 
-  const news = reports.map((report) => ({
-    key: report.id,
-    to: `/relatorios/${report.slug}`,
-    type: REPORT_KIND_LABEL[report.kind],
-    date: formatDate(report.published_at) || String(report.year ?? ""),
-    title: report.title
-  }))
-    .slice(0, 3);
+  const activeProfile = useMemo(() => {
+    const key = normalizeName(activeBairro);
+    return ATLAS_RECORDS.find((n) => normalizeName(n.name) === key) ?? ATLAS_RECORDS[0] ?? null;
+  }, [activeBairro]);
+
+  const activeMonitoring = MONITORING_BY_NEIGHBORHOOD[normalizeName(activeBairro)] ?? {
+    label: "Sem estação fixa no bairro (consulte estações da cidade)",
+    to: `/ambiente?bairro=${encodeURIComponent(activeBairro)}&tema=ar`
+  };
+
+  function handleSearchSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const q = searchInput.trim();
+    navigate(q ? `/buscar?q=${encodeURIComponent(q)}` : "/buscar");
+  }
+
+  function selectNeighborhoodInline(name: string) {
+    updateContext({ bairro: name, tema: "territorio" });
+  }
 
   return (
-    <PortalPageShell className="home-shell" aria-labelledby="quick-air-title">
-      <AirQuickView />
-      <PortalHero
-        headingLevel={2}
-        badge={
-          <>
-            <span className="badge-dados-abertos">Três estações UFF integradas</span>
-            <span className="badge-metodologia">Projeto UFF</span>
-          </>
-        }
-        title={<span id="home-title" aria-label="Projeto UFF SEMEAR"><span>SEME</span><span>AR</span></span>}
-        subtitle="Conhecimento que semeia ciência. Dados que cultivam soluções para o futuro."
-        tone="social"
-        metrics={
-          <>
-            <div className="portal-kpi-card">
-              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-text-secondary">Rede UFF/Aurassure</p>
-              <p className="mt-2 text-3xl font-black text-brand-primary">3 estações</p>
-              <p className="mt-1 text-sm text-text-secondary">UFF, IFRJ e CRIAAD · coleta automática integrada</p>
-            </div>
-            <div className="portal-kpi-card">
-              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-text-secondary">Base histórica pública</p>
-              <p className="mt-2 text-3xl font-black text-text-primary">INEA</p>
-              <p className="mt-1 text-sm text-text-secondary">dados abertos e séries históricas consolidadas</p>
-            </div>
-            <div className="portal-kpi-card">
-              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-text-secondary">Próxima etapa</p>
-              <p className="mt-2 text-3xl font-black text-text-primary">Validação técnica</p>
-              <p className="mt-1 text-sm text-text-secondary">unidades, calibração e aprovação de séries</p>
-            </div>
-          </>
-        }
-        aside={
-          <div className="space-y-5">
-            <p className="home-intro">
-              Plataforma pública da UFF para pesquisa, análise e divulgação de dados ambientais com transparência,
-              rigor técnico e compromisso social. As três estações UFF/Aurassure fornecem leituras preliminares de partículas, com limitações de precisão.
-            </p>
-
-            <form
-              className="home-search"
-              role="search"
-              aria-label="Busca no portal SEMEAR"
-              onSubmit={(event) => {
-                event.preventDefault();
-                const form = new FormData(event.currentTarget);
-                const q = String(form.get("q") || "").trim();
-                if (q) window.location.href = `/buscar?q=${encodeURIComponent(q)}`;
-              }}
-            >
-              <svg className="h-5 w-5 shrink-0 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 1 1-14 0 7 7 0 0 1 14 0Z" />
-              </svg>
-              <input
-                aria-label="Buscar no portal SEMEAR"
-                name="q"
-                type="search"
-                placeholder="Buscar relatórios, notas técnicas, boletins, anexos..."
-              />
-              <button type="submit">Buscar</button>
-            </form>
-
-            <div className="home-popular">
-              <span>Buscas populares:</span>
-              {reports.length > 0 ? (
-                <>
-                  <Link to="/relatorios">Relatórios publicados</Link>
-                  <Link to="/relatorios">Notas e boletins</Link>
-                </>
-              ) : (
-                <>
-                  <Link to="/dados">Dados abertos</Link>
-                  <Link to="/qualidade-ar/inea">Radar do Ar</Link>
-                </>
-              )}
-              <Link to="/conversar">Atividades recentes</Link>
-            </div>
-
-            <div className="home-dandelion" aria-hidden="true">
-              <svg viewBox="0 0 400 400" className="w-full h-full text-brand-primary" fill="none" stroke="currentColor">
-                <defs>
-                  <linearGradient id="dandelion-grad" x1="0%" y1="0%" x2="100%" y2="100%">
-                    <stop offset="0%" stopColor="#10b981" stopOpacity="0.85" />
-                    <stop offset="50%" stopColor="#00b7b1" stopOpacity="0.9" />
-                    <stop offset="100%" stopColor="#005daa" stopOpacity="0.75" />
-                  </linearGradient>
-                </defs>
-                <path d="M200,200 Q195,330 220,380" stroke="url(#dandelion-grad)" strokeWidth="3" strokeLinecap="round" />
-                <circle cx="200" cy="200" r="12" fill="url(#dandelion-grad)" />
-                <circle cx="200" cy="200" r="26" stroke="url(#dandelion-grad)" strokeWidth="1" strokeDasharray="3,3" className="animate-spin-slow" style={{ transformOrigin: "200px 200px" }} />
-                {Array.from({ length: 14 }).map((_, i) => {
-                  const angle = (i * 360) / 14;
-                  const rad = (angle * Math.PI) / 180;
-                  const x1 = 200 + Math.cos(rad) * 12;
-                  const y1 = 200 + Math.sin(rad) * 12;
-                  const x2 = 200 + Math.cos(rad) * 80;
-                  const y2 = 200 + Math.sin(rad) * 80;
-                  const seedX = 200 + Math.cos(rad) * 90;
-                  const seedY = 200 + Math.sin(rad) * 90;
-                  return (
-                    <g key={i} className="opacity-70 hover:opacity-100 transition-opacity duration-300">
-                      <line x1={x1} y1={y1} x2={x2} y2={y2} stroke="url(#dandelion-grad)" strokeWidth="1.5" />
-                      <line
-                        x1={x2 - Math.sin(rad) * 5}
-                        y1={y2 + Math.cos(rad) * 5}
-                        x2={x2 + Math.sin(rad) * 5}
-                        y2={y2 - Math.cos(rad) * 5}
-                        stroke="url(#dandelion-grad)"
-                        strokeWidth="1.2"
-                      />
-                      <circle cx={seedX} cy={seedY} r="2" fill="url(#dandelion-grad)" />
-                    </g>
-                  );
-                })}
-                <g className="animate-pulse">
-                  <path d="M120,80 Q105,70 95,85" stroke="url(#dandelion-grad)" strokeWidth="1" />
-                  <circle cx="95" cy="85" r="2" fill="url(#dandelion-grad)" />
-                </g>
-                <g className="animate-pulse" style={{ animationDelay: "1s" }}>
-                  <path d="M280,70 Q300,55 315,65" stroke="url(#dandelion-grad)" strokeWidth="1" />
-                  <circle cx="315" cy="65" r="2" fill="url(#dandelion-grad)" />
-                </g>
-                <g className="animate-pulse" style={{ animationDelay: "2s" }}>
-                  <path d="M320,150 Q340,135 348,152" stroke="url(#dandelion-grad)" strokeWidth="1" />
-                  <circle cx="348" cy="152" r="2" fill="url(#dandelion-grad)" />
-                </g>
-              </svg>
-            </div>
-
-            <section className="home-now" aria-label="Situação das três estações UFF/Aurassure" aria-live="polite">
-              <div className="home-now-head">
-                <h2>Rede UFF/Aurassure</h2>
-                <span><i />{stationStatusSavedAt ? "Consulta salva" : aurassureStations.length ? "Cobertura consultável" : stationStatusLoading ? "Consultando rede" : "Rede indisponível"}</span>
-              </div>
-              <div className="home-now-list">
-                {[
-                  { id: 46560, name: "UFF", neighborhood: "Vila Santa Cecília" },
-                  { id: 46561, name: "IFRJ", neighborhood: "Nossa Senhora das Graças" },
-                  { id: 46562, name: "CRIAAD", neighborhood: "Vila Mury" }
-                ].map((station) => {
-                  const status = aurassureStations.find((item) => item.station_id === station.id);
-                  const coverage = status ? Number(status.coverage_24h_percent) : null;
-                  return (
-                    <div className="home-now-row" key={station.id}>
-                      <span className="home-now-icon"><Icon name="chart" /></span>
-                      <div>
-                        <strong>{station.name} · {station.neighborhood}</strong>
-                        <small>{status
-                          ? stationCollectionLabel(status) + " · última medição " + formatAurassureLocalTime(status.last_measured_at)
-                          : stationStatusLoading ? "Consultando dados operacionais…" : "Status indisponível no momento"}</small>
-                      </div>
-                      <em>{coverage !== null && Number.isFinite(coverage) ? coverage.toLocaleString("pt-BR", { maximumFractionDigits: 1 }) + "%" : "—"}</em>
-                    </div>
-                  );
-                })}
-              </div>
-              <p className="mt-3 text-xs leading-relaxed text-slate-300">
-                {stationStatusSavedAt ? `Consulta salva em ${formatAurassureLocalTime(stationStatusSavedAt)}; os dados podem estar desatualizados. ` : ""}Percentuais: presença de médias de 15 minutos nas últimas 24 horas. Concentrações são preliminares.
-              </p>
-              <Link to="/dados" className="home-now-link">Ver as três estações integradas <span>+</span></Link>
-            </section>
-          </div>
-        }
+    <PortalPageShell className="space-y-6 pb-12" aria-labelledby="home-title">
+      {/* Personalização local opcional + 6 portas do Atlas Vivo */}
+      <MyTerritoryBar
+        currentNeighborhood={activeBairro}
+        onSelectNeighborhood={selectNeighborhoodInline}
+        locale={locale}
+        onLocaleChange={setLocale}
       />
-      <section className="home-observatory-hub" aria-labelledby="home-observatory-title">
-        <div className="home-observatory-copy">
-          <span>Observatório do Ar de Volta Redonda</span>
-          <h2 id="home-observatory-title">Dados públicos para localizar, compreender e agir.</h2>
-          <p>
-            Reunimos mapa, séries históricas, cobertura da rede e leitura territorial em uma experiência única,
-            com metodologia aberta e limites de uso explícitos.
+
+      {/* PRIMEIRA DOBRA: Explorador Híbrido Imediato da Cidade */}
+      <section className="grid gap-6 lg:grid-cols-12 lg:items-start" aria-labelledby="home-title">
+        {/* Coluna esquerda: Pergunta cidadã, busca e seletor com perfil instantâneo */}
+        <div className="min-w-0 space-y-4 lg:col-span-6">
+          <div className="flex flex-wrap items-start justify-between gap-2">
+            <div>
+              <p className="text-sm font-bold text-brand-primary">
+                Universidade Federal Fluminense · Volta Redonda (RJ)
+              </p>
+              <h1 id="home-title" className="atlas-hero-title mt-1">
+                Explore ar, bairros e saúde de Volta Redonda
+              </h1>
+            </div>
+            <Link
+              to="/atlas"
+              className="min-h-8 shrink-0 rounded-full border border-brand-primary bg-blue-50 px-3 py-1 text-xs font-black text-brand-primary no-underline hover:bg-blue-100"
+            >
+              Abrir Atlas Vivo →
+            </Link>
+          </div>
+          <p className="atlas-muted">
+            Comece escolhendo seu bairro, fazendo uma pergunta ou clicando no mapa interativo de Volta Redonda.
           </p>
-          <div className="home-observatory-note">
-            Base pública do INEA e WebLakes. Não representa monitoramento em tempo real, diagnóstico individual ou prova causal isolada.
+
+          <form
+            role="search"
+            aria-label="Busca integrada no portal SEMEAR"
+            onSubmit={handleSearchSubmit}
+            className="flex flex-col gap-2 sm:flex-row"
+          >
+            <label htmlFor="home-search-input" className="sr-only">
+              Busque por bairro, estação, poluente, saúde ou estudo
+            </label>
+            <input
+              id="home-search-input"
+              name="q"
+              type="search"
+              value={searchInput}
+              onChange={(e) => setSearchInput(e.target.value)}
+              placeholder="Busque bairro, PM10, asma, UBS, estudo..."
+              className="min-h-11 flex-1 rounded-lg border border-slate-400 bg-white px-3.5 text-sm text-slate-900 placeholder:text-slate-600"
+            />
+            <button type="submit" className="atlas-btn-primary shrink-0">
+              Buscar
+            </button>
+          </form>
+
+          {/* Seletor imediato do bairro com leitura ao vivo */}
+          <div className="atlas-panel space-y-3 p-4">
+            <div className="flex flex-col gap-2 sm:flex-row sm:items-end">
+              <div className="flex-1">
+                <label htmlFor="home-bairro-select" className="block text-xs font-bold text-slate-900">
+                  Selecione um bairro para inspecionar no mapa (58 bairros IBGE)
+                </label>
+                <select
+                  id="home-bairro-select"
+                  value={activeBairro}
+                  onChange={(e) => selectNeighborhoodInline(e.target.value)}
+                  className="mt-1 min-h-11 w-full rounded-lg border border-slate-400 bg-white px-3 text-sm font-semibold text-slate-900"
+                >
+                  {NEIGHBORHOOD_NAMES.map((name) => (
+                    <option key={name} value={name}>
+                      {name}
+                    </option>
+                  ))}
+                </select>
+              </div>
+              <Link
+                to={buildContextualLink("/territorios", { bairro: activeBairro, tema: "territorio" })}
+                className="atlas-btn-secondary shrink-0"
+              >
+                Abrir perfil completo →
+              </Link>
+            </div>
+
+            <div className="flex flex-nowrap gap-1.5 overflow-x-auto pb-1 sm:flex-wrap" aria-label="Bairros em destaque">
+              {FEATURED_NEIGHBORHOODS.map((bairro) => {
+                const active = normalizeName(activeBairro) === normalizeName(bairro);
+                return (
+                  <button
+                    key={bairro}
+                    type="button"
+                    onClick={() => selectNeighborhoodInline(bairro)}
+                    aria-pressed={active}
+                    className={`min-h-9 shrink-0 rounded-md border px-3 py-1 text-xs font-bold transition-colors ${
+                      active
+                        ? "border-brand-primary bg-brand-primary text-white"
+                        : "border-slate-300 bg-slate-50 text-slate-900 hover:border-brand-primary"
+                    }`}
+                  >
+                    {bairro}
+                  </button>
+                );
+              })}
+            </div>
+
+            {activeProfile && (
+              <dl className="grid grid-cols-2 gap-3 border-t border-slate-200 pt-3 sm:grid-cols-4">
+                <div>
+                  <dt className="text-xs font-semibold text-slate-700">População (2022)</dt>
+                  <dd className="semear-num text-base font-black text-slate-900">
+                    {activeProfile.population !== null ? fmtInt.format(activeProfile.population) : "—"}
+                  </dd>
+                </div>
+                <div>
+                  <dt className="text-xs font-semibold text-slate-700">Esgoto em rede geral</dt>
+                  <dd className="semear-num text-base font-black text-slate-900">
+                    {pctFrom(activeProfile.sewer.householdCounts?.V00309, activeProfile.sewer.householdDenominator)}
+                  </dd>
+                </div>
+                <div>
+                  <dt className="text-xs font-semibold text-slate-700">Vias sem árvores</dt>
+                  <dd className="semear-num text-base font-black text-slate-900">
+                    {pctFrom(activeProfile.surroundings.counts?.v05200_v05230, activeProfile.surroundings.denominatorResidents)}
+                  </dd>
+                </div>
+                <div>
+                  <dt className="text-xs font-semibold text-slate-700">Renda mediana</dt>
+                  <dd className="semear-num text-base font-black text-slate-900">
+                    {activeProfile.income.medianMonthlyNominalBRL !== null
+                      ? fmtBrl.format(activeProfile.income.medianMonthlyNominalBRL)
+                      : "—"}
+                  </dd>
+                </div>
+              </dl>
+            )}
+
+            <div className="flex flex-wrap items-center justify-between gap-2 border-t border-slate-200 pt-2.5 text-xs">
+              <span className="font-semibold text-slate-800">{activeMonitoring.label}</span>
+              <div className="flex flex-wrap gap-3 font-bold">
+                <Link to={activeMonitoring.to} className="text-brand-primary underline">
+                  Ver monitoramento →
+                </Link>
+                <Link to="/territorios?aba=comparar" className="text-slate-900 underline">
+                  Comparar bairros
+                </Link>
+              </div>
+            </div>
           </div>
         </div>
-        <nav className="home-observatory-actions" aria-label="Explorar o Observatório do Ar">
-          <Link to="/qualidade-ar/inea?modo=mapa">
-            <strong>Mapa e estações</strong>
-            <span>Veja onde há leitura e onde persistem lacunas.</span>
-          </Link>
-          <Link to="/qualidade-ar/inea?modo=tempo">
-            <strong>Histórico e episódios</strong>
-            <span>Compare anos, sazonalidade e cobertura.</span>
-          </Link>
-          <Link to="/qualidade-ar/inea?modo=territorio">
-            <strong>Território e exposição</strong>
-            <span>Explore prioridades de justiça ambiental.</span>
-          </Link>
-        </nav>
+
+        {/* Coluna direita: Mapa real interativo de Volta Redonda */}
+        <div className="lg:col-span-6">
+          <CityOverviewExplorer
+            selectedNeighborhood={activeBairro}
+            onSelectNeighborhood={selectNeighborhoodInline}
+          />
+        </div>
       </section>
 
-      <PortalSectionHeader
-        eyebrow={<span className="badge-dados-abertos">Hub público SEMEAR</span>}
-        title="Entradas principais do portal"
-        subtitle="Acesse rapidamente o Observatório do Ar, os dados abertos, o acervo, os relatórios e a agenda pública."
+      {/* DESCOBERTA EM LINGUAGEM NATURAL */}
+      <AskSemearPanel
+        compact
+        locale={locale}
+        onSelectNeighborhood={selectNeighborhoodInline}
       />
-      <nav className="home-card-grid" aria-label="Principais áreas do portal">
-        {navCards.map((card) => (
-          <Link key={card.to} to={card.to} className="home-feature-card">
-            <span className={card.tone === "green" ? "home-feature-icon green" : "home-feature-icon"}>
-              <Icon name={card.icon} />
-            </span>
-            <span>
-              <strong>{card.label}</strong>
-              <small>{card.copy}</small>
-            </span>
-            <i aria-hidden="true">→</i>
-          </Link>
-        ))}
-      </nav>
 
-      <div className="home-lower-grid">
-        <section className="home-news">
-          <div className="home-section-head">
-            <h2>Relatórios recentes</h2>
-            <Link to="/relatorios">Ver todos</Link>
+      {/* FAIXAS SECUNDÁRIAS COM MOBILE FIRST REAL (recolhíveis em telas pequenas, abertas no desktop) */}
+      <MobileDisclosure
+        title="Qualidade do ar e situação do monitoramento (INEA + UFF)"
+        summaryHint="3 estações históricas INEA e 3 estações universitárias UFF em validação"
+        defaultOpenDesktop
+      >
+        <div className="space-y-4">
+          <div className="flex flex-wrap items-end justify-between gap-3">
+            <p className="text-sm text-slate-700">
+              O SEMEAR mantém separadas as séries históricas oficiais do <GlossaryTerm term="INEA" /> e a disponibilidade operacional da rede UFF/Aurassure.
+            </p>
+            <Link to={buildContextualLink("/ambiente")} className="atlas-btn-secondary">
+              Abrir central ambiental →
+            </Link>
           </div>
-          {(loading ? Array.from({ length: 3 }, () => null) : news).map((item, index) => {
-            if (!item) {
-              return <div key={index} className="home-news-skeleton" role="status" aria-label="Carregando novidade" />;
-            }
-            return (
-              <Link key={item.key} to={item.to} className="home-news-row">
-                <span className={index === 1 ? "green" : ""}><Icon name={index === 1 ? "archive" : "file"} /></span>
-                <small>{item.date}</small>
-                <strong><em>{item.type}</em>{item.title}</strong>
-                <i aria-hidden="true">→</i>
+
+          <div className="grid gap-4 lg:grid-cols-12">
+            <div className="space-y-3 rounded-xl border border-slate-200 bg-slate-50 p-4 lg:col-span-6">
+              <h3 className="text-base font-black text-slate-900">
+                Estações oficiais do INEA (2020–2026)
+              </h3>
+              <p className="text-xs text-slate-700">
+                Médias anuais, excedências OMS (<GlossaryTerm term="PM10" /> e <GlossaryTerm term="PM2.5" />) e cobertura horária real.
+              </p>
+              <div className="grid gap-2 sm:grid-cols-3">
+                {INEA_STATIONS.map((st) => (
+                  <Link
+                    key={st.id}
+                    to={`/ambiente?estacao=${st.id}&bairro=${encodeURIComponent(st.neighborhood)}&tema=ar`}
+                    className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs font-bold text-slate-900 no-underline hover:border-brand-primary hover:bg-blue-50"
+                  >
+                    <span className="block text-brand-primary">{st.name}</span>
+                    <span className="mt-0.5 block font-normal text-slate-700">Mapa e série →</span>
+                  </Link>
+                ))}
+              </div>
+            </div>
+
+            <div className="space-y-3 rounded-xl border border-slate-200 bg-slate-50 p-4 lg:col-span-6">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <h3 className="text-base font-black text-slate-900">
+                  Rede UFF/Aurassure (coleta operacional)
+                </h3>
+                <Link to="/ambiente?aba=uff" className="text-xs font-bold text-brand-primary underline">
+                  Ver operação →
+                </Link>
+              </div>
+              <ul className="grid gap-2 sm:grid-cols-3" aria-label="Status operacional das estações UFF">
+                {UFF_STATIONS.map((st) => {
+                  const status = stations.find((s) => s.station_id === st.id);
+                  const label = !mounted || stationsLoading
+                    ? "Consultando…"
+                    : status
+                      ? stationCollectionLabel(status, Date.now(), Boolean(savedAt))
+                      : "Indisponível";
+                  return (
+                    <li key={st.id} className="rounded-lg border border-slate-200 bg-white p-2.5 text-xs">
+                      <strong className="block text-slate-900">{st.name} · {st.neighborhood}</strong>
+                      <span className="text-slate-800">{label}</span>
+                      {mounted && status?.last_measured_at && (
+                        <span className="mt-0.5 block text-slate-700">
+                          {formatAurassureLocalTime(status.last_measured_at)}
+                        </span>
+                      )}
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
+          </div>
+        </div>
+      </MobileDisclosure>
+
+      <MobileDisclosure
+        title="Estudos abertos, narrativas interativas e participação popular"
+        summaryHint="5 estudos reproduzíveis (ar, asma/SIH-SUS, saneamento, CNES) e relatos de bairro"
+        defaultOpenDesktop
+      >
+        <div className="space-y-5">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <h3 className="text-base font-black text-slate-900">Estudos abertos e narrativa interativa</h3>
+            <div className="flex flex-wrap gap-2">
+              <Link to="/atlas?modo=aprender" className="atlas-btn-secondary text-xs">
+                Narrativa interativa →
               </Link>
-            );
-          })}
-          {!loading && news.length === 0 && (
-            <p className="home-empty">Nenhum relatório publicado no momento.</p>
-          )}
-        </section>
-      </div>
-
-      {events.length > 0 ? (
-        <section className="home-agenda-strip">
-          <div>
-            <h2>Agenda</h2>
-            <p>Próximas atividades do projeto</p>
+              <Link to="/conhecimento" className="atlas-btn-secondary text-xs">
+                Todos os estudos →
+              </Link>
+            </div>
           </div>
-          {events.map((event) => (
-            <Link key={event.id} to="/agenda">
-              <strong>{event.title}</strong>
-              <small><time dateTime={event.start_at}>{formatDate(event.start_at)}</time></small>
-            </Link>
-          ))}
-        </section>
-      ) : null}
 
-      {pastEvents.length > 0 ? (
-        <section className="home-agenda-strip home-agenda-strip-past" aria-labelledby="home-past-events-title">
-          <div>
-            <h2 id="home-past-events-title">Atividades realizadas</h2>
-            <p>Registros recentes do projeto no território</p>
+          <div className="grid gap-3 md:grid-cols-2">
+            {STUDY_CATALOG.slice(0, 4).map((study) => (
+              <Link
+                key={study.slug}
+                to={buildContextualLink(`/conhecimento/${study.slug}`)}
+                className="block rounded-xl border border-slate-200 bg-slate-50 p-4 text-slate-900 no-underline hover:border-brand-primary"
+              >
+                <span className="text-xs font-bold text-brand-primary">{study.theme}</span>
+                <strong className="mt-1 block text-sm font-black text-slate-900">{study.question}</strong>
+                <p className="mt-1 text-xs leading-relaxed text-slate-700">{study.shortSynthesis}</p>
+              </Link>
+            ))}
           </div>
-          {pastEvents.map((event) => (
-            <Link key={event.id} to="/agenda">
-              <strong>{event.title}</strong>
-              <small>Realizada em <time dateTime={event.start_at}>{formatDate(event.start_at)}</time></small>
-            </Link>
-          ))}
-        </section>
-      ) : null}
 
-      <span className="home-seed home-seed-a" aria-hidden="true" />
-      <span className="home-seed home-seed-b" aria-hidden="true" />
+          <div className="grid gap-4 border-t border-slate-200 pt-4 md:grid-cols-12">
+            <div className="space-y-2 md:col-span-6">
+              <h3 className="text-base font-black text-slate-900">Participação popular e saúde coletiva</h3>
+              <p className="text-xs text-slate-700">
+                Envie relatos ambientais de poeira, fumaça ou saneamento ou consulte as internações SUS (2020–2026).
+              </p>
+              <div className="flex flex-wrap gap-2">
+                <Link to="/participacao" className="atlas-btn-primary text-xs">
+                  Registrar relato ou participar
+                </Link>
+                <Link to="/saude" className="atlas-btn-secondary text-xs">
+                  Ver internações e rede SUS
+                </Link>
+              </div>
+            </div>
+
+            <div className="space-y-2 rounded-xl border border-slate-200 bg-slate-50 p-4 md:col-span-6">
+              <strong className="block text-xs font-black text-slate-900">Agenda pública e documentos</strong>
+              {mounted && (events.length > 0 || reports.length > 0) ? (
+                <div className="grid gap-3 sm:grid-cols-2 text-xs">
+                  {events.length > 0 && (
+                    <ul className="space-y-1">
+                      {events.map((ev) => (
+                        <li key={ev.id}>
+                          <Link to="/agenda" className="font-semibold text-brand-primary underline">
+                            {formatDate(ev.start_at)} — {ev.title}
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                  {reports.length > 0 && (
+                    <ul className="space-y-1">
+                      {reports.map((rep) => (
+                        <li key={rep.id}>
+                          <Link to={`/relatorios/${rep.slug}`} className="font-semibold text-brand-primary underline">
+                            {rep.title}
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </div>
+              ) : (
+                <p className="text-xs text-slate-700">
+                  Consulte as <Link to="/agenda" className="font-bold text-brand-primary underline">atividades da agenda pública</Link> ou explore os{" "}
+                  <Link to="/relatorios" className="font-bold text-brand-primary underline">relatórios e boletins publicados</Link>.
+                </p>
+              )}
+            </div>
+          </div>
+        </div>
+      </MobileDisclosure>
     </PortalPageShell>
   );
 }
-

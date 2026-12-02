@@ -7,7 +7,7 @@ interface RadarMicroguideProps {
 export function RadarMicroguide({ whatYouSee, howToRead, whyItMatters }: RadarMicroguideProps) {
   return (
     <div className="space-y-4 rounded-2xl border border-slate-200/60 bg-slate-50/60 p-5 shadow-xs">
-      <div className="flex items-center gap-2 border-b border-slate-150 pb-2.5">
+      <div className="flex items-center gap-2 border-b border-slate-200 pb-2.5">
         <span className="text-sm">🧭</span>
         <h3 className="text-xs font-extrabold uppercase tracking-wider text-[#0e2c45]">
           Microguia de Leitura e Interpretação

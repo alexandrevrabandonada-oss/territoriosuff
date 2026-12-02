@@ -170,26 +170,6 @@
       "public_url": "https://www.semearsf.org/data/air/particulate-timeline-2020-2026.csv"
     },
     {
-      "filename": "weather/weather-vr-2013-2026.csv",
-      "title": "Dataset Meteorológico Horário Completo (2013-2026)",
-      "description": "Dados horários consolidados de temperatura, umidade, vento (velocidade e direção real da estação Retiro), pressão, chuva e radiação solar.",
-      "rows_count": 117576,
-      "updated_at": "2026-06-17T00:55:23.067Z",
-      "source_system": "INMET_A609_AND_INEA_WEBLAKES",
-      "methodological_label": "Camada meteorológica experimental para Volta Redonda. Ventos reais; outras variáveis simuladas por médias locais.",
-      "public_url": "https://www.semearsf.org/data/air/weather/weather-vr-2013-2026.csv"
-    },
-    {
-      "filename": "weather/weather-dictionary.csv",
-      "title": "Dicionário de Dados Meteorológicos",
-      "description": "Metadados descrevendo os campos das planilhas meteorológicas exportadas pelo Observatório.",
-      "rows_count": 12,
-      "updated_at": "2026-06-17T00:55:23.067Z",
-      "source_system": "SEMEAR (Metadados)",
-      "methodological_label": "Metadados descritivos da camada meteorológica experimental.",
-      "public_url": "https://www.semearsf.org/data/air/weather/weather-dictionary.csv"
-    },
-    {
       "filename": "pm10-timeline-2013-2026.csv",
       "title": "Linha do Tempo de PM10 (2013-2026)",
       "description": "Médias, coberturas e contagem anual de excedências OMS/CONAMA para PM10 (2013-2026, com 2026 parcial).",

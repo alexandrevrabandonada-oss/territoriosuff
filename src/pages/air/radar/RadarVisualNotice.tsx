@@ -33,7 +33,7 @@ export function RadarVisualNotice({
         ? "bg-amber-500 text-white"
         : type === "quarantine"
           ? "bg-indigo-600 text-white"
-          : "bg-emerald-600 text-white";
+          : "bg-emerald-800 text-white";
   const accentClasses =
     type === "error"
       ? "border-red-200/80 text-red-700"

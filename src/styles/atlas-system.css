@@ -1,0 +1,228 @@
+/* SEMEAR — Atlas Científico Contemporâneo (Camada Editorial & Espacial Unificada)
+ * Referências de legibilidade: superfícies limpas (#FAFBFD / #FFFFFF), tinta escura (#0F1E2E),
+ * hierarquia editorial clara, visualizações protagonistas, foco visível e contraste AA/AAA.
+ */
+
+:root {
+  --atlas-canvas: #fafbfd;
+  --atlas-surface: #ffffff;
+  --atlas-subtle: #f2f5f9;
+  --atlas-ink: #0f1e2e;
+  --atlas-ink-secondary: #334155;
+  --atlas-border: #d4dce6;
+  --atlas-border-strong: #94a3b8;
+  --atlas-blue: #00529b;
+  --atlas-blue-dark: #00396e;
+  --atlas-blue-soft: #eaf2fa;
+  --atlas-green: #0e6b47;
+  --atlas-green-soft: #ecf8f2;
+  --atlas-amber: #9a5b00;
+  --atlas-amber-soft: #fff6e8;
+  --atlas-red: #b42318;
+  --atlas-red-soft: #fef2f2;
+  --atlas-header-offset: 5.5rem;
+}
+
+html {
+  background-color: var(--atlas-canvas);
+  color: var(--atlas-ink);
+  scroll-padding-top: var(--atlas-header-offset);
+}
+
+body {
+  background-color: var(--atlas-canvas);
+  color: var(--atlas-ink);
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.portal-shell {
+  background-color: var(--atlas-canvas) !important;
+  color: var(--atlas-ink);
+}
+
+.portal-stage::before {
+  display: none !important;
+}
+
+.accessibility-preferences {
+  max-width: 80rem;
+  margin: 0 auto !important;
+  padding: 0.25rem 1rem 0 !important;
+  font-size: 0.875rem;
+  color: var(--atlas-ink-secondary) !important;
+}
+
+.accessibility-preferences summary {
+  padding-block: 0.25rem !important;
+  min-height: 2.25rem !important;
+  font-size: 0.8125rem;
+}
+
+[id],
+h1,
+h2,
+h3,
+h4,
+section,
+article,
+main,
+a,
+button,
+input,
+select,
+textarea,
+summary,
+[tabindex]:not([tabindex="-1"]) {
+  scroll-margin-top: var(--atlas-header-offset);
+}
+
+/* Cabeçalho fixo limpo e sem sobreposições em 320px..1440px */
+.site-topbar {
+  background-color: rgba(255, 255, 255, 0.97) !important;
+  border-bottom: 1px solid var(--atlas-border) !important;
+  box-shadow: 0 1px 2px rgba(15, 30, 46, 0.04) !important;
+}
+
+.site-nav a.is-active {
+  background-color: var(--atlas-blue) !important;
+  color: #ffffff !important;
+}
+
+/* Superfícies editoriais enxutas (menos sombras e molduras pesadas) */
+.semear-card,
+.atlas-panel {
+  background-color: var(--atlas-surface);
+  border: 1px solid var(--atlas-border);
+  border-radius: 0.625rem;
+  box-shadow: 0 1px 2px rgba(15, 30, 46, 0.03);
+  min-width: 0;
+}
+
+.portal-shell a.atlas-panel,
+.portal-shell a.atlas-panel *,
+.portal-shell a.no-underline,
+.portal-shell a.no-underline p,
+.portal-shell a.no-underline span,
+.portal-shell a.atlas-btn-primary,
+.portal-shell a.atlas-btn-secondary {
+  text-decoration: none !important;
+}
+
+.portal-shell a.atlas-panel:hover h3,
+.portal-shell a.no-underline:hover h3 {
+  text-decoration: underline !important;
+}
+
+.atlas-band {
+  padding-top: 2rem;
+  padding-bottom: 2rem;
+  border-top: 1px solid var(--atlas-border);
+}
+
+.atlas-section-title {
+  font-size: clamp(1.35rem, 1.15rem + 0.7vw, 1.75rem);
+  font-weight: 800;
+  line-height: 1.22;
+  letter-spacing: -0.02em;
+  color: var(--atlas-ink);
+}
+
+.atlas-hero-title {
+  font-size: clamp(1.75rem, 1.4rem + 1.25vw, 2.5rem);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  color: var(--atlas-ink);
+}
+
+/* Legibilidade garantida em textos secundários (contraste > 7:1 no branco) */
+.atlas-muted {
+  color: var(--atlas-ink-secondary);
+  font-size: 0.9375rem;
+}
+
+/* Faixa compacta de contexto ativo compartilhado */
+.atlas-context-bar {
+  background-color: var(--atlas-blue-soft);
+  border: 1px solid #bfdbfe;
+  border-radius: 0.5rem;
+  color: var(--atlas-ink);
+}
+
+/* Botões e links de ação acessíveis (>= 44px touch target no mobile) */
+.atlas-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  padding: 0.625rem 1.125rem;
+  border-radius: 0.5rem;
+  border: 1px solid var(--atlas-blue);
+  background-color: var(--atlas-blue);
+  color: #ffffff;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.atlas-btn-primary:hover {
+  background-color: var(--atlas-blue-dark);
+  border-color: var(--atlas-blue-dark);
+  color: #ffffff;
+}
+
+.atlas-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  padding: 0.625rem 1rem;
+  border-radius: 0.5rem;
+  border: 1px solid var(--atlas-border-strong);
+  background-color: var(--atlas-surface);
+  color: var(--atlas-ink);
+  font-size: 0.875rem;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.atlas-btn-secondary:hover {
+  background-color: var(--atlas-subtle);
+  border-color: var(--atlas-blue);
+  color: var(--atlas-blue-dark);
+}
+
+/* Foco visível inequívoco WCAG 2.2 AA */
+:where(a, button, input, select, textarea, summary, [role="tab"], [tabindex]:not([tabindex="-1"])):focus-visible {
+  outline: 3px solid var(--atlas-blue);
+  outline-offset: 2px;
+}
+
+/* Identidade discreta de build no rodapé */
+.site-footer-pwa span,
+.site-footer-build code {
+  white-space: nowrap;
+}
+
+.site-footer-build {
+  font-size: 0.75rem;
+  line-height: 1.4;
+  color: rgba(255, 255, 255, 0.82);
+}
+
+/* Modo de alto contraste explícito do usuário */
+html[data-high-contrast="true"] {
+  --atlas-border: #0f1e2e;
+  --atlas-border-strong: #0f1e2e;
+  --atlas-ink-secondary: #0f1e2e;
+}
+
+html[data-high-contrast="true"] .semear-card,
+html[data-high-contrast="true"] .atlas-panel {
+  border-width: 2px;
+}

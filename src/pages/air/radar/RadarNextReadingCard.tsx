@@ -37,7 +37,7 @@ export function RadarNextReadingCard({
     >
       <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
         <div className="max-w-3xl space-y-2">
-          <div className={`text-[10px] font-black uppercase tracking-[0.2em] ${dark ? "text-emerald-200/80" : "text-slate-400"}`}>{eyebrow}</div>
+          <div className={`text-[10px] font-black uppercase tracking-[0.2em] ${dark ? "text-emerald-200/90" : "text-slate-700"}`}>{eyebrow}</div>
           <h3 className="text-xl font-black tracking-tight">{title}</h3>
           <p className={`text-sm font-semibold leading-relaxed ${dark ? "text-slate-300" : "text-slate-600"}`}>{description}</p>
         </div>

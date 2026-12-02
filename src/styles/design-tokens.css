@@ -1,0 +1,289 @@
+/* SEMEAR 4.2 — Design System "Atlas Científico Contemporâneo"
+ * Superfície neutra, bordas estruturais nítidas, tipografia tabular,
+ * identidade temática contida, foco protegido (WCAG 2.2 AA) e alta legibilidade.
+ */
+
+:root {
+  /* Institutional & Thematic Palette */
+  --semear-uff-blue: #005daa;
+  --semear-uff-blue-dark: #003e74;
+  --semear-accent-ambiente: #0369a1;
+  --semear-accent-territorios: #15803d;
+  --semear-accent-saude: #0f766e;
+  --semear-accent-conhecimento: #1d4ed8;
+  --semear-accent-participacao: #9a3412;
+
+  --semear-teal: #0f766e;
+  --semear-teal-soft: #f0fdfa;
+  --semear-leaf: #15803d;
+  --semear-leaf-soft: #f0fdf4;
+  --semear-amber: #9a3412;
+  --semear-amber-soft: #fff7ed;
+  --semear-rose: #9f1239;
+  --semear-rose-soft: #fff1f2;
+
+  /* Neutral Atlas Surfaces & Text (WCAG AA/AAA contrast) */
+  --semear-bg: #f6f8fa;
+  --semear-ink-strong: #0f172a;
+  --semear-ink-body: #1e293b;
+  --semear-ink-muted: #475569;
+  --semear-surface: #ffffff;
+  --semear-surface-subtle: #f8fafc;
+  --semear-border: #cbd5e1;
+  --semear-border-strong: #94a3b8;
+  --semear-border-soft: #cbd5e1;
+
+  /* Architectural Geometry & Rhythm */
+  --semear-header-offset: 5.5rem;
+  --semear-radius-card: 0.625rem;
+  --semear-radius-control: 0.5rem;
+  --semear-radius-pill: 9999px;
+  --semear-shadow-soft: 0 1px 2px rgba(15, 23, 42, 0.05);
+  --semear-shadow-hover: 0 4px 12px rgba(15, 23, 42, 0.08);
+}
+
+/* WCAG 2.4.11 Focus Not Obscured */
+[id],
+h1,
+h2,
+h3,
+h4,
+section,
+article,
+main,
+a,
+button,
+input,
+select,
+textarea,
+summary,
+[tabindex]:not([tabindex="-1"]) {
+  scroll-margin-top: var(--semear-header-offset);
+}
+
+/* Tabular numbers for scientific comparability */
+.semear-num {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Primary & Secondary Button Aliases (ensure solid contrast above Tailwind preflight) */
+.ui-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  min-height: 2.75rem;
+  padding: 0.5rem 1.15rem;
+  border-radius: var(--semear-radius-control);
+  border: 1px solid var(--semear-uff-blue);
+  background-color: var(--semear-uff-blue);
+  color: #ffffff;
+  font-size: 0.875rem;
+  font-weight: 700;
+  line-height: 1.1;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 140ms ease, border-color 140ms ease;
+}
+
+.ui-btn:hover {
+  background-color: var(--semear-uff-blue-dark);
+  border-color: var(--semear-uff-blue-dark);
+  color: #ffffff;
+}
+
+.ui-btn:focus-visible {
+  outline: 2px solid var(--semear-uff-blue-dark);
+  outline-offset: 2px;
+}
+
+/* Semantic badges (never rely on color alone: always pair with explicit text label) */
+.semear-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  border-radius: var(--semear-radius-control);
+  border: 1px solid var(--semear-border);
+  padding: 0.2rem 0.625rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.semear-badge-ok {
+  background-color: var(--semear-leaf-soft);
+  border-color: #86efac;
+  color: #14532d;
+}
+
+.semear-badge-info {
+  background-color: #eff6ff;
+  border-color: #93c5fd;
+  color: #1e3a8a;
+}
+
+.semear-badge-warn {
+  background-color: var(--semear-amber-soft);
+  border-color: #fdba74;
+  color: #7c2d12;
+}
+
+.semear-badge-neutral {
+  background-color: var(--semear-surface-subtle);
+  border-color: var(--semear-border);
+  color: var(--semear-ink-body);
+}
+
+/* Atlas Surfaces & Thematic Top-Border Discipline */
+.semear-card,
+.atlas-panel {
+  background: var(--semear-surface);
+  border: 1px solid var(--semear-border);
+  border-radius: var(--semear-radius-card);
+  box-shadow: var(--semear-shadow-soft);
+}
+
+.semear-card-interactive {
+  transition: border-color 150ms ease, box-shadow 150ms ease, background-color 150ms ease;
+}
+
+.semear-card-interactive:hover {
+  border-color: var(--semear-uff-blue);
+  box-shadow: var(--semear-shadow-hover);
+}
+
+.atlas-accent-ambiente {
+  border-top: 3px solid var(--semear-accent-ambiente);
+}
+
+.atlas-accent-territorios {
+  border-top: 3px solid var(--semear-accent-territorios);
+}
+
+.atlas-accent-saude {
+  border-top: 3px solid var(--semear-accent-saude);
+}
+
+.atlas-accent-conhecimento {
+  border-top: 3px solid var(--semear-accent-conhecimento);
+}
+
+.atlas-accent-participacao {
+  border-top: 3px solid var(--semear-accent-participacao);
+}
+
+.atlas-kpi {
+  background: var(--semear-surface);
+  border: 1px solid var(--semear-border);
+  border-radius: var(--semear-radius-card);
+  padding: 0.875rem 1rem;
+}
+
+/* Exploratory Tab Bar */
+.atlas-tablist {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+  border-bottom: 1px solid var(--semear-border);
+  padding-bottom: 0.625rem;
+}
+
+.atlas-tab {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0.5rem 0.875rem;
+  border-radius: var(--semear-radius-control);
+  border: 1px solid var(--semear-border);
+  background: var(--semear-surface);
+  color: var(--semear-ink-body);
+  font-size: 0.875rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+}
+
+.atlas-tab:hover {
+  background: var(--semear-surface-subtle);
+  border-color: var(--semear-uff-blue);
+  color: var(--semear-uff-blue-dark);
+}
+
+.atlas-tab-active {
+  background: var(--semear-uff-blue);
+  border-color: var(--semear-uff-blue);
+  color: #ffffff;
+}
+
+.atlas-tab-active:hover {
+  background: var(--semear-uff-blue-dark);
+  border-color: var(--semear-uff-blue-dark);
+  color: #ffffff;
+}
+
+/* Inline utility & action links */
+.site-utility-link,
+.atlas-action-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  padding: 0.375rem 0.75rem;
+  border-radius: var(--semear-radius-control);
+  border: 1px solid var(--semear-border);
+  background: var(--semear-surface);
+  color: var(--semear-ink-body);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+}
+
+.site-utility-link:hover,
+.atlas-action-link:hover {
+  background: #eff6ff;
+  border-color: var(--semear-uff-blue);
+  color: var(--semear-uff-blue-dark);
+}
+
+.atlas-chip {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.25rem;
+  padding: 0.25rem 0.75rem;
+  border-radius: var(--semear-radius-pill);
+  border: 1px solid var(--semear-border);
+  background: var(--semear-surface);
+  color: var(--semear-ink-body);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.atlas-chip:hover {
+  border-color: var(--semear-uff-blue);
+  background: #eff6ff;
+  color: var(--semear-uff-blue-dark);
+}
+
+@media (prefers-contrast: more) {
+  .semear-card,
+  .atlas-panel,
+  .atlas-kpi,
+  .atlas-tab {
+    border-color: #0f172a;
+    box-shadow: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .semear-card-interactive,
+  .atlas-tab,
+  .site-utility-link,
+  .atlas-action-link,
+  .atlas-chip {
+    transition: none;
+  }
+}

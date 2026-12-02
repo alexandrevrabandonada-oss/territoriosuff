@@ -17,6 +17,14 @@ import type {
 } from "./RadarTypes";
 import { RADAR_TIME_TABS } from "./RadarTypes";
 import { RadarMicroguide } from "./RadarMicroguide";
+import { WeatherModels } from "../../../components/air/WeatherModels";
+import { InstrumentalRainfall } from "../../../components/air/InstrumentalRainfall";
+
+const EnvironmentalExploratoryPanel = lazy(() =>
+  import("../../../components/air/EnvironmentalExploratoryPanel").then((m) => ({
+    default: m.EnvironmentalExploratoryPanel,
+  }))
+);
 import { RadarModeFooter } from "./RadarModeFooter";
 import { RadarNextReadingCard } from "./RadarNextReadingCard";
 import { RadarVisualNotice } from "./RadarVisualNotice";
@@ -133,6 +141,8 @@ export function RadarTimeMode({
 
   const nextReading = nextReadingByTab[comparisonTab];
 
+  const observedChartValues = chartPoints.flatMap(({ value }) => value === null ? [] : [value]);
+
   return (
     <div className="animate-fade-in space-y-8 pt-4">
       <div className="space-y-2 border-b border-slate-200 pb-5">
@@ -248,6 +258,7 @@ export function RadarTimeMode({
                     </div>
                     <div>
                       <select
+                        aria-label="Estação da série de IQAr"
                         value={selectedStationChart}
                         onChange={(e) => setSelectedStationChart(e.target.value)}
                         className="cursor-pointer rounded-xl border border-slate-200 bg-white p-2 text-xs font-bold text-slate-700 outline-none focus:border-brand-primary"
@@ -272,6 +283,17 @@ export function RadarTimeMode({
                   <Suspense fallback={<RadarPanelLoadingFallback />}>
                     <AqiChart data={chartPoints} />
                   </Suspense>
+                  <details className="rounded-xl border border-slate-400 p-3 text-sm">
+                    <summary className="cursor-pointer font-semibold">Ler resumo do gráfico de IQA</summary>
+                    {chartPoints.length > 0 ? (
+                      <dl className="mt-2 space-y-2">
+                        <div><dt>Intervalos exibidos</dt><dd>{chartPoints.length.toLocaleString("pt-BR")}</dd></div>
+                        <div><dt>Valores indisponíveis</dt><dd>{(chartPoints.length - observedChartValues.length).toLocaleString("pt-BR")}</dd></div>
+                        <div><dt>Mínimo do recorte</dt><dd>{observedChartValues.length ? Math.min(...observedChartValues).toLocaleString("pt-BR") : "Indisponível"}</dd></div>
+                        <div><dt>Máximo do recorte</dt><dd>{observedChartValues.length ? Math.max(...observedChartValues).toLocaleString("pt-BR") : "Indisponível"}</dd></div>
+                      </dl>
+                    ) : <p>Sem valores disponíveis neste recorte.</p>}
+                  </details>
                   {timeseriesMeta?.truncated && (
                     <RadarVisualNotice
                       type="warning"
@@ -491,8 +513,13 @@ export function RadarTimeMode({
         onNavigate={onNavigate}
       />
 
+      <WeatherModels />
+      <InstrumentalRainfall />
+      <Suspense fallback={<RadarPanelLoadingFallback />}>
+        <EnvironmentalExploratoryPanel context="radar" />
+      </Suspense>
       <RadarModeFooter
-        nextStep="Próximo passo recomendado: Analise o cruzamento de vulnerabilidade territorial e exposição social."
+        nextStep="Próximo passo recomendado: Consulte a população e os domicílios no Atlas territorial."
         primaryLabel="Ver Exposição Territorial →"
         onPrimary={() => onNavigate("TERRITORY")}
         onTop={onTop}

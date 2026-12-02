@@ -1,4 +1,8 @@
 {
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "git": {
+    "deploymentEnabled": false
+  },
   "headers": [
     {
       "source": "/(.*)",
@@ -112,6 +116,30 @@
     {
       "source": "/s/dados/:code",
       "destination": "/api/share-router?endpoint=dados&station_code=:code"
+    },
+    {
+      "source": "/atlas",
+      "destination": "/_seo/atlas.html"
+    },
+    {
+      "source": "/ambiente",
+      "destination": "/_seo/ambiente.html"
+    },
+    {
+      "source": "/territorios",
+      "destination": "/_seo/territorios.html"
+    },
+    {
+      "source": "/saude",
+      "destination": "/_seo/saude.html"
+    },
+    {
+      "source": "/conhecimento",
+      "destination": "/_seo/conhecimento.html"
+    },
+    {
+      "source": "/participacao",
+      "destination": "/_seo/participacao.html"
     },
     {
       "source": "/alertas",

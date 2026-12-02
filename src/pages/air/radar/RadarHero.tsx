@@ -1,4 +1,4 @@
-import { IconShell, SurfaceCard } from "../../../components/BrandSystem";
+import { IconShell } from "../../../components/BrandSystem";
 import { ATTENTION_EPISODES } from "../../../data/air/attention-episodes-2020-2026";
 import { PARTICULATE_TIMELINE } from "../../../data/air/particulate-timeline-2020-2026";
 import { AIR_PUBLIC_DOWNLOADS } from "../../../data/air/public-downloads";
@@ -77,12 +77,15 @@ export function RadarHero({ onNavigate, summary, activeStations }: RadarHeroProp
   const strongCoverageLabel = `${historicalAudit.highCoverageRows}/${historicalAudit.totalRows}`;
 
   return (
-    <SurfaceCard className="relative overflow-hidden rounded-[2.75rem] border border-[#10344f] bg-[radial-gradient(circle_at_top_left,rgba(16,185,129,0.22),transparent_28%),radial-gradient(circle_at_88%_16%,rgba(245,158,11,0.18),transparent_22%),linear-gradient(135deg,#041521_0%,#082031_22%,#0c2f46_58%,#041521_100%)] p-0 shadow-[0_28px_80px_-24px_rgba(4,21,33,0.72)]">
+    <section
+      style={{ backgroundColor: "#041521" }}
+      className="relative flex flex-col overflow-hidden rounded-[2.75rem] border border-[#10344f] bg-[radial-gradient(circle_at_top_left,rgba(16,185,129,0.22),transparent_28%),radial-gradient(circle_at_88%_16%,rgba(245,158,11,0.18),transparent_22%),linear-gradient(135deg,#041521_0%,#082031_22%,#0c2f46_58%,#041521_100%)] p-0 shadow-[0_28px_80px_-24px_rgba(4,21,33,0.72)]"
+    >
       <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,#ffffff08_1px,transparent_1px),linear-gradient(to_bottom,#ffffff07_1px,transparent_1px)] bg-[size:22px_22px]" />
       <div className="pointer-events-none absolute inset-y-0 right-0 w-[36%] bg-[radial-gradient(circle_at_center,rgba(16,185,129,0.22),transparent_70%)] blur-2xl" />
 
       <div className="relative z-10 flex flex-col justify-between gap-5 p-5 md:p-6 lg:flex-row lg:items-stretch lg:p-8">
-        <div className="relative flex max-w-3xl flex-1 flex-col justify-between gap-6 rounded-[2.15rem] border border-white/12 bg-[linear-gradient(180deg,rgba(255,255,255,0.08),rgba(255,255,255,0.03))] p-5 text-white backdrop-blur-xl md:p-7">
+        <div className="relative flex max-w-3xl flex-1 flex-col justify-between gap-6 rounded-[2.15rem] border border-white/15 bg-[#082031]/90 p-5 text-white backdrop-blur-xl md:p-7">
           <div className="inline-flex w-fit items-center gap-2 rounded-full border border-[#f59e0b]/35 bg-[#f59e0b]/12 px-3.5 py-1.5 text-[10px] font-black uppercase tracking-[0.18em] text-[#fbbf24] shadow-[0_10px_30px_-18px_rgba(245,158,11,0.8)]">
             <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[#f59e0b]" />
             {RADAR_PUBLIC_EXPERIMENTAL_TAG}
@@ -208,7 +211,7 @@ export function RadarHero({ onNavigate, summary, activeStations }: RadarHeroProp
               </div>
               <div className="rounded-2xl border border-white/8 bg-white/[0.04] p-4">
                 <span className="block text-xl font-black text-white">{freshnessLabel}</span>
-                <span className="mt-1 block text-[10px] font-bold uppercase tracking-wider text-slate-400">status auditado</span>
+                <span className="mt-1 block text-[10px] font-bold uppercase tracking-wider text-slate-300">status auditado</span>
               </div>
             </div>
           </div>
@@ -233,6 +236,6 @@ export function RadarHero({ onNavigate, summary, activeStations }: RadarHeroProp
           </div>
         </div>
       </div>
-    </SurfaceCard>
+    </section>
   );
 }

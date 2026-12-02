@@ -45,15 +45,21 @@ test.describe("Hydratable production prerender @smoke", () => {
         }
       });
 
+      const rawHtml = await (await page.request.get(route)).text();
+      expect(rawHtml).toContain('data-deferred-stylesheet="true"');
+
       await page.goto(route);
       await expect(page.locator("#root")).toHaveAttribute("data-prerendered", "true");
       await expect(page.locator("main")).toBeVisible();
       await expect(page.locator("h1")).toBeVisible();
-      await expect(page.locator('link[data-deferred-stylesheet="true"]')).toHaveCount(1);
 
-      await page.mouse.move(10, 10);
+      // Deferred stylesheet activates automatically without requiring a keypress, while keyboard navigation remains intact.
       await expect(page.locator('link[data-deferred-stylesheet="true"]')).toHaveCount(0);
+      await page.keyboard.press("Tab");
       await expect(page.locator("#root")).toHaveAttribute("data-hydrated", "true", { timeout: 10_000 });
+      await expect.poll(() => page.evaluate(() => Array.from(document.styleSheets).some((sheet) => {
+        try { return Boolean(sheet.href?.includes('/assets/') && sheet.cssRules.length); } catch { return false; }
+      }))).toBe(true);
       await page.waitForTimeout(250);
       expect(hydrationErrors).toEqual([]);
     });

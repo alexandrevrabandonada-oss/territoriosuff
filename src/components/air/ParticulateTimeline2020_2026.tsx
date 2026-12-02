@@ -3,11 +3,9 @@ import { SurfaceCard } from '../BrandSystem';
 import {
   RADAR_EXPERIMENTAL_COMPARISON_NOTE,
   RADAR_EXPERIMENTAL_OMS_CONAMA_LABEL,
-  RADAR_EXPERIMENTAL_WEBLAKES_SEAL,
   RADAR_LOW_COVERAGE_WARNING,
   RADAR_NO_DATA_NOT_CLEAN_AIR
 } from '../../data/air/radar-copy';
-import { useRadarReleaseMetadata } from '../../data/air/useRadarReleaseMetadata';
 import { RadarEvidenceStateBlock } from '../../pages/air/radar/RadarEvidenceStateBlock';
 import { loadIneaSummaryYear, type SummaryPayload } from '../../lib/inea/summaryLoader';
 
@@ -24,18 +22,50 @@ const POLLUTANTS_INFO = {
   "3": { name: "CO", unit: "ppm" }
 };
 
-export function ParticulateTimeline2020_2026() {
-  const releaseMetadata = useRadarReleaseMetadata();
-  const [selectedYear, setSelectedYear] = useState<string>("2025");
-  const [selectedPollutant, setSelectedPollutant] = useState<string>("18"); // 18 = PM10, 20 = PM2.5, 23 = SO2, 3 = CO
-  const [selectedStation, setSelectedStation] = useState<string>("69"); // Highlighted station
+export interface ParticulateTimelineProps {
+  stationId?: string;
+  onStationChange?: (stationId: string) => void;
+  year?: string;
+  onYearChange?: (year: string) => void;
+  pollutantId?: string;
+  onPollutantChange?: (pollutantId: string) => void;
+  hideHeaderControls?: boolean;
+}
+
+export function ParticulateTimeline2020_2026({
+  stationId: controlledStation,
+  onStationChange,
+  year: controlledYear,
+  onYearChange,
+  pollutantId: controlledPollutant,
+  onPollutantChange,
+  hideHeaderControls = false
+}: ParticulateTimelineProps = {}) {
+  const [internalYear, setInternalYear] = useState<string>("2025");
+  const [internalPollutant, setInternalPollutant] = useState<string>("18"); // 18 = PM10, 20 = PM2.5, 23 = SO2, 3 = CO
+  const [internalStation, setInternalStation] = useState<string>("69"); // Highlighted station
   const [yearSummary, setYearSummary] = useState<SummaryPayload | null>(null);
   const [loadingSummary, setLoadingSummary] = useState(true);
 
+  const selectedYear = controlledYear ?? internalYear;
+  const selectedPollutant = controlledPollutant ?? internalPollutant;
+  const selectedStation = controlledStation ?? internalStation;
+
+  const setSelectedYear = (yr: string) => {
+    setInternalYear(yr);
+    onYearChange?.(yr);
+  };
+
+  const setSelectedStation = (id: string) => {
+    setInternalStation(id);
+    onStationChange?.(id);
+  };
+
   const handleSelectPollutant = (pollutantId: string) => {
-    setSelectedPollutant(pollutantId);
+    setInternalPollutant(pollutantId);
+    onPollutantChange?.(pollutantId);
     if (pollutantId === "20") {
-      const yearNum = parseInt(selectedYear);
+      const yearNum = parseInt(selectedYear, 10);
       if (isNaN(yearNum) || yearNum < 2021) {
         setSelectedYear("2025");
       }
@@ -118,35 +148,27 @@ export function ParticulateTimeline2020_2026() {
       {/* 1. Header & Controls */}
       <div className="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-4 border-b border-slate-100 pb-4">
         <div>
-          <h3 className="text-xl font-bold text-slate-800 flex items-center gap-2">
+          <h3 className="text-xl font-bold text-slate-900 flex items-center gap-2">
             <span className="w-2.5 h-2.5 rounded-full bg-brand-primary"></span>
-            Linha do Tempo Multianual
+            Séries históricas anuais por estação e poluente
           </h3>
-          <p className="text-slate-500 text-xs mt-1">
-            Histórico das estações de Volta Redonda, em {RADAR_EXPERIMENTAL_OMS_CONAMA_LABEL}.
+          <p className="text-slate-700 text-xs mt-1">
+            Comparação anual das estações de Volta Redonda, em {RADAR_EXPERIMENTAL_OMS_CONAMA_LABEL}.
           </p>
-          <div className="mt-2 flex flex-wrap gap-2">
-            <span className="rounded-full border border-slate-200 bg-white px-2.5 py-0.5 text-[9px] font-black uppercase tracking-[0.16em] text-slate-700">
-              ciclo {releaseMetadata.cycleVersion}
-            </span>
-            <span className="rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-0.5 text-[9px] font-black uppercase tracking-[0.16em] text-emerald-700">
-              metodologia {releaseMetadata.methodologyVersion}
-            </span>
-            <span className="rounded-full border border-amber-200 bg-amber-50 px-2.5 py-0.5 text-[9px] font-black uppercase tracking-[0.16em] text-amber-800">
-              evidência parcial
-            </span>
-          </div>
         </div>
 
         {/* Action Controls */}
+        {!hideHeaderControls && (
         <div className="flex flex-wrap gap-2.5">
           {/* Year Buttons */}
-          <div className="bg-slate-100 p-1 rounded-xl flex flex-wrap gap-1 border border-slate-200/40">
+          <div className="bg-slate-100 p-1 rounded-xl flex flex-wrap gap-1 border border-slate-200">
             {availableYears.map((yr) => (
               <button
                 key={yr}
+                type="button"
+                aria-pressed={activeYear === yr}
                 onClick={() => setSelectedYear(yr)}
-                className={`px-2.5 py-1 text-xs font-bold rounded-lg transition-all ${activeYear === yr ? 'bg-white text-slate-800 shadow-sm' : 'text-slate-500 hover:text-slate-800'}`}
+                className={`px-2.5 py-1 text-xs font-bold rounded-lg transition-all ${activeYear === yr ? 'bg-white text-slate-900 shadow-sm border border-slate-300' : 'text-slate-700 hover:text-slate-950'}`}
               >
                 {yr}{yr === "2026" ? "*" : ""}
               </button>
@@ -154,12 +176,14 @@ export function ParticulateTimeline2020_2026() {
           </div>
 
           {/* Pollutant Toggle */}
-          <div className="bg-slate-100 p-1 rounded-xl flex gap-1 border border-slate-200/40">
+          <div className="bg-slate-100 p-1 rounded-xl flex gap-1 border border-slate-200">
             {Object.entries(POLLUTANTS_INFO).map(([id, info]) => (
               <button
                 key={id}
+                type="button"
+                aria-pressed={selectedPollutant === id}
                 onClick={() => handleSelectPollutant(id)}
-                className={`px-3 py-1 text-xs font-bold rounded-lg transition-all ${selectedPollutant === id ? 'bg-brand-primary text-white shadow-sm' : 'text-slate-500 hover:text-slate-800'}`}
+                className={`px-3 py-1 text-xs font-bold rounded-lg transition-all ${selectedPollutant === id ? 'bg-brand-primary text-white shadow-sm' : 'text-slate-700 hover:text-slate-950'}`}
               >
                 {info.name}
               </button>
@@ -167,18 +191,21 @@ export function ParticulateTimeline2020_2026() {
           </div>
 
           {/* Station Selector */}
-          <div className="bg-slate-100 p-1 rounded-xl flex gap-1 border border-slate-200/40">
+          <div className="bg-slate-100 p-1 rounded-xl flex gap-1 border border-slate-200">
             {STATIONS.map((st) => (
               <button
                 key={st.id}
+                type="button"
+                aria-pressed={selectedStation === st.id}
                 onClick={() => setSelectedStation(st.id)}
-                className={`px-3 py-1 text-xs font-bold rounded-lg transition-all ${selectedStation === st.id ? 'bg-slate-800 text-white shadow-sm' : 'text-slate-500 hover:text-slate-800'}`}
+                className={`px-3 py-1 text-xs font-bold rounded-lg transition-all ${selectedStation === st.id ? 'bg-slate-900 text-white shadow-sm' : 'text-slate-700 hover:text-slate-950'}`}
               >
                 {st.shortName}
               </button>
             ))}
           </div>
         </div>
+        )}
       </div>
 
       {/* Partial Year Warning for 2026 */}
@@ -215,8 +242,8 @@ export function ParticulateTimeline2020_2026() {
         {/* Card: Média Anual e Cobertura */}
         <SurfaceCard className="p-5 md:p-6 bg-white border border-slate-100 rounded-2xl space-y-5 shadow-sm">
           <div>
-            <span className="text-[10px] text-slate-400 font-black uppercase tracking-widest block">Exposição Crônica Anual</span>
-            <h4 className="text-sm font-bold text-slate-800 mt-1">Média Anual por Estação ({activeYear}{activeYear === "2026" ? " parcial" : ""})</h4>
+            <span className="text-[11px] text-slate-600 font-bold uppercase tracking-wider block">Exposição Crônica Anual</span>
+            <h4 className="text-sm font-bold text-slate-900 mt-1">Média Anual por Estação ({activeYear}{activeYear === "2026" ? " parcial" : ""})</h4>
           </div>
 
           <div className="space-y-4">
@@ -251,7 +278,7 @@ export function ParticulateTimeline2020_2026() {
 
           {/* Destaque de Picos Horários */}
           <div className="border-t border-slate-100 pt-4 space-y-4">
-            <h4 className="text-xs font-black text-slate-400 uppercase tracking-widest">Picos Horários Pontuais de Concentração</h4>
+            <h4 className="text-xs font-black text-slate-700 uppercase tracking-widest">Picos Horários Pontuais de Concentração</h4>
             <div className="space-y-4">
               {STATIONS.map((st) => {
                 const pData = yearSummary?.[st.id]?.pollutants[selectedPollutant];
@@ -260,10 +287,10 @@ export function ParticulateTimeline2020_2026() {
                 const isHighlighted = selectedStation === st.id;
 
                 return (
-                  <div key={st.id} className={`space-y-1 p-1 rounded-lg transition-all ${isHighlighted ? 'bg-slate-50/50' : ''}`}>
+                  <div key={st.id} className={`space-y-1 p-1 rounded-lg transition-all ${isHighlighted ? 'bg-slate-50' : ''}`}>
                     <div className="flex justify-between items-center text-xs">
-                      <span className={`font-bold ${isHighlighted ? 'text-slate-900 font-extrabold' : 'text-slate-600'}`}>{st.shortName}</span>
-                      <span className="font-mono font-bold text-slate-750">
+                      <span className={`font-bold ${isHighlighted ? 'text-slate-900 font-extrabold' : 'text-slate-700'}`}>{st.shortName}</span>
+                      <span className="font-mono font-bold text-slate-900">
                         {pData?.max !== null && pData?.max !== undefined ? `${pData.max.toFixed(2)} ${unit}` : "N/A"}
                       </span>
                     </div>
@@ -283,15 +310,15 @@ export function ParticulateTimeline2020_2026() {
         {/* Card: Excedências Diárias e Cobertura */}
         <SurfaceCard className="p-5 md:p-6 bg-white border border-slate-100 rounded-2xl space-y-5 shadow-sm">
           <div>
-            <span className="text-[10px] text-slate-400 font-black uppercase tracking-widest block">Excedências e Cobertura</span>
-            <h4 className="text-sm font-bold text-slate-800 mt-1">Comparação de Excedências ({activeYear}{activeYear === "2026" ? " parcial" : ""})</h4>
+            <span className="text-[11px] text-slate-600 font-bold uppercase tracking-wider block">Excedências e Cobertura</span>
+            <h4 className="text-sm font-bold text-slate-900 mt-1">Comparação de Excedências ({activeYear}{activeYear === "2026" ? " parcial" : ""})</h4>
           </div>
 
           <div className="space-y-5">
             {/* OMS Exceedances */}
             <div className="space-y-3.5">
               <div className="flex justify-between items-center text-xs border-b border-slate-100 pb-1">
-                <span className="font-black text-slate-500 uppercase tracking-wider">
+                <span className="font-black text-slate-700 uppercase tracking-wider">
                   {selectedPollutant === "18" && "Acima da Diretriz OMS 24h (>45 µg/m³)"}
                   {selectedPollutant === "20" && "Acima da Diretriz OMS 24h (>15 µg/m³)"}
                   {selectedPollutant === "23" && "Acima da Diretriz OMS 24h (>40 µg/m³)"}
@@ -308,14 +335,14 @@ export function ParticulateTimeline2020_2026() {
                   return (
                     <div key={st.id} className="space-y-1">
                       <div className="flex justify-between items-center text-xs">
-                        <span className={`font-bold ${isHighlighted ? 'text-slate-900 font-extrabold' : 'text-slate-600'}`}>{st.shortName}</span>
-                        <span className="font-mono font-bold text-rose-500">
+                        <span className={`font-bold ${isHighlighted ? 'text-slate-900 font-extrabold' : 'text-slate-700'}`}>{st.shortName}</span>
+                        <span className="font-mono font-bold text-rose-700">
                           {pData ? `${whoExceed} dias` : "N/A"}
                         </span>
                       </div>
                       <div className="h-2 w-full bg-slate-100 rounded-full overflow-hidden">
                         <div
-                          className={`h-full rounded-full ${isHighlighted ? 'bg-rose-500' : 'bg-rose-300'}`}
+                          className={`h-full rounded-full ${isHighlighted ? 'bg-rose-700' : 'bg-rose-500'}`}
                           style={{ width: pData ? `${widthPct}%` : '0%' }}
                         />
                       </div>
@@ -328,7 +355,7 @@ export function ParticulateTimeline2020_2026() {
             {/* CONAMA 506 Exceedances */}
             <div className="space-y-3.5 pt-2">
               <div className="flex justify-between items-center text-xs border-b border-slate-100 pb-1">
-                <span className="font-black text-slate-500 uppercase tracking-wider">
+                <span className="font-black text-slate-700 uppercase tracking-wider">
                   {selectedPollutant === "18" && "Acima do Padrão CONAMA 506 24h (>50 µg/m³)"}
                   {selectedPollutant === "20" && "Acima do Padrão CONAMA 506 24h (>25 µg/m³)"}
                   {selectedPollutant === "23" && "Acima do Padrão CONAMA 506 24h (>20 µg/m³)"}
@@ -346,14 +373,14 @@ export function ParticulateTimeline2020_2026() {
                   return (
                     <div key={st.id} className="space-y-1">
                       <div className="flex justify-between items-center text-xs">
-                        <span className={`font-bold ${isHighlighted ? 'text-slate-900 font-extrabold' : 'text-slate-600'}`}>{st.shortName}</span>
-                        <span className="font-mono font-bold text-orange-500">
+                        <span className={`font-bold ${isHighlighted ? 'text-slate-900 font-extrabold' : 'text-slate-700'}`}>{st.shortName}</span>
+                        <span className="font-mono font-bold text-amber-800">
                           {pData ? exceedLabel : "N/A"}
                         </span>
                       </div>
                       <div className="h-2 w-full bg-slate-100 rounded-full overflow-hidden">
                         <div
-                          className={`h-full rounded-full ${isHighlighted ? 'bg-orange-500' : 'bg-orange-300'}`}
+                          className={`h-full rounded-full ${isHighlighted ? 'bg-amber-700' : 'bg-amber-500'}`}
                           style={{ width: pData ? `${widthPct}%` : '0%' }}
                         />
                       </div>
@@ -365,7 +392,7 @@ export function ParticulateTimeline2020_2026() {
 
             {/* Cobertura de Dados */}
             <div className="border-t border-slate-100 pt-4 space-y-3">
-              <h4 className="text-xs font-black text-slate-400 uppercase tracking-widest">Cobertura de Dados Anual</h4>
+              <h4 className="text-xs font-black text-slate-700 uppercase tracking-widest">Cobertura de Dados Anual</h4>
               <div className="space-y-2">
                 {STATIONS.map((st) => {
                   const pData = yearSummary?.[st.id]?.pollutants[selectedPollutant];
@@ -374,7 +401,7 @@ export function ParticulateTimeline2020_2026() {
 
                   return (
                     <div key={st.id} className="flex items-center justify-between gap-4 text-xs">
-                      <span className={`font-bold w-24 shrink-0 ${isHighlighted ? 'text-slate-900 font-extrabold' : 'text-slate-500'}`}>{st.shortName}</span>
+                      <span className={`font-bold w-24 shrink-0 ${isHighlighted ? 'text-slate-900 font-extrabold' : 'text-slate-700'}`}>{st.shortName}</span>
                       <div className="h-1.5 w-full bg-slate-100 rounded-full overflow-hidden">
                         <div
                           className="h-full bg-emerald-500 rounded-full"
@@ -485,35 +512,31 @@ export function ParticulateTimeline2020_2026() {
       </div>
 
       {/* 4. Salvaguardas Metodológicas */}
-      <div className="bg-slate-50 border border-slate-200 p-4.5 rounded-2xl text-slate-500 text-[11px] leading-relaxed space-y-2.5">
-        <div className="flex items-center gap-1.5 font-bold text-slate-700">
-          <span className="w-2 h-2 rounded-full bg-slate-400" />
-          Salvaguardas Metodológicas e Notas Técnicas
+      <div className="bg-slate-50 border border-slate-200 p-4 rounded-xl text-slate-800 text-xs leading-relaxed space-y-2.5">
+        <div className="flex items-center gap-1.5 font-bold text-slate-900">
+          Salvaguardas metodológicas e notas de leitura
         </div>
-        <div className="grid gap-2.5 sm:grid-cols-2 text-[10px]">
+        <div className="grid gap-2.5 sm:grid-cols-2 text-xs text-slate-700">
           <div>
-            • <strong>Comparação Experimental:</strong> As análises plurianuais são baseadas em dados horários públicos secundários, não constituindo emissão oficial de relatórios do órgão regulador.
+            • <strong>Comparação de referência:</strong> as análises plurianuais baseiam-se nos registros horários públicos do INEA/WebLakes em comparação experimental com os referenciais OMS e CONAMA 506.
           </div>
           <div>
-            • <strong>Sem QA/QC Oficial Explícito:</strong> A plataforma WebLakes não fornece flags técnicas e detalhadas de controle de qualidade, sendo a limpeza de inconsistências realizada pela equipe SEMEAR de forma experimental.
+            • <strong>Auditoria de inconsistências:</strong> a plataforma pública WebLakes não fornece flags individuais de QA/QC por hora; a validação consolidada é mantida explícita por estação.
           </div>
           <div>
-            • <strong>Ausência de Dado Não Representa Ar Bom:</strong> {RADAR_NO_DATA_NOT_CLEAN_AIR} Períodos com falha de transmissão ou lacuna instrumental representam silêncio de monitoramento, não conformidade automática com as diretrizes.
+            • <strong>Ausência de dado não indica ar bom:</strong> {RADAR_NO_DATA_NOT_CLEAN_AIR} Falhas ou lacunas instrumentais são registradas como silêncio de monitoramento.
           </div>
           <div>
-            • <strong>Exposição Periódica:</strong> As leituras resumem a exposição histórica acumulada no período e não representam monitoramento ao vivo ou leitura minuto a minuto.
+            • <strong>Escopo temporal:</strong> as barras sintetizam a exposição histórica acumulada do ano selecionado e não representam monitoramento instantâneo ou leitura minuto a minuto.
           </div>
-        </div>
-        <div className="border-t border-slate-200/60 pt-2 font-mono text-[9px] text-slate-400 text-right">
-          Selo Metodológico: {RADAR_EXPERIMENTAL_WEBLAKES_SEAL}
         </div>
         <RadarEvidenceStateBlock
           state={parseInt(activeYear) < 2020 ? "external" : "partial"}
-          title={parseInt(activeYear) < 2020 ? "Memória técnica" : "Prova parcial"}
+          title={parseInt(activeYear) < 2020 ? "Série histórica reconstruída (2013–2019)" : "Escopo desta série histórica"}
           description={
             parseInt(activeYear) < 2020
-              ? `Os anos de 2013 a 2019 funcionam como reconstrução histórica útil para contexto e auditoria no release ${releaseMetadata.cycleVersion}, sem equivaler a publicação operacional consolidada.`
-              : `A linha do tempo plurianual sustenta leitura pública forte para tendência e recorrência, mas ainda depende de comparação experimental. ${RADAR_EXPERIMENTAL_COMPARISON_NOTE}`
+              ? "Os anos de 2013 a 2019 oferecem contexto histórico reconstruído por estação, sem equivaler à publicação contínua mais recente."
+              : `A linha do tempo plurianual sustenta leitura pública de tendência e recorrência condicionada à cobertura anual. ${RADAR_EXPERIMENTAL_COMPARISON_NOTE}`
           }
         />
       </div>

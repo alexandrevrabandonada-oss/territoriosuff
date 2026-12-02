@@ -64,9 +64,14 @@ for (const route of STATIC_ROUTE_METADATA) {
   assert(html.includes(`<meta property="og:image" content="${DEFAULT_SOCIAL_IMAGE}"`), `${route.path} is missing the default social image`);
   assert(!html.includes("semear-pwa.vercel.app"), `${route.path} still references the retired Vercel hostname`);
   assert(!html.includes("https://semearsf.org"), `${route.path} must use the canonical www hostname`);
-  assert(sitemap.includes(`<loc>${canonicalUrl}</loc>`), `${route.path} is missing from sitemap.xml`);
+  if (route.indexing === "noindex") {
+    assert(html.includes('<meta name="robots" content="noindex, nofollow"'), `${route.path} must be explicitly excluded from indexing`);
+    assert(!sitemap.includes(`<loc>${canonicalUrl}</loc>`), `${route.path} must not appear in sitemap.xml while marked noindex`);
+  } else {
+    assert(sitemap.includes(`<loc>${canonicalUrl}</loc>`), `${route.path} is missing from sitemap.xml`);
+  }
 
-  if (route.path !== "/") {
+  if (route.path !== "/" && route.indexing !== "noindex") {
     const expectedDestination = `/_seo/${getStaticMetadataFileName(route.path)}.html`;
     assert(
       rewrites.some((rewrite) => rewrite.source === route.path && rewrite.destination === expectedDestination),
@@ -81,7 +86,7 @@ for (const route of prerenderedRoutes) {
     : path.join(distDir, "_seo", `${getStaticMetadataFileName(route)}.html`);
   const html = fs.readFileSync(htmlPath, "utf8");
 
-  assert(html.includes('<div id="root" data-prerendered="true">'), `${route} is missing hydratable prerendered markup`);
+  assert(html.includes(`<div id="root" data-prerendered="true" data-prerendered-path="${route}">`), `${route} is missing hydratable prerendered markup`);
   assert(html.includes('<style data-prerender-critical="true">'), `${route} is missing its extracted render-critical stylesheet`);
   assert(html.includes('data-deferred-stylesheet="true"'), `${route} must defer its non-critical stylesheet`);
   assert(

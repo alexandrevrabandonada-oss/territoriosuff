@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import { BUILD_INFO } from "../lib/buildVersion";
 
 export function Footer() {
   return (
@@ -7,10 +8,21 @@ export function Footer() {
         <div className="site-footer-brand">
           <img src="/brand/uff-logo.svg" alt="Universidade Federal Fluminense" width="64" height="64" loading="lazy" />
           <span aria-hidden="true" />
-          <img src="/brand/semear-logo.svg" alt="Projeto UFF SEMEAR" width="72" height="72" loading="lazy" />
+          <img src="/brand/semear-logo-oficial-256.png" alt="Projeto UFF SEMEAR" width="72" height="72" loading="lazy" />
         </div>
 
-        <p>Plataforma pública-universitária de referência para monitoramento ambiental e climático.</p>
+        <p>
+          Observatório público-universitário da UFF sobre qualidade do ar, clima, território e saúde coletiva em Volta Redonda.
+        </p>
+
+        <nav aria-label="Áreas do observatório">
+          <strong>Observatório</strong>
+          <Link to="/ambiente">Ambiente (Ar e Clima)</Link>
+          <Link to="/territorios">Territórios e Bairros</Link>
+          <Link to="/saude">Saúde Coletiva</Link>
+          <Link to="/conhecimento">Conhecimento e Estudos</Link>
+          <Link to="/participacao">Participação Popular</Link>
+        </nav>
 
         <nav aria-label="Links úteis">
           <strong>Links úteis</strong>
@@ -18,7 +30,7 @@ export function Footer() {
           <Link to="/governanca">Governança</Link>
           <Link to="/transparencia">Transparência</Link>
           <Link to="/privacidade-lgpd">Privacidade e LGPD</Link>
-          <Link to="/conversar">Conversas e atividades</Link>
+          <Link to="/status">Status operacional</Link>
           <Link to="/buscar">Buscar no portal</Link>
         </nav>
 
@@ -52,10 +64,15 @@ export function Footer() {
           </div>
         </div>
 
-        <Link to="/offline" className="site-footer-pwa">
-          <span>PWA Pública</span>
-          <small>Aplicativo leve, seguro e acessível. Instale e acesse offline.</small>
-        </Link>
+        <div className="space-y-2">
+          <Link to="/offline" className="site-footer-pwa">
+            <span>PWA Pública</span>
+            <small>Aplicativo leve, seguro e acessível. Instale e consulte mesmo sem conexão.</small>
+          </Link>
+          <p className="site-footer-build" data-testid="semear-build-id">
+            {BUILD_INFO.releaseLabel} · Build <code>{BUILD_INFO.buildId}</code>
+          </p>
+        </div>
       </div>
     </footer>
   );

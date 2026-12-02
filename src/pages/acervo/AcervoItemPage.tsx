@@ -1,14 +1,18 @@
-import { useEffect, useState, useRef, useMemo, type ReactNode } from "react";
+import { MediaDialog } from "../../components/MediaDialog";
+import { useEffect, useState, useMemo, type ReactNode } from "react";
 import { Link, useParams } from "react-router-dom";
 import "../../styles/acervo.css";
 
 import { getAcervoBySlug, listCollectionsForItem, getRelatedItemsByCollections, type AcervoItem, type AcervoCollection } from "../../lib/api";
+import { AcervoTerritories } from "./AcervoTerritories";
+import { AcervoReference } from "./AcervoReference";
 import { ACERVO_KIND_LABELS } from "../../lib/acervo";
 import { trackShare } from "../../lib/observability";
 import { IconShell, SurfaceCard } from "../../components/BrandSystem";
 import { SafeMarkdown } from "../../components/SafeMarkdown";
 import { TextToSpeechButton } from "../../components/TextToSpeechButton";
 import { usePageMetadata } from "../../hooks/usePageMetadata";
+import { useOnlineStatus } from "../../hooks/useOnlineStatus";
 
 const SOURCE_TYPE_LABELS: Record<string, string> = {
     cientifico: "Científico",
@@ -17,46 +21,10 @@ const SOURCE_TYPE_LABELS: Record<string, string> = {
     pessoal: "Pessoal"
 };
 
-type SourceCaptureMeta = {
-    url?: string;
-    title?: string;
-    source_name?: string;
-    published_at?: string | null;
-    excerpt?: string;
-    content_format?: string;
-    word_count?: number;
-    domain?: string;
-    captured_at?: string;
-    snapshot_url?: string;
-    snapshot_path?: string;
-    snapshot_mime_type?: string;
-    snapshot_size_bytes?: number;
-    replaced_live_copy?: boolean;
-};
-
-type SourceCaptureHistoryEntry = SourceCaptureMeta;
-
-function getSourceCapture(meta: Record<string, unknown> | null | undefined): SourceCaptureMeta | null {
-    if (!meta || typeof meta !== "object" || Array.isArray(meta)) return null;
-    const candidate = (meta as Record<string, unknown>).source_capture;
-    if (!candidate || typeof candidate !== "object" || Array.isArray(candidate)) return null;
-    return candidate as SourceCaptureMeta;
-}
-
 function getEditorialContext(meta: Record<string, unknown> | null | undefined) {
     if (!meta || typeof meta !== "object" || Array.isArray(meta)) return "";
     const value = (meta as Record<string, unknown>).editorial_context;
     return typeof value === "string" ? value.trim() : "";
-}
-
-function getSourceCaptureHistory(meta: Record<string, unknown> | null | undefined): SourceCaptureHistoryEntry[] {
-    if (!meta || typeof meta !== "object" || Array.isArray(meta)) return [];
-    const value = (meta as Record<string, unknown>).source_capture_history;
-    return Array.isArray(value) ? (value as SourceCaptureHistoryEntry[]) : [];
-}
-
-function SimpleMarkdown({ text }: { text: string }) {
-    return <SafeMarkdown text={text} className="text-sm leading-relaxed text-text-primary" />;
 }
 
 function slugify(text: string) {
@@ -179,9 +147,7 @@ export function AcervoItemPage() {
 
     // Modal State
     const [activeMedia, setActiveMedia] = useState<{ url: string; type: string; title?: string } | null>(null);
-    const [isOffline, setIsOffline] = useState(!navigator.onLine);
-    const modalCloseButtonRef = useRef<HTMLButtonElement>(null);
-    const previousActiveElementRef = useRef<HTMLElement | null>(null);
+    const isOffline = !useOnlineStatus();
 
     // Reader Mode State
     const [readerMode, setReaderMode] = useState(false);
@@ -189,9 +155,7 @@ export function AcervoItemPage() {
     const [fontSize, setFontSize] = useState(18); // Default 18px
     const [scrollProgress, setScrollProgress] = useState(0);
     const [activeHeadingId, setActiveHeadingId] = useState<string>("");
-    const sourceCapture = useMemo(() => getSourceCapture(item?.meta), [item?.meta]);
     const editorialContext = useMemo(() => getEditorialContext(item?.meta), [item?.meta]);
-    const sourceCaptureHistory = useMemo(() => getSourceCaptureHistory(item?.meta), [item?.meta]);
 
     useEffect(() => {
         if (readerMode) {
@@ -221,69 +185,41 @@ export function AcervoItemPage() {
     }, [readerMode]);
 
     useEffect(() => {
-        const handleOnline = () => setIsOffline(false);
-        const handleOffline = () => setIsOffline(true);
-        window.addEventListener("online", handleOnline);
-        window.addEventListener("offline", handleOffline);
-        return () => {
-            window.removeEventListener("online", handleOnline);
-            window.removeEventListener("offline", handleOffline);
-        };
-    }, []);
-
-    // Close Modal on ESC and manage focus
-    useEffect(() => {
-        if (activeMedia) {
-            // Save previously focused element
-            previousActiveElementRef.current = document.activeElement as HTMLElement;
-            // Focus close button when modal opens
-            setTimeout(() => modalCloseButtonRef.current?.focus(), 100);
-        } else if (previousActiveElementRef.current) {
-            // Restore focus when modal closes
-            previousActiveElementRef.current.focus();
-        }
-
-        const handleKeyDown = (e: KeyboardEvent) => {
-            if (e.key === "Escape" && activeMedia) {
-                setActiveMedia(null);
-            }
-        };
-        document.addEventListener("keydown", handleKeyDown);
-        return () => document.removeEventListener("keydown", handleKeyDown);
-    }, [activeMedia]);
-
-    useEffect(() => {
         if (!slug) return;
+        if (isOffline) {
+            setItem(null);
+            setActiveMedia(null);
+            setReaderMode(false);
+            return;
+        }
         let cancelled = false;
 
-        async function run() {
+        async function run(itemSlug: string) {
             try {
                 setLoading(true);
                 setError(null);
-                const [data, cols] = await Promise.all([
-                    getAcervoBySlug(slug as string),
-                    listCollectionsForItem(slug as string)
-                ]);
-                let relatedItems: AcervoItem[] = [];
-                if (data && data.id) {
-                    relatedItems = await getRelatedItemsByCollections(data.id, 6);
-                }
+                setItem(null);
+                const data = await getAcervoBySlug(itemSlug);
+                if (cancelled) return;
+                const [cols, relatedItems] = data
+                    ? await Promise.all([listCollectionsForItem(data.id), getRelatedItemsByCollections(data.id, 6)])
+                    : [[], []];
                 if (!cancelled) {
                     setItem(data);
                     setCollections(cols);
                     setRelated(relatedItems);
                 }
-            } catch (err) {
+            } catch {
                 if (!cancelled)
-                    setError(err instanceof Error ? err.message : "Falha ao carregar item do acervo.");
+                    setError("Não foi possível carregar o item do acervo.");
             } finally {
                 if (!cancelled) setLoading(false);
             }
         }
 
-        void run();
+        void run(slug);
         return () => { cancelled = true; };
-    }, [slug]);
+    }, [slug, isOffline]);
 
     const headings = useMemo(() => {
         if (!item?.content_md) return [];
@@ -347,7 +283,7 @@ export function AcervoItemPage() {
         escuro: "text-zinc-400"
     };
 
-    if (readerMode && item) {
+    if (!isOffline && readerMode && item) {
         return (
             <div className={`min-h-screen transition-colors duration-300 ${themeClasses[readerTheme]} p-4 md:p-6 rounded-2xl border ${borderClasses[readerTheme]}`}>
                 {/* Top progress bar */}
@@ -487,29 +423,25 @@ export function AcervoItemPage() {
                             {item.title}
                         </h1>
 
-                        {item.authors && (
-                            <p className={`mt-3 text-base italic font-medium ${textSecondaryClasses[readerTheme]}`}>
-                                Por: {item.authors}
-                            </p>
-                        )}
+                        <p className={`mt-3 text-base italic font-medium ${textSecondaryClasses[readerTheme]}`}>
+                            {item.authors?.trim() || "Autoria não informada"}
+                        </p>
 
                         {/* Metadata details */}
                         <div className={`mt-6 flex flex-wrap gap-x-6 gap-y-2 text-xs border-y py-3 ${borderClasses[readerTheme]} ${textSecondaryClasses[readerTheme]}`}>
-                            {item.source_name && (
+                            {(item.source_name || item.source_url) ? (
                                 <span>
-                                    <span className="font-semibold uppercase tracking-wider">Fonte:</span> {item.source_name}
+                                    <span className="font-semibold uppercase tracking-wider">Fonte:</span> {item.source_name?.trim() || item.source_url}
                                 </span>
-                            )}
+                            ) : <span>Fonte não informada</span>}
                             {item.published_at && (
                                 <span>
                                     <span className="font-semibold uppercase tracking-wider">Data:</span> {new Date(item.published_at).toLocaleDateString("pt-BR")}
                                 </span>
                             )}
-                            {item.doi && (
-                                <span>
-                                    <span className="font-semibold uppercase tracking-wider">DOI:</span> {item.doi}
-                                </span>
-                            )}
+                            <span className="[overflow-wrap:anywhere]"><AcervoReference value={item.doi} /></span>
+
+                            <span>{item.year ?? "Ano não informado"}</span>
                         </div>
 
                         {/* Audio reader */}
@@ -528,7 +460,7 @@ export function AcervoItemPage() {
                                     ? "bg-zinc-900 border-zinc-800" 
                                     : readerTheme === "sepia" 
                                         ? "bg-[#ecdcb9] border-[#dfcb9a]" 
-                                        : "bg-zinc-50 border-zinc-150"
+                                        : "bg-zinc-50 border-zinc-200"
                             }`}>
                                 <span className="mb-2 block text-[10px] font-bold uppercase tracking-widest text-brand-primary">Nota da Curadoria</span>
                                 <p className="text-sm">"{item.curator_note}"</p>
@@ -565,7 +497,9 @@ export function AcervoItemPage() {
                 ← Voltar ao Acervo
             </Link>
 
-            {loading ? (
+            {isOffline ? (
+                <p role="status" className="text-sm text-text-secondary">Acervo indisponível offline. Reconecte-se para atualizar.</p>
+            ) : loading ? (
                 <p aria-live="polite" className="text-sm text-text-secondary" role="status">Carregando item...</p>
             ) : error ? (
                 <p aria-live="assertive" className="rounded-md border border-error/30 bg-error/10 p-3 text-sm text-error" role="alert">
@@ -579,7 +513,7 @@ export function AcervoItemPage() {
                     </p>
                 </div>
             ) : (
-                <SurfaceCard className="portal-detail-article p-5 md:p-8">
+                <SurfaceCard className="portal-detail-article p-5 [overflow-wrap:anywhere] md:p-8">
                     <div className="mb-5 flex items-center gap-3">
                         <IconShell tone="brand" className="h-12 w-12 rounded-2xl"><span aria-hidden="true">🗂️</span></IconShell>
                         <span className="text-xs font-black uppercase tracking-[0.2em] text-brand-primary">Item do acervo</span>
@@ -641,13 +575,11 @@ export function AcervoItemPage() {
                         {item.title}
                     </h1>
 
-                    {item.authors && (
-                        <p className="mt-2 text-sm font-semibold text-text-secondary italic">Por: {item.authors}</p>
-                    )}
+                    <p className="mt-2 text-sm font-semibold text-text-secondary italic">{item.authors?.trim() || "Autoria não informada"}</p>
 
                     {/* Meta row */}
                     <div className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-xs text-text-secondary">
-                        {item.source_name && (
+                        {(item.source_name?.trim() || item.source_url) ? (
                             <span>
                                 <span className="font-semibold uppercase tracking-wide">Fonte:</span>{" "}
                                 {item.source_url ? (
@@ -657,22 +589,20 @@ export function AcervoItemPage() {
                                         rel="noopener noreferrer"
                                         target="_blank"
                                     >
-                                        {item.source_name}
+                                        {item.source_name?.trim() || "Fonte original"}
                                     </a>
                                 ) : item.source_name}
                             </span>
-                        )}
+                        ) : <span>Fonte não informada</span>}
                         {item.published_at && (
                             <span>
                                 <span className="font-semibold uppercase tracking-wide">Data:</span>{" "}
                                 {new Date(item.published_at).toLocaleDateString("pt-BR")}
                             </span>
                         )}
-                        {item.doi && (
-                            <span>
-                                <span className="font-semibold uppercase tracking-wide">DOI:</span> {item.doi}
-                            </span>
-                        )}
+                        <span className="[overflow-wrap:anywhere]"><AcervoReference value={item.doi} /></span>
+
+                        <span>{item.year ?? "Ano não informado"}</span>
                         {item.city && (
                             <span>
                                 <span className="font-semibold uppercase tracking-wide">Cidade:</span>{" "}
@@ -696,6 +626,8 @@ export function AcervoItemPage() {
                     )}
 
                     {/* Associated Collections (Chips) */}
+                    <AcervoTerritories key={item.slug} slug={item.slug} />
+
                     {collections.length > 0 && (
                         <div className="mt-8 rounded-xl border border-brand-primary/20 bg-brand-primary/5 p-5">
                             <span className="block mb-3 text-xs font-bold uppercase tracking-widest text-brand-primary">
@@ -745,53 +677,7 @@ export function AcervoItemPage() {
                         />
                     </div>
 
-                    {sourceCapture && item.content_md && (
-                        <div className="mb-6 rounded-2xl border border-emerald-200 bg-emerald-50 p-5">
-                            <div className="flex flex-col gap-3 md:flex-row md:items-start md:justify-between">
-                                <div>
-                                    <span className="block text-[10px] font-black uppercase tracking-[0.2em] text-emerald-700">Cópia preservada</span>
-                                    <h3 className="mt-2 text-lg font-black text-emerald-950">Esta matéria foi preservada no portal</h3>
-                                    <p className="mt-2 text-sm font-medium leading-relaxed text-emerald-900/80">
-                                        Capturada em {sourceCapture.captured_at ? new Date(sourceCapture.captured_at).toLocaleString("pt-BR") : "data não informada"} para manter acesso público mesmo se o link original sair do ar.
-                                    </p>
-                                </div>
-                                {item.source_url && (
-                                    <div className="flex flex-wrap gap-2">
-                                        <a
-                                            className="inline-flex items-center justify-center rounded-xl border border-emerald-300 bg-white px-4 py-2 text-xs font-black uppercase tracking-wide text-emerald-800 transition hover:bg-emerald-100"
-                                            href={item.source_url}
-                                            rel="noopener noreferrer"
-                                            target="_blank"
-                                        >
-                                            Abrir fonte original
-                                        </a>
-                                        {sourceCapture.snapshot_url && (
-                                            <a
-                                                className="inline-flex items-center justify-center rounded-xl border border-emerald-300 bg-emerald-900 px-4 py-2 text-xs font-black uppercase tracking-wide text-white transition hover:bg-emerald-800"
-                                                href={sourceCapture.snapshot_url}
-                                                rel="noopener noreferrer"
-                                                target="_blank"
-                                            >
-                                                Abrir snapshot HTML
-                                            </a>
-                                        )}
-                                    </div>
-                                )}
-                            </div>
-                        </div>
-                    )}
-
-                    {sourceCaptureHistory.length > 1 && (
-                        <div className="mb-6 rounded-2xl border border-slate-200 bg-slate-50 p-5">
-                            <span className="block text-[10px] font-black uppercase tracking-[0.18em] text-slate-500">Rastro de preservação</span>
-                            <p className="mt-2 text-sm font-medium leading-relaxed text-slate-700">
-                                Este item registra {sourceCaptureHistory.length} capturas arquivadas da matéria. A versão exibida acima é a cópia ativa mais recente.
-                            </p>
-                        </div>
-                    )}
-
-                    {/* Body */}
-                    {item.content_md ? <SimpleMarkdown text={item.content_md} /> : null}
+                    {item.content_md && <SafeMarkdown text={item.content_md} className="text-sm leading-relaxed text-text-primary" />}
 
                     {/* Media Gallery / PDF Viewer Buttons */}
                     {item.media && item.media.length > 0 && (
@@ -855,18 +741,8 @@ export function AcervoItemPage() {
 
             {/* Media Viewer Modal */}
             {activeMedia && (
-                <div
-                    className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-black/80 p-4 backdrop-blur-sm"
-                    role="dialog"
-                    aria-modal="true"
-                    aria-labelledby="media-modal-title"
-                    aria-describedby="media-modal-description"
-                    onClick={(e) => {
-                        // Close when clicking backdrop
-                        if (e.target === e.currentTarget) setActiveMedia(null);
-                    }}
-                >
-                    <div className="absolute top-4 right-4 flex items-center gap-4 z-10">
+                <MediaDialog titleId="media-modal-title" descriptionId="media-modal-description" onClose={() => setActiveMedia(null)}>
+                    <div className="flex flex-wrap justify-end gap-3 p-4">
                         <a
                             href={activeMedia.url}
                             target="_blank"
@@ -879,7 +755,7 @@ export function AcervoItemPage() {
                             </svg>
                         </a>
                         <button
-                            ref={modalCloseButtonRef}
+                            data-dialog-focus
                             className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg bg-error px-3 py-2 text-white transition-all hover:bg-error/90 focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-black"
                             onClick={() => setActiveMedia(null)}
                             aria-label="Fechar visualizador de mídia (pressione ESC)"
@@ -890,10 +766,10 @@ export function AcervoItemPage() {
                         </button>
                     </div>
 
-                    <div className="flex h-full w-full max-w-5xl flex-col items-center justify-center pt-16 pb-4">
+                    <div className="mx-auto flex w-full max-w-5xl flex-col items-center px-4 pb-4">
                         <h2 id="media-modal-title" className="sr-only">Visualizador de Mídia do Acervo</h2>
                         <p id="media-modal-description" className="sr-only">
-                            Use ESC para fechar, clique no botão fechar ou clique fora da imagem. {activeMedia.title ? `Visualizando: ${activeMedia.title}` : ''}
+                            Use Esc ou o botão de fechar. {activeMedia.title ? `Visualizando: ${activeMedia.title}` : ''}
                         </p>
 
                         {isOffline && (
@@ -904,9 +780,9 @@ export function AcervoItemPage() {
                         )}
 
                         {activeMedia.type.toLowerCase().includes("pdf") || activeMedia.url.toLowerCase().endsWith(".pdf") ? (
-                            <iframe
+                            <iframe tabIndex={-1}
                                 src={activeMedia.url}
-                                className="h-full w-full rounded-xl border-2 border-white/20 bg-white shadow-2xl"
+                                className="h-[70dvh] w-full rounded-xl border-2 border-white/20 bg-white shadow-2xl"
                                 title={activeMedia.title || "Documento PDF do acervo"}
                                 aria-label={activeMedia.title ? `PDF: ${activeMedia.title}` : "Visualizador de PDF"}
                             />
@@ -915,7 +791,7 @@ export function AcervoItemPage() {
                                 <img
                                     src={activeMedia.url}
                                     alt={activeMedia.title || "Imagem do acervo"}
-                                    className="max-h-full max-w-full object-contain"
+                                    className="max-h-[70dvh] max-w-full object-contain"
                                 />
                             </div>
                         )}
@@ -923,7 +799,7 @@ export function AcervoItemPage() {
                             <p className="mt-4 max-w-3xl text-center text-base font-semibold text-white">{activeMedia.title}</p>
                         )}
                     </div>
-                </div>
+                </MediaDialog>
             )}
         </section>
     );

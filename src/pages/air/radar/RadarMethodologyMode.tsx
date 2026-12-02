@@ -14,7 +14,7 @@ import { fetchRadarJson } from "./radarApi";
 import type { RadarComparisonTab, RadarMode, StationMetadataItem, SummaryStats } from "./RadarTypes";
 
 interface RadarMethodologyModeProps {
-  displaySummary: SummaryStats;
+  displaySummary: SummaryStats | null;
   onNavigate: (mode: RadarMode, tab?: RadarComparisonTab) => void;
   onOpenLai: () => void;
   stationMetadata: StationMetadataItem[];
@@ -145,9 +145,8 @@ export function RadarMethodologyMode({ displaySummary, onNavigate, onOpenLai, st
     };
   }, []);
 
-  const totalStations = stationMetadata.length || displaySummary.totalStations || 0;
   const activeStations = stationMetadata.filter((item) => item.active).length;
-  const latestDate = formatDate(displaySummary.latest_measured_at || displaySummary.latest_ingested_at);
+  const latestDate = formatDate(displaySummary?.latest_measured_at ?? displaySummary?.latest_ingested_at);
   const topYearPartitions = exportCatalog?.available_years?.partitions?.slice(0, 4) ?? [];
   const topStationPartitions = exportCatalog?.available_stations?.slice(0, 4) ?? [];
 
@@ -197,7 +196,7 @@ export function RadarMethodologyMode({ displaySummary, onNavigate, onOpenLai, st
             </div>
             <div className="rounded-[1.5rem] border border-sky-200 bg-white/85 p-4">
               <div className="text-[10px] font-black uppercase tracking-[0.16em] text-sky-700">Malha nesta carga</div>
-              <div className="mt-2 text-2xl font-black text-sky-950">{activeStations || totalStations || "--"}</div>
+              <div className="mt-2 text-2xl font-black text-sky-950">{stationMetadata.length ? activeStations : "Indisponível"}</div>
               <p className="mt-1 text-[11px] font-semibold leading-relaxed text-sky-900/80">
                 estações na leitura pública disponível.
               </p>
@@ -244,7 +243,7 @@ export function RadarMethodologyMode({ displaySummary, onNavigate, onOpenLai, st
         </div>
       </section>
 
-      <RadarConfidenceSnapshot compact summary={displaySummary} stationMetadata={stationMetadata} />
+      {displaySummary && <RadarConfidenceSnapshot compact summary={displaySummary} stationMetadata={stationMetadata} />}
 
       <section className="grid gap-4 lg:grid-cols-[0.9fr,1.1fr]">
         <div className="rounded-[2rem] border border-slate-200 bg-[linear-gradient(180deg,#ffffff,#f8fafc)] p-5 shadow-[0_20px_45px_-36px_rgba(15,23,42,0.35)]">
@@ -372,7 +371,7 @@ export function RadarMethodologyMode({ displaySummary, onNavigate, onOpenLai, st
         <div className="rounded-[2rem] border border-slate-200 bg-white p-5 shadow-[0_20px_45px_-36px_rgba(15,23,42,0.35)]">
           <div className="text-[10px] font-black uppercase tracking-[0.18em] text-slate-400">Limites de uso</div>
           <h3 className="mt-2 text-xl font-black tracking-tight text-slate-950">O que o Radar não pode prometer</h3>
-          <div className="mt-4 space-y-3 text-[12px] font-semibold leading-relaxed text-slate-650">
+          <div className="mt-4 space-y-3 text-[12px] font-semibold leading-relaxed text-slate-700">
             <p>{RADAR_PUBLIC_INTEREST_SUMMARY}</p>
             <p>Comparações com OMS e CONAMA devem ser lidas como apoio cívico e metodológico quando não houver {RADAR_EXPERIMENTAL_OBSERVATION_NOTE}.</p>
             <p>{RADAR_NO_DATA_NOT_CLEAN_AIR}</p>

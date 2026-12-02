@@ -107,52 +107,52 @@ export function YearExplorer() {
           </div>
 
           <div className="max-w-2xl mx-auto">
-            <SurfaceCard className="bg-slate-900 border border-slate-800 p-6 rounded-2xl space-y-5">
-              <div className="flex justify-between items-start border-b border-slate-800 pb-3">
+            <SurfaceCard className="bg-white border border-slate-300 p-6 rounded-2xl space-y-5 shadow-sm">
+              <div className="flex justify-between items-start border-b border-slate-200 pb-3">
                 <div>
-                  <h4 className="text-lg font-bold text-slate-100">Piloto Mensal Validado — Volta Redonda - Retiro</h4>
-                  <span className="text-[10px] text-emerald-400 font-bold uppercase tracking-wider block mt-0.5">
+                  <h4 className="text-lg font-bold text-slate-900">Piloto Mensal Validado — Volta Redonda - Retiro</h4>
+                  <span className="text-xs text-emerald-800 font-bold uppercase tracking-wider block mt-0.5">
                     Estação ID: 70 | Período: Julho de 2024 (01/07 a 31/07)
                   </span>
                 </div>
                 <div className="text-right">
-                  <span className="text-xs text-slate-400 block">Cobertura:</span>
-                  <span className="text-sm font-mono font-bold text-emerald-400">
+                  <span className="text-xs text-slate-700 block">Cobertura:</span>
+                  <span className="text-sm font-mono font-bold text-emerald-800">
                     96.6% (719h/744h)
                   </span>
                 </div>
               </div>
 
               <div className="space-y-4">
-                <h5 className="text-xs font-black text-slate-400 uppercase tracking-widest">Poluente Auditado e Validado</h5>
+                <h5 className="text-xs font-black text-slate-700 uppercase tracking-widest">Poluente Auditado e Validado</h5>
                 
                 <div className="space-y-2">
                   <div className="flex justify-between items-center text-xs">
-                    <span className="font-bold text-slate-200">PM10 (Partículas Inaláveis)</span>
-                    <span className="text-emerald-400 font-mono font-bold bg-emerald-950/20 border border-emerald-900/30 px-2 py-0.5 rounded text-[10px]">
+                    <span className="font-bold text-slate-900">PM10 (Partículas Inaláveis)</span>
+                    <span className="text-emerald-900 font-mono font-bold bg-emerald-50 border border-emerald-300 px-2 py-0.5 rounded text-xs">
                       Piloto Verificado
                     </span>
                   </div>
                   
-                  <div className="grid grid-cols-3 gap-2 bg-slate-950/40 p-2.5 rounded-lg border border-slate-800">
+                  <div className="grid grid-cols-3 gap-2 bg-slate-50 p-3 rounded-lg border border-slate-200">
                     <div>
-                      <span className="text-[10px] text-slate-500 block font-semibold">Média Mensal:</span>
-                      <span className="text-xs font-mono font-bold text-slate-300">
+                      <span className="text-xs text-slate-700 block font-semibold">Média Mensal:</span>
+                      <span className="text-xs font-mono font-bold text-slate-900">
                         35.09 µg/m³
                       </span>
                     </div>
                     <div>
-                      <span className="text-[10px] text-slate-500 block font-semibold">Pico Horário:</span>
-                      <span className="text-xs font-mono font-bold text-slate-300">
+                      <span className="text-xs text-slate-700 block font-semibold">Pico Horário:</span>
+                      <span className="text-xs font-mono font-bold text-slate-900">
                         177.71 µg/m³
                       </span>
                     </div>
                     <div className="text-right">
-                      <span className="text-[9px] text-slate-500 block font-bold">Ultrapassagens OMS:</span>
-                      <span className="text-[10px] font-bold block text-rose-400">
+                      <span className="text-xs text-slate-700 block font-bold">Ultrapassagens OMS:</span>
+                      <span className="text-xs font-bold block text-rose-800">
                         OMS 24h: 4 dias
                       </span>
-                      <span className="text-[10px] font-bold block text-orange-400">
+                      <span className="text-xs font-bold block text-amber-900">
                         CONAMA 24h: 3 dias
                       </span>
                     </div>
@@ -160,12 +160,12 @@ export function YearExplorer() {
                 </div>
               </div>
 
-              <div className="bg-slate-950/60 p-4 rounded-xl border border-slate-800 text-xs space-y-2">
-                <span className="font-black text-[10px] text-slate-400 uppercase tracking-wider block">
-                  Nota Editorial
+              <div className="space-y-2 rounded-lg border border-slate-200 bg-slate-50 p-4 text-xs">
+                <span className="block text-xs font-bold text-slate-900">
+                  Nota editorial
                 </span>
-                <p className="text-slate-300 leading-relaxed font-medium">
-                  Este piloto mensal foi coletado de forma estritamente controlada (dia a dia, com sessões limpas) e cruzado com amostras manuais coletadas diretamente pela interface pública, servindo como nossa referência de calibração técnica de confiança.
+                <p className="leading-relaxed text-slate-700">
+                  Este piloto mensal foi coletado de forma controlada e conferido manualmente com a plataforma pública, servindo como referência de calibração.
                 </p>
               </div>
             </SurfaceCard>
@@ -177,53 +177,40 @@ export function YearExplorer() {
     const isPartial2026 = year === "2026";
 
     return (
-      <div className="space-y-8">
+      <div className="space-y-6">
         {isPartial2026 && (
-          <div className="bg-amber-500/10 border border-amber-500/25 text-amber-300 text-xs rounded-xl p-3.5 flex items-start gap-2.5 animate-pulse">
-            <span className="text-amber-400 font-bold shrink-0 mt-0.5">⚠️</span>
+          <div className="flex items-start gap-2.5 rounded-lg border border-amber-300 bg-amber-50 p-3.5 text-xs text-amber-950">
+            <span className="mt-0.5 shrink-0 font-bold" aria-hidden="true">!</span>
             <div>
-              <strong>Ano parcial/em andamento (acumulado até maio de 2026):</strong> Os indicadores do ano de 2026 representam dados provisórios parciais e não devem ser diretamente comparados com séries anuais completas fechadas.
+              <strong>Ano parcial em andamento (acumulado até maio de 2026):</strong> os indicadores de 2026 são provisórios e não devem ser comparados com anos fechados.
             </div>
           </div>
         )}
 
-        <div className="bg-slate-800/80 border border-slate-800 p-5 rounded-2xl text-xs text-slate-300 leading-relaxed space-y-3 shadow-md">
-          <p className="font-bold text-slate-100 flex items-center gap-1.5 text-sm">
-            <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
-            Como ler esses números
+        <div className="space-y-3 rounded-xl border border-slate-300 bg-white p-5 text-xs leading-relaxed text-slate-800">
+          <p className="text-sm font-bold text-slate-900">
+            Como ler estes registros anuais
           </p>
-          <div className="flex flex-wrap gap-2">
-            <span className="rounded-full border border-slate-700 bg-slate-900/60 px-2.5 py-0.5 text-[9px] font-black uppercase tracking-[0.16em] text-slate-200">
-              ciclo {releaseMetadata.cycleVersion}
-            </span>
-            <span className="rounded-full border border-emerald-900/40 bg-emerald-950/30 px-2.5 py-0.5 text-[9px] font-black uppercase tracking-[0.16em] text-emerald-300">
-              metodologia {releaseMetadata.methodologyVersion}
-            </span>
-            <span className="rounded-full border border-amber-900/40 bg-amber-950/30 px-2.5 py-0.5 text-[9px] font-black uppercase tracking-[0.16em] text-amber-300">
-              evidência parcial
-            </span>
-          </div>
-          <p>
-            Os valores vêm de dados horários públicos exibidos pela plataforma INEA/WebLakes. {RADAR_EXPERIMENTAL_COMPARISON_NOTE} Ainda assim, a alta cobertura horária permite identificar sinais fortes de atenção.
+          <p className="text-slate-700">
+            Os valores refletem leituras horárias públicas da plataforma INEA/WebLakes. {RADAR_EXPERIMENTAL_COMPARISON_NOTE} A cobertura horária registrada orienta a leitura de atenção.
           </p>
-          <div className="text-[10px] text-slate-400 border-t border-slate-800 pt-2.5 font-semibold">
-            Selo Metodológico: {RADAR_EXPERIMENTAL_WEBLAKES_SEAL}
+          <div className="border-t border-slate-200 pt-2.5 text-xs font-medium text-slate-700">
+            Referência metodológica: {RADAR_EXPERIMENTAL_WEBLAKES_SEAL}
           </div>
           <RadarEvidenceStateBlock
             state="partial"
-            title="Prova parcial"
-            description={`Este explorador anual organiza sinais fortes de atenção por cobertura e excedência dentro do release ${releaseMetadata.cycleVersion}, mas não substitui ${RADAR_EXPERIMENTAL_OBSERVATION_NOTE} nem fecha equivalência regulatória isolada.`}
+            title="Cobertura e leitura anual"
+            description={`Este explorador anual consolida cobertura e excedências (${releaseMetadata.methodologyVersion}), sem substituir ${RADAR_EXPERIMENTAL_OBSERVATION_NOTE}.`}
           />
         </div>
 
-        <div className="space-y-6">
-          <div className="flex items-center justify-between">
-            <h4 className="text-sm font-black text-slate-400 uppercase tracking-widest flex items-center gap-2">
-              <span className="w-2 h-2 rounded-full bg-indigo-500"></span>
-              PM10 validado experimentalmente
+        <div className="space-y-5">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <h4 className="text-sm font-black text-slate-900">
+              PM10 · Material particulado inalável
             </h4>
-            <span className="text-[9px] bg-emerald-950 text-emerald-400 border border-emerald-900/25 px-2 py-0.5 rounded font-bold">
-              PM10 Único Validado
+            <span className="semear-badge semear-badge-ok">
+              Série histórica consolidada
             </span>
           </div>
 
@@ -231,18 +218,18 @@ export function YearExplorer() {
             {Object.entries(SITES).map(([stationId, site]) => {
               if (stationId === "72") {
                 return (
-                  <SurfaceCard key={stationId} className="bg-slate-900 border border-slate-800 p-6 rounded-2xl flex flex-col justify-between min-h-[260px] shadow-lg">
-                    <div className="border-b border-slate-800 pb-3">
-                      <h4 className="text-base font-bold text-slate-100">{site.name}</h4>
-                      <span className="text-[10px] text-slate-400 font-bold uppercase tracking-wider block mt-0.5">
-                        Estação ID: {stationId} | Volta Redonda
+                  <SurfaceCard key={stationId} className="flex min-h-[240px] flex-col justify-between rounded-xl border border-slate-300 bg-white p-6">
+                    <div className="border-b border-slate-200 pb-3">
+                      <h4 className="text-base font-bold text-slate-900">{site.name}</h4>
+                      <span className="mt-0.5 block text-xs font-semibold text-slate-700">
+                        Estação ID {stationId} · Volta Redonda
                       </span>
                     </div>
-                    <div className="py-6 px-4 text-center text-xs font-semibold text-slate-500 italic bg-slate-950/40 border border-slate-800 rounded-xl my-4">
-                      Estação meteorológica / sem PM10 disponível nesta camada.
+                    <div className="my-4 rounded-lg border border-slate-200 bg-slate-50 px-4 py-6 text-center text-xs font-semibold text-slate-700">
+                      Estação meteorológica sem sensor de PM10 nesta camada.
                     </div>
-                    <div className="text-[10px] text-slate-500 leading-normal">
-                      * Esta estação de ID 72 registra ventos e clima para análise de dispersão de poluentes, não dispondo de sensores de material particulado nesta base.
+                    <div className="text-xs leading-normal text-slate-700">
+                      Esta estação registra ventos e clima para análise de dispersão atmosférica.
                     </div>
                   </SurfaceCard>
                 );
@@ -250,72 +237,70 @@ export function YearExplorer() {
 
               const stationData = summary?.[stationId];
               if (!stationData) return null;
-              const pData = stationData.pollutants["18"]; // PM10 only
+              const pData = stationData.pollutants["18"];
               if (!pData) return null;
 
               const whoExceed = pData.exceedances?.WHO_24H || 0;
               const brExceed = pData.exceedances?.BR_24H_FINAL || 0;
 
               return (
-                <SurfaceCard key={stationId} className="bg-slate-900 border border-slate-800 p-6 rounded-2xl space-y-5 shadow-lg">
-                  <div className="flex justify-between items-start border-b border-slate-800 pb-3">
+                <SurfaceCard key={stationId} className="space-y-4 rounded-xl border border-slate-300 bg-white p-6">
+                  <div className="flex items-start justify-between border-b border-slate-200 pb-3">
                     <div>
-                      <h4 className="text-base font-bold text-slate-100">{site.name}</h4>
-                      <span className="text-[10px] text-slate-400 font-bold uppercase tracking-wider block mt-0.5">
-                        Estação ID: {stationId} | Volta Redonda
+                      <h4 className="text-base font-bold text-slate-900">{site.name}</h4>
+                      <span className="mt-0.5 block text-xs font-semibold text-slate-700">
+                        Estação ID {stationId} · Volta Redonda
                       </span>
                     </div>
                     <div className="text-right">
-                      <span className="text-[10px] text-slate-400 block">Cobertura:</span>
-                      <span className={`text-sm font-mono font-bold ${year === "2021" && stationId === "71" ? 'text-amber-500' : 'text-emerald-400'}`}>
+                      <span className="block text-xs text-slate-700">Cobertura:</span>
+                      <span className={`font-mono text-sm font-bold ${year === "2021" && stationId === "71" ? "text-amber-900" : "text-emerald-800"}`}>
                         {pData.coveragePct.toFixed(1)}%
                       </span>
                       {year === "2021" && stationId === "71" && (
-                        <span className="block text-[9px] bg-amber-950 text-amber-500 border border-amber-900/30 px-1 py-0.5 rounded font-bold mt-0.5">
-                          Insuficiente
+                        <span className="mt-0.5 block rounded border border-amber-300 bg-amber-50 px-1.5 py-0.5 text-xs font-bold text-amber-950">
+                          Abaixo de 75%
                         </span>
                       )}
                     </div>
                   </div>
 
                   <div className="space-y-3">
-                    <div className="flex justify-between items-center text-xs">
-                      <span className="font-bold text-slate-200">PM10 (Material Particulado Inalável)</span>
-                      <span className="text-emerald-400 font-bold bg-emerald-950/20 border border-emerald-900/30 px-2 py-0.5 rounded text-[10px]">
-                        ✓ Validado Experimentalmente
-                      </span>
+                    <div className="flex items-center justify-between text-xs">
+                      <span className="font-bold text-slate-900">PM10</span>
+                      <span className="semear-badge semear-badge-ok">✓ Leituras disponíveis</span>
                     </div>
-                    
-                    <div className="grid grid-cols-3 gap-2 bg-slate-950/40 p-2.5 rounded-lg border border-slate-800">
+
+                    <div className="grid grid-cols-3 gap-2 rounded-lg border border-slate-200 bg-slate-50 p-3">
                       <div>
-                        <span className="text-[10px] text-slate-500 block font-semibold">Média Anual:</span>
-                        <span className="text-xs font-mono font-bold text-slate-300">
-                          {pData.mean !== null ? `${pData.mean.toFixed(2)} ${pData.unit}` : 'N/A'}
+                        <span className="block text-xs font-semibold text-slate-700">Média anual:</span>
+                        <span className="font-mono text-xs font-bold text-slate-900 semear-num">
+                          {pData.mean !== null ? `${pData.mean.toFixed(2)} ${pData.unit}` : "N/A"}
                         </span>
                       </div>
                       <div>
-                        <span className="text-[10px] text-slate-500 block font-semibold">Pico Horário:</span>
-                        <span className="text-xs font-mono font-bold text-slate-300">
-                          {pData.max !== null ? `${pData.max.toFixed(2)} ${pData.unit}` : 'N/A'}
+                        <span className="block text-xs font-semibold text-slate-700">Pico horário:</span>
+                        <span className="font-mono text-xs font-bold text-slate-900 semear-num">
+                          {pData.max !== null ? `${pData.max.toFixed(2)} ${pData.unit}` : "N/A"}
                         </span>
                       </div>
                       <div className="text-right">
-                        <span className="text-[9px] text-slate-500 block font-bold">Ultrapassagens:</span>
-                        <span className="text-[10px] font-bold block text-rose-400">
+                        <span className="block text-xs font-bold text-slate-700">Excedências:</span>
+                        <span className="block text-xs font-bold text-rose-900">
                           OMS 24h: {whoExceed}d
                         </span>
-                        <span className="text-[10px] font-bold block text-orange-400">
+                        <span className="block text-xs font-bold text-amber-900">
                           CONAMA: {brExceed}d
                         </span>
                       </div>
                     </div>
                   </div>
 
-                  <div className="bg-slate-950/60 p-4 rounded-xl border border-slate-800 text-xs space-y-2">
-                    <span className="font-black text-[9px] text-slate-400 uppercase tracking-wider block">
-                      Nota de Exposição ({year})
+                  <div className="space-y-1.5 rounded-lg border border-slate-200 bg-slate-50 p-3.5 text-xs">
+                    <span className="block font-bold text-slate-900">
+                      Nota do período ({year})
                     </span>
-                    <div className="text-slate-300 leading-relaxed font-medium text-[11px]">
+                    <div className="leading-relaxed text-slate-700">
                       {getExposureNotePM10(stationId, year, pData)}
                     </div>
                   </div>
@@ -323,34 +308,31 @@ export function YearExplorer() {
               );
             })}
 
-            {/* Consolidated PM2.5 Card */}
             {year === "2020" ? (
-              <SurfaceCard className="bg-slate-900 border border-slate-800 p-6 rounded-2xl md:col-span-2 space-y-6 shadow-lg flex flex-col justify-center items-center text-center">
+              <SurfaceCard className="flex flex-col items-center justify-center space-y-4 rounded-xl border border-slate-300 bg-white p-6 text-center md:col-span-2">
                 <div>
-                  <h4 className="text-base font-bold text-slate-100">Material Particulado Fino (PM2.5) — 2020</h4>
-                  <span className="text-[10px] text-amber-500 font-bold uppercase tracking-wider block mt-0.5">
-                    Sensor Não Operacional na Rede Oficial
+                  <h4 className="text-base font-bold text-slate-900">Material particulado fino (PM2.5) — 2020</h4>
+                  <span className="mt-0.5 block text-xs font-bold text-amber-900">
+                    Sem registro público de PM2.5 neste ano
                   </span>
                 </div>
-                <div className="p-4 bg-slate-950/45 border border-slate-800 rounded-xl max-w-md">
-                  <p className="text-xs text-amber-400 font-bold">Dados de PM2.5 indisponíveis em 2020</p>
-                  <p className="text-[11px] text-slate-400 mt-1.5 leading-relaxed">
-                    O sensor para monitoramento de PM2.5 não retornou dados públicos na plataforma INEA/WebLakes no recorte analisado no ano de 2020. A série histórica deste parâmetro se inicia apenas a partir do ano de 2021.
+                <div className="max-w-md rounded-lg border border-slate-200 bg-slate-50 p-4">
+                  <p className="text-xs font-bold text-amber-950">PM2.5 indisponível em 2020</p>
+                  <p className="mt-1.5 text-xs leading-relaxed text-slate-700">
+                    A série pública de PM2.5 no acervo do INEA começa em 2021.
                   </p>
                 </div>
               </SurfaceCard>
             ) : (
-              <SurfaceCard className="bg-slate-900 border border-slate-800 p-6 rounded-2xl md:col-span-2 space-y-6 shadow-lg">
-                <div className="flex justify-between items-start border-b border-slate-800 pb-3">
+              <SurfaceCard className="space-y-5 rounded-xl border border-slate-300 bg-white p-6 md:col-span-2">
+                <div className="flex items-start justify-between border-b border-slate-200 pb-3">
                   <div>
-                    <h4 className="text-base font-bold text-slate-100">Material Particulado Fino (PM2.5) — {year}</h4>
-                    <span className="text-[10px] text-emerald-400 font-bold uppercase tracking-wider block mt-0.5">
-                      Comparação Experimental Validada | Três Estações Operacionais
+                    <h4 className="text-base font-bold text-slate-900">Material particulado fino (PM2.5) — {year}</h4>
+                    <span className="mt-0.5 block text-xs font-semibold text-emerald-800">
+                      Três estações oficiais INEA · Volta Redonda
                     </span>
                   </div>
-                  <span className="text-[9px] bg-emerald-950 text-emerald-400 border border-emerald-900/25 px-2 py-0.5 rounded font-bold">
-                    PM2.5 Validado
-                  </span>
+                  <span className="semear-badge semear-badge-ok">PM2.5</span>
                 </div>
 
                 <div className="grid gap-6 md:grid-cols-3">
@@ -365,41 +347,41 @@ export function YearExplorer() {
                     const brExceed = pData.exceedances?.BR_24H_FINAL || 0;
 
                     return (
-                      <div key={stationId} className="space-y-3 border-r border-slate-800 last:border-r-0 pr-4 last:pr-0">
-                        <div className="border-b border-slate-800/60 pb-1.5 flex justify-between items-end">
+                      <div key={stationId} className="space-y-3 border-slate-200 pr-2 md:border-r md:last:border-r-0">
+                        <div className="flex items-end justify-between border-b border-slate-200 pb-1.5">
                           <div>
-                            <span className="text-xs font-bold text-slate-100 block">{site?.name || `Estação ${stationId}`}</span>
-                            <span className={`text-[9px] font-mono ${year === "2021" && stationId === "71" ? 'text-amber-500 font-bold' : 'text-slate-400'}`}>
+                            <span className="block text-sm font-bold text-slate-900">{site?.name || `Estação ${stationId}`}</span>
+                            <span className={`font-mono text-xs ${year === "2021" && stationId === "71" ? "font-bold text-amber-900" : "text-slate-700"}`}>
                               Cobertura: {pData.coveragePct.toFixed(1)}%
                             </span>
                           </div>
                           {year === "2021" && stationId === "71" && (
-                            <span className="text-[8px] bg-amber-950 text-amber-500 border border-amber-900/30 px-1 py-0.5 rounded font-bold uppercase tracking-wider">
-                              Insuficiente
+                            <span className="rounded border border-amber-300 bg-amber-50 px-1.5 py-0.5 text-xs font-bold text-amber-950">
+                              Parcial
                             </span>
                           )}
                         </div>
 
-                        <div className="grid grid-cols-1 gap-1.5 bg-slate-950/40 p-2 rounded-lg border border-slate-800">
-                          <div className="flex justify-between items-center">
-                            <span className="text-[9px] text-slate-500 font-semibold">Média Anual:</span>
-                            <span className="text-xs font-mono font-bold text-slate-300">
+                        <div className="grid grid-cols-1 gap-1.5 rounded-lg border border-slate-200 bg-slate-50 p-2.5 text-xs">
+                          <div className="flex items-center justify-between">
+                            <span className="font-semibold text-slate-700">Média anual:</span>
+                            <span className="font-mono font-bold text-slate-900 semear-num">
                               {pData.mean !== null ? `${pData.mean.toFixed(2)} ${pData.unit}` : "N/A"}
                             </span>
                           </div>
-                          <div className="flex justify-between items-center">
-                            <span className="text-[9px] text-slate-500 font-semibold">Pico Horário:</span>
-                            <span className="text-xs font-mono font-bold text-slate-300">
+                          <div className="flex items-center justify-between">
+                            <span className="font-semibold text-slate-700">Pico horário:</span>
+                            <span className="font-mono font-bold text-slate-900 semear-num">
                               {pData.max !== null ? `${pData.max.toFixed(2)} ${pData.unit}` : "N/A"}
                             </span>
                           </div>
-                          <div className="flex justify-between items-center border-t border-slate-800/40 pt-1 mt-0.5">
-                            <span className="text-[9px] text-slate-500 font-semibold">Exced. OMS:</span>
-                            <span className="text-[10px] font-bold text-rose-400">{whoExceed}d</span>
+                          <div className="mt-0.5 flex items-center justify-between border-t border-slate-200 pt-1">
+                            <span className="font-semibold text-slate-700">Exced. OMS:</span>
+                            <span className="font-bold text-rose-900">{whoExceed}d</span>
                           </div>
-                          <div className="flex justify-between items-center">
-                            <span className="text-[9px] text-slate-500 font-semibold">Exced. CONAMA:</span>
-                            <span className="text-[10px] font-bold text-orange-400">{brExceed}d</span>
+                          <div className="flex items-center justify-between">
+                            <span className="font-semibold text-slate-700">Exced. CONAMA:</span>
+                            <span className="font-bold text-amber-900">{brExceed}d</span>
                           </div>
                         </div>
                       </div>
@@ -407,20 +389,17 @@ export function YearExplorer() {
                   })}
                 </div>
 
-                <div className="bg-slate-950/60 p-4 rounded-xl border border-slate-800 text-xs space-y-2">
-                  <span className="font-black text-[9px] text-slate-400 uppercase tracking-wider block">
-                    Nota Metodológica e de Exposição (PM2.5) — {year}
+                <div className="space-y-1.5 rounded-lg border border-slate-200 bg-slate-50 p-4 text-xs">
+                  <span className="block font-bold text-slate-900">
+                    Nota metodológica de PM2.5 — {year}
                   </span>
-                  <div className="text-slate-300 leading-relaxed font-medium text-[11px] space-y-1.5 font-sans">
+                  <div className="space-y-1.5 leading-relaxed text-slate-700">
                     <p>
-                      O material particulado fino (PM2.5) representa as partículas mais finas em suspensão. Os dados foram recalculados a partir das leituras horárias públicas fornecidas pela plataforma INEA/WebLakes para o ano de {year}.
-                    </p>
-                    <p>
-                      Registrou-se a maior média anual de PM2.5 nesta camada analisada na estação <strong>Belmonte</strong>, enquanto a estação <strong>Santa Cecília</strong> registrou a menor média anual registrada entre as três estações analisadas em {year}. As comparações com as diretrizes da OMS e CONAMA 506/2024 são de caráter experimental e servem como indicativos de exposição por não possuírem flag de QA/QC oficial no banco original. {RADAR_NO_DATA_NOT_CLEAN_AIR}
+                      O material particulado fino (PM2.5) reúne partículas inaláveis finas medidas nas estações fixas do INEA/WebLakes em {year}. {RADAR_NO_DATA_NOT_CLEAN_AIR}
                     </p>
                     {year === "2021" && (
-                      <p className="text-amber-500 font-bold border-t border-slate-800/40 pt-1.5">
-                        ⚠️ **Nota sobre Santa Cecília em 2021:** {RADAR_LOW_COVERAGE_WARNING} Por isso, a média deve ser lida como média do período disponível, não como comparação anual plena.
+                      <p className="border-t border-slate-200 pt-1.5 font-bold text-amber-950">
+                        Nota sobre Santa Cecília em 2021: {RADAR_LOW_COVERAGE_WARNING}
                       </p>
                     )}
                   </div>
@@ -434,115 +413,111 @@ export function YearExplorer() {
   };
 
   const renderPre2024 = (period: string) => {
-    // 2013-2015 or 2015
     const isTrienio = period === "2013-2015";
 
     if (loadingSummary) {
       return (
-        <SurfaceCard className="bg-slate-900 border border-slate-800 p-6 rounded-2xl">
+        <SurfaceCard className="rounded-xl border border-slate-300 bg-white p-6">
           <div className="animate-pulse space-y-3">
-            <div className="h-4 w-48 rounded-full bg-slate-800" />
-            <div className="h-24 rounded-2xl bg-slate-800/80" />
-            <div className="h-24 rounded-2xl bg-slate-800/60" />
+            <div className="h-4 w-48 rounded-full bg-slate-200" />
+            <div className="h-24 rounded-lg bg-slate-100" />
+            <div className="h-24 rounded-lg bg-slate-100" />
           </div>
         </SurfaceCard>
       );
     }
 
     return (
-      <div className="space-y-6">
-        <div className="bg-slate-800/40 border border-slate-700/60 p-4 rounded-xl text-xs text-slate-300 leading-relaxed space-y-2">
-          <p className="font-semibold text-slate-100 flex items-center gap-1.5">
-            <span className="w-2 h-2 rounded-full bg-blue-500"></span>
-            Origem e Metodologia ({period}):
+      <div className="space-y-5">
+        <div className="space-y-2 rounded-xl border border-slate-300 bg-white p-4 text-xs leading-relaxed text-slate-800">
+          <p className="font-bold text-slate-900">
+            Origem e metodologia ({period})
           </p>
-          <p>
-            Dados provenientes da camada <code className="text-blue-400 bg-slate-900 px-1 py-0.5 rounded font-mono">HISTORICAL_AGGREGATE</code> (Dado agregado de relatório).
-            Eles foram copilados a partir de relatórios anuais oficiais do INEA (RQAr) e estudos científicos revisados por pares. 
-            Nível de confiança <strong>Alto</strong> devido ao processo de consolidação de publicações oficiais, porém não contêm as séries horárias abertas originais (as quais permanecem em silêncio governamental).
+          <p className="text-slate-700">
+            Agregados históricos (<code className="rounded bg-slate-100 px-1 py-0.5 font-mono text-slate-900">HISTORICAL_AGGREGATE</code>) compilados de relatórios anuais do INEA e estudos científicos revisados por pares.
           </p>
           <RadarEvidenceStateBlock
             state="external"
-            title="Memória técnica"
-            description={`Este recorte histórico consolidado serve como memória técnica e lastro de contexto no release ${releaseMetadata.cycleVersion}. Ele não equivale à camada operacional horária aberta do Radar.`}
+            title="Referência histórica consolidada"
+            description="Recorte agregado de relatórios e publicações anteriores, sem séries horárias brutas abertas."
           />
         </div>
 
-        <SurfaceCard className="bg-slate-900 border border-slate-800 p-6 rounded-2xl space-y-6">
-          <div className="flex justify-between items-start border-b border-slate-800 pb-3">
+        <SurfaceCard className="space-y-5 rounded-xl border border-slate-300 bg-white p-6">
+          <div className="flex items-start justify-between border-b border-slate-200 pb-3">
             <div>
-              <h4 className="text-lg font-bold text-slate-100">
-                {isTrienio 
-                  ? "Estudo Clínico e Epidemiológico de Volta Redonda" 
+              <h4 className="text-lg font-bold text-slate-900">
+                {isTrienio
+                  ? "Estudo clínico e epidemiológico de Volta Redonda"
                   : "Relatório Estadual de Qualidade do Ar (INEA)"}
               </h4>
-              <span className="text-xs text-slate-400 font-bold uppercase tracking-wider block mt-1">
+              <span className="mt-1 block text-xs font-bold text-slate-700">
                 Período: {isTrienio ? "Triênio 2013 a 2015" : "Ano de 2015"}
               </span>
             </div>
-            <Chip tone="lab" className="text-xs uppercase tracking-wider">Histórico Consolidado</Chip>
+            <Chip tone="lab" className="text-xs">Histórico consolidado</Chip>
           </div>
 
           <div className="grid gap-6 md:grid-cols-2">
-            <div className="space-y-4">
-              <h5 className="text-xs font-black text-slate-400 uppercase tracking-widest">Valores de Referência Coletados</h5>
+            <div className="space-y-3">
+              <h5 className="text-xs font-bold text-slate-900">Valores de referência</h5>
               <div className="space-y-3">
                 {isTrienio ? (
                   <>
-                    <div className="p-3 bg-slate-950/40 rounded-lg border border-slate-800 flex justify-between items-center text-xs">
+                    <div className="flex items-center justify-between rounded-lg border border-slate-200 bg-slate-50 p-3 text-xs">
                       <div>
-                        <strong className="text-slate-200 block">PM10 (Partículas Inaláveis)</strong>
-                        <span className="text-[10px] text-slate-500">Média Trienal / Pico Diário</span>
+                        <strong className="block text-slate-900">PM10 (Partículas inaláveis)</strong>
+                        <span className="text-xs text-slate-700">Média trienal / pico diário</span>
                       </div>
                       <div className="text-right font-mono">
-                        <span className="block font-bold text-slate-300">29.45 µg/m³</span>
-                        <span className="text-[10px] text-rose-400">Pico: 132.76 µg/m³</span>
+                        <span className="block font-bold text-slate-900">29,45 µg/m³</span>
+                        <span className="text-xs font-bold text-rose-900">Pico: 132,76 µg/m³</span>
                       </div>
                     </div>
 
-                    <div className="p-3 bg-slate-950/40 rounded-lg border border-slate-800 flex justify-between items-center text-xs">
+                    <div className="flex items-center justify-between rounded-lg border border-slate-200 bg-slate-50 p-3 text-xs">
                       <div>
-                        <strong className="text-slate-200 block">PTS (Partículas Totais)</strong>
-                        <span className="text-[10px] text-slate-500">Média Trienal / Pico Diário</span>
+                        <strong className="block text-slate-900">PTS (Partículas totais)</strong>
+                        <span className="text-xs text-slate-700">Média trienal / pico diário</span>
                       </div>
                       <div className="text-right font-mono">
-                        <span className="block font-bold text-slate-300">43.28 µg/m³</span>
-                        <span className="text-[10px] text-rose-400">Pico: 172.39 µg/m³</span>
+                        <span className="block font-bold text-slate-900">43,28 µg/m³</span>
+                        <span className="text-xs font-bold text-rose-900">Pico: 172,39 µg/m³</span>
                       </div>
                     </div>
 
-                    <div className="p-3 bg-slate-950/40 rounded-lg border border-slate-800 flex justify-between items-center text-xs">
+                    <div className="flex items-center justify-between rounded-lg border border-slate-200 bg-slate-50 p-3 text-xs">
                       <div>
-                        <strong className="text-slate-200 block">O3 (Ozônio)</strong>
-                        <span className="text-[10px] text-slate-500">Média Trienal / Pico Diário</span>
+                        <strong className="block text-slate-900">O3 (Ozônio)</strong>
+                        <span className="text-xs text-slate-700">Média trienal / pico diário</span>
                       </div>
                       <div className="text-right font-mono">
-                        <span className="block font-bold text-slate-300">41.34 µg/m³</span>
-                        <span className="text-[10px] text-rose-400">Pico: 108.12 µg/m³</span>
+                        <span className="block font-bold text-slate-900">41,34 µg/m³</span>
+                        <span className="text-xs font-bold text-rose-900">Pico: 108,12 µg/m³</span>
                       </div>
                     </div>
                   </>
                 ) : (
                   <>
-                    <div className="p-3 bg-slate-950/40 rounded-lg border border-slate-800 flex justify-between items-center text-xs">
+                    <div className="flex items-center justify-between rounded-lg border border-slate-200 bg-slate-50 p-3 text-xs">
                       <div>
-                        <strong className="text-slate-200 block">O3 - VR Belmonte</strong>
-                        <span className="text-[10px] text-slate-500">Máximo Horário</span>
+                        <strong className="block text-slate-900">O3 · VR Belmonte</strong>
+                        <span className="text-xs text-slate-700">Máximo horário</span>
                       </div>
                       <div className="text-right font-mono">
-                        <span className="block font-bold text-rose-400">198.00 µg/m³</span>
-                        <span className="text-[10px] text-slate-500">Limite OMS 8h: 100</span>
+                        <span className="block font-bold text-rose-900">198,00 µg/m³</span>
+                        <span className="text-xs text-slate-700">Ref. OMS 8h: 100</span>
                       </div>
                     </div>
 
-                    <div className="p-3 bg-slate-950/40 rounded-lg border border-slate-800 flex justify-between items-center text-xs">
+                    <div className="flex items-center justify-between rounded-lg border border-slate-200 bg-slate-50 p-3 text-xs">
                       <div>
-                        <strong className="text-slate-200 block">PTS - VR Santa Cecília</strong>
-                        <span className="text-[10px] text-slate-500">Máximo Diário (24h)</span>
+                        <strong className="block text-slate-900">PTS · VR Santa Cecília</strong>
+                        <span className="text-xs text-slate-700">Máximo diário (24h)</span>
                       </div>
                       <div className="text-right font-mono">
-                        <span className="block font-bold text-rose-400">156.00 µg/m³</span>
-                        <span className="text-[10px] text-slate-500">Padrão Histórico: 240</span>
+                        <span className="block font-bold text-rose-900">156,00 µg/m³</span>
+                        <span className="text-xs text-slate-700">Padrão histórico: 240</span>
                       </div>
                     </div>
                   </>
@@ -550,31 +525,31 @@ export function YearExplorer() {
               </div>
             </div>
 
-            <div className="space-y-4">
-              <h5 className="text-xs font-black text-slate-400 uppercase tracking-widest">Excedências e Impacto OMS</h5>
-              <div className="p-4 bg-slate-950/60 rounded-xl border border-slate-800 space-y-3 text-xs">
+            <div className="space-y-3">
+              <h5 className="text-xs font-bold text-slate-900">Excedências e contexto</h5>
+              <div className="space-y-3 rounded-lg border border-slate-200 bg-slate-50 p-4 text-xs">
                 {isTrienio ? (
                   <>
-                    <div className="flex justify-between items-center">
-                      <span className="text-slate-400">Dias excedentes OMS (PM10):</span>
-                      <strong className="text-rose-500 font-mono">60 dias</strong>
+                    <div className="flex items-center justify-between">
+                      <span className="text-slate-700">Dias excedentes OMS (PM10):</span>
+                      <strong className="font-mono text-rose-900">60 dias</strong>
                     </div>
-                    <div className="flex justify-between items-center">
-                      <span className="text-slate-400">Dias excedentes OMS (Ozônio):</span>
-                      <strong className="text-rose-500 font-mono">2 dias</strong>
+                    <div className="flex items-center justify-between">
+                      <span className="text-slate-700">Dias excedentes OMS (Ozônio):</span>
+                      <strong className="font-mono text-rose-900">2 dias</strong>
                     </div>
-                    <p className="text-[11px] text-slate-400 leading-relaxed pt-2 border-t border-slate-800">
-                      Estudo publicado na RBCIamb relatou associação estatística relevante entre episódios de poluição atmosférica em Volta Redonda e internações respiratórias em grupos sensíveis. No Radar, essa referência deve ser lida como apoio contextual de saúde pública, não como nexo causal individual.
+                    <p className="border-t border-slate-200 pt-2 text-xs leading-relaxed text-slate-700">
+                      Estudo publicado na RBCIamb relatou associação estatística entre episódios de poluição atmosférica e internações respiratórias. Serve como apoio contextual, não como nexo causal individual.
                     </p>
                   </>
                 ) : (
                   <>
-                    <div className="flex justify-between items-center">
-                      <span className="text-slate-400">Padrão CONAMA Excedido (O3):</span>
-                      <strong className="text-amber-500 font-mono">Sim (198 µg/m³ vs 140 µg/m³ PI-1)</strong>
+                    <div className="flex items-center justify-between">
+                      <span className="text-slate-700">Padrão CONAMA excedido (O3):</span>
+                      <strong className="font-mono text-amber-950">Sim (198 vs 140 µg/m³ PI-1)</strong>
                     </div>
-                    <p className="text-[11px] text-slate-400 leading-relaxed pt-2 border-t border-slate-800">
-                      Os picos horários de Ozônio de 198 µg/m³ na estação Belmonte ultrapassaram significativamente a referência de saúde pública recomendada para o período de 8 horas móveis.
+                    <p className="border-t border-slate-200 pt-2 text-xs leading-relaxed text-slate-700">
+                      Picos horários de ozônio de 198 µg/m³ em Belmonte ultrapassaram a referência de 8 horas.
                     </p>
                   </>
                 )}
@@ -588,85 +563,46 @@ export function YearExplorer() {
 
   return (
     <div id="anos" className="space-y-6">
-      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+      <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
         <div>
-          <h3 className="text-xl font-bold text-slate-100 flex items-center gap-2">
-            <span className="w-2.5 h-2.5 rounded-full bg-indigo-500"></span>
-            Histórico Consolidado por Ano
+          <h3 className="text-xl font-bold text-slate-900">
+            Histórico consolidado por ano
           </h3>
-          <p className="text-slate-400 text-sm mt-1">
-            Compare o comportamento geral anual dos poluentes e a cobertura técnica da rede oficial.
+          <p className="mt-1 text-sm text-slate-700">
+            Compare o comportamento anual dos poluentes e a cobertura técnica da rede oficial.
           </p>
         </div>
 
-        {/* Year picker button group */}
-        <div className="bg-slate-900 border border-slate-800 p-1.5 rounded-xl flex flex-wrap gap-1">
-          <button
-            onClick={() => setSelectedYear("2026")}
-            className={`px-3 py-1.5 text-xs font-semibold rounded-lg transition-all ${selectedYear === "2026" ? 'bg-indigo-600 text-white shadow-sm' : 'text-slate-400 hover:text-slate-200'}`}
-          >
-            Ano 2026*
-          </button>
-          <button
-            onClick={() => setSelectedYear("2025")}
-            className={`px-3 py-1.5 text-xs font-semibold rounded-lg transition-all ${selectedYear === "2025" ? 'bg-indigo-600 text-white shadow-sm' : 'text-slate-400 hover:text-slate-200'}`}
-          >
-            Ano 2025
-          </button>
-          <button
-            onClick={() => setSelectedYear("2024")}
-            className={`px-3 py-1.5 text-xs font-semibold rounded-lg transition-all ${selectedYear === "2024" ? 'bg-indigo-600 text-white shadow-sm' : 'text-slate-400 hover:text-slate-200'}`}
-          >
-            Ano 2024
-          </button>
-          <button
-            onClick={() => setSelectedYear("2023")}
-            className={`px-3 py-1.5 text-xs font-semibold rounded-lg transition-all ${selectedYear === "2023" ? 'bg-indigo-600 text-white shadow-sm' : 'text-slate-400 hover:text-slate-200'}`}
-          >
-            Ano 2023
-          </button>
-          <button
-            onClick={() => setSelectedYear("2022")}
-            className={`px-3 py-1.5 text-xs font-semibold rounded-lg transition-all ${selectedYear === "2022" ? 'bg-indigo-600 text-white shadow-sm' : 'text-slate-400 hover:text-slate-200'}`}
-          >
-            Ano 2022
-          </button>
-          <button
-            onClick={() => setSelectedYear("2021")}
-            className={`px-3 py-1.5 text-xs font-semibold rounded-lg transition-all ${selectedYear === "2021" ? 'bg-indigo-600 text-white shadow-sm' : 'text-slate-400 hover:text-slate-200'}`}
-          >
-            Ano 2021
-          </button>
-          <button
-            onClick={() => setSelectedYear("2020")}
-            className={`px-3 py-1.5 text-xs font-semibold rounded-lg transition-all ${selectedYear === "2020" ? 'bg-indigo-600 text-white shadow-sm' : 'text-slate-400 hover:text-slate-200'}`}
-          >
-            Ano 2020
-          </button>
-          <button
-            onClick={() => setSelectedYear("2015")}
-            className={`px-3 py-1.5 text-xs font-semibold rounded-lg transition-all ${selectedYear === "2015" ? 'bg-indigo-600 text-white shadow-sm' : 'text-slate-400 hover:text-slate-200'}`}
-          >
-            Ano 2015
-          </button>
-          <button
-            onClick={() => setSelectedYear("2013-2015")}
-            className={`px-3 py-1.5 text-xs font-semibold rounded-lg transition-all ${selectedYear === "2013-2015" ? 'bg-indigo-600 text-white shadow-sm' : 'text-slate-400 hover:text-slate-200'}`}
-          >
-            Triênio 13–15
-          </button>
+        <div className="flex flex-wrap gap-1.5 rounded-lg border border-slate-300 bg-white p-1.5">
+          {[
+            { id: "2026", label: "2026*" },
+            { id: "2025", label: "2025" },
+            { id: "2024", label: "2024" },
+            { id: "2023", label: "2023" },
+            { id: "2022", label: "2022" },
+            { id: "2021", label: "2021" },
+            { id: "2020", label: "2020" },
+            { id: "2015", label: "2015" },
+            { id: "2013-2015", label: "2013–2015" }
+          ].map((opt) => (
+            <button
+              key={opt.id}
+              type="button"
+              onClick={() => setSelectedYear(opt.id)}
+              className={`min-h-9 rounded-md px-3 py-1.5 text-xs font-bold transition-colors ${
+                selectedYear === opt.id
+                  ? "bg-brand-primary text-white"
+                  : "bg-slate-50 text-slate-900 hover:bg-slate-100"
+              }`}
+            >
+              {opt.label}
+            </button>
+          ))}
         </div>
       </div>
 
-      {selectedYear === "2026" && renderYearData("2026")}
-      {selectedYear === "2025" && renderYearData("2025")}
-      {selectedYear === "2024" && renderYearData("2024")}
-      {selectedYear === "2023" && renderYearData("2023")}
-      {selectedYear === "2022" && renderYearData("2022")}
-      {selectedYear === "2021" && renderYearData("2021")}
-      {selectedYear === "2020" && renderYearData("2020")}
-      {selectedYear === "2015" && renderPre2024("2015")}
-      {selectedYear === "2013-2015" && renderPre2024("2013-2015")}
+      {["2026", "2025", "2024", "2023", "2022", "2021", "2020"].includes(selectedYear) && renderYearData(selectedYear)}
+      {(selectedYear === "2015" || selectedYear === "2013-2015") && renderPre2024(selectedYear)}
     </div>
   );
 }

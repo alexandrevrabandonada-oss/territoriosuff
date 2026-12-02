@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef } from "react";
 
 import uPlot from "uplot";
 import "uplot/dist/uPlot.min.css";
+import { AccessibleSeriesTable } from "./AccessibleSeriesTable";
 
 type MeasurementsChartPoint = {
   ts: string;
@@ -260,12 +261,17 @@ export function MeasurementsChart({ data, showPM25, showPM10, showTemp, showHumi
   }
 
   return (
-    <div ref={containerRef} className="relative h-[300px] w-full overflow-hidden rounded-lg">
+    <><div ref={containerRef} className="relative h-[300px] w-full overflow-hidden rounded-lg">
       <div
         ref={tooltipRef}
         aria-hidden="true"
         className="pointer-events-none absolute z-10 hidden max-w-[240px] rounded-xl border border-slate-200/50 bg-white/95 dark:bg-slate-950/95 dark:border-slate-800 px-3.5 py-2.5 text-[11px] leading-relaxed text-text-primary shadow-xl backdrop-blur-md whitespace-pre-line"
       />
-    </div>
+    </div><AccessibleSeriesTable timestamps={Array.from(alignedData[0], value => new Date(Number(value) * 1000).toISOString())} series={[
+      ...(showPM25 ? [{ label: "MP2,5", unit: "µg/m³", values: Array.from(alignedData[1]) }] : []),
+      ...(showPM10 ? [{ label: "MP10", unit: "µg/m³", values: Array.from(alignedData[2]) }] : []),
+      ...(showTemp ? [{ label: "Temperatura", unit: "°C", values: Array.from(alignedData[3]) }] : []),
+      ...(showHumidity ? [{ label: "Umidade", unit: "%", values: Array.from(alignedData[4]) }] : []),
+    ]} /></>
   );
 }

@@ -5,11 +5,11 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "npm run vercel:functions:imports && vite build && npm run prerender",
+    "build": "npm run vercel:functions:imports && vite build && npm run prerender && node scripts/weather-public-guard.mjs && node scripts/csp-html-guard.mjs dist",
     "preview": "vite preview",
     "preview:prerender": "node tools/prerender-preview.mjs",
     "lint": "eslint .",
-    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "typecheck": "tsc -b",
     "verify": "npm run lint && npm run typecheck && npm run inea:qa && npm run aurassure:verify && npm run vercel:functions:smoke && npm run build && npm run seo:assert",
     "db:push": "node tools/db-push-safe.mjs",
     "db:status": "node tools/migration-status.mjs",
@@ -33,7 +33,7 @@
     "snapshot": "node tools/snapshot.mjs",
     "audit:lighthouse": "node tools/lighthouse-audit.mjs",
     "seo:assert": "tsx scripts/seo-static-assert.ts",
-    "prerender": "tsx scripts/prerender-routes.tsx",
+    "prerender": "node --import ./scripts/register-build-meta.mjs node_modules/tsx/dist/cli.mjs --tsconfig tsconfig.app.json scripts/prerender-routes.tsx",
     "vercel:functions:imports": "tsx scripts/vercel-function-import-assert.ts && node scripts/vercel-consolidated-api-contract-test.mjs && tsx scripts/vercel-router-runtime-smoke.ts",
     "vercel:functions:smoke": "tsx scripts/inea-vercel-function-smoke.ts",
     "admin:fixture:report": "node tools/admin-reports-fixture.mjs",
@@ -72,7 +72,14 @@
     "press:report:pending-review": "tsx scripts/press-preservation-pending-review-report.ts",
     "press:report:executive": "tsx scripts/press-preservation-executive-report.ts",
     "uploads:report:curation": "tsx scripts/upload-curation-queue-report.ts",
-    "aurassure:verify": "node --experimental-strip-types scripts/aurassure-bridge-contract-test.mjs && node scripts/aurassure-ops-test.mjs && node scripts/aurassure-public-release-contract-test.mjs"
+    "aurassure:verify": "node --experimental-strip-types scripts/aurassure-bridge-contract-test.mjs && node scripts/aurassure-ops-test.mjs && node scripts/aurassure-public-release-contract-test.mjs",
+    "aurassure:provenance:test": "node scripts/aurassure-provenance-contract-test.mjs",
+    "aurassure:provenance:pg17": "node scripts/aurassure-provenance-pg17-test.mjs",
+    "meteorology:inea:extract": "pwsh -NoProfile -File scripts/inea-telemetry-extract.ps1",
+    "meteorology:verify": "node scripts/meteorology-source-contract.mjs && node --test tests/meteorology-source-contract.test.mjs",
+    "science:review": "node scripts/scientific-pipeline.mjs ../semear28-science-evidence",
+    "investigation:test": "node --experimental-strip-types --test scripts/investigative-dossier.test.mjs",
+    "science:test": "node --test tests/scientific-pipeline.test.mjs tests/scientific-events.test.mjs tests/scientific-evidence-review.test.mjs tests/csp-report-only.test.mjs tests/scientific-revisions.test.mjs tests/scientific-public-snapshot.test.mjs tests/csp-html-guard.test.mjs"
   },
   "dependencies": {
     "@sentry/react": "^10.45.0",

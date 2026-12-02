@@ -1,6 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://www.semearsf.org/</loc></url>
+  <url><loc>https://www.semearsf.org/atlas</loc></url>
+  <url><loc>https://www.semearsf.org/ambiente</loc></url>
+  <url><loc>https://www.semearsf.org/territorios</loc></url>
+  <url><loc>https://www.semearsf.org/saude</loc></url>
+  <url><loc>https://www.semearsf.org/conhecimento</loc></url>
+  <url><loc>https://www.semearsf.org/participacao</loc></url>
   <url><loc>https://www.semearsf.org/alertas</loc></url>
   <url><loc>https://www.semearsf.org/dados</loc></url>
   <url><loc>https://www.semearsf.org/qualidade-ar</loc></url>
